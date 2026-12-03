@@ -1,33 +1,33 @@
 {
-  "tag_name": "v0.2.1",
-  "name": "Flyers v0.2.1",
-  "body": "## Novidades da v0.2.1\n\n- **Conexão de apps sem configuração local**: as conexões OAuth (Gmail, Google Drive, Outlook, Slack, GitHub etc.) funcionam em qualquer computador que instale o Flyers, sem precisar de chave local.\n- **Pesquisa web somente pelo Google**: removidas as buscas no Bing e no DuckDuckGo e os catálogos Zoom/Buscapé.\n\n### Instaladores\n- **macOS (Apple Silicon):** `Flyers-macOS.dmg` (abra o arquivo e arraste `Flyers` para `Aplicativos`).\n- **Windows:** `Flyers-Windows-Setup.exe` (recomendado), `Flyers-Windows.msi` ou `Flyers-Windows-Portable.zip` (sem instalação).",
-  "published_at": "2026-12-03T20:35:15Z",
-  "html_url": "https://github.com/LiPeFernandez/flyers-download/releases/tag/v0.2.1",
+  "tag_name": "v0.2.2",
+  "name": "Flyers v0.2.2",
+  "body": "## Novidades da v0.2.2\n\n- **Agentes de notícias funcionam como pedido**: ao criar um agente, o Flyers gera um contrato de trabalho com objetivo, fontes, buscas e formato de entrega, em vez de uma descrição genérica. O agente não responde mais com explicações de como criar agentes.\n- **Pesquisa em várias fontes**: a busca consulta portais variados (g1, Folha, Estadão, BBC, Reuters, CNN Brasil e notícias recentes), remove links repetidos e limita o resultado, em vez de depender de uma única fonte.\n- **Pedido completo preservado**: fontes, frequência e formato citados no pedido não são mais cortados ao criar o agente.\n\n### Instaladores\n- **macOS (Apple Silicon):** `Flyers-macOS.dmg` (abra o arquivo e arraste `Flyers` para `Aplicativos`).\n- **Windows:** `Flyers-Windows-Setup.exe` (recomendado), `Flyers-Windows.msi` ou `Flyers-Windows-Portable.zip` (sem instalação).",
+  "published_at": "2026-12-03T23:08:37Z",
+  "html_url": "https://github.com/LiPeFernandez/flyers-download/releases/tag/v0.2.2",
   "assets": [
     {
       "name": "Flyers-macOS.dmg",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.1/Flyers-macOS.dmg",
-      "size": 6546548,
-      "digest": "sha256:3fe1206fb9ae7b5d3373b0cdb8b0ee346a9f07e451285b6c95664e542f172a2a"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.2/Flyers-macOS.dmg",
+      "size": 6547423,
+      "digest": "sha256:09762314c0526df27a28d474646e150f10e011551490eaa2b2797e8086aa4aa1"
     },
     {
       "name": "Flyers-Windows-Setup.exe",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.1/Flyers-Windows-Setup.exe",
-      "size": 6453436,
-      "digest": "sha256:536fdf622346c36fe348c2b4a5c250b5d3b484b7e126e87c7b535c2f76d83b19"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.2/Flyers-Windows-Setup.exe",
+      "size": 6453815,
+      "digest": "sha256:d2c972ad5e3e169b351b0a830f8a092a7a3ae2ff2f99c4fe0aecdbeb65b093eb"
     },
     {
       "name": "Flyers-Windows.msi",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.1/Flyers-Windows.msi",
-      "size": 8179712,
-      "digest": "sha256:a666e37904edfa20bc16bc565acb984d606e6d47a39aa3a6f176d05687121ce5"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.2/Flyers-Windows.msi",
+      "size": 8183808,
+      "digest": "sha256:34eee58d3944ba009609e62370fcecc89a4155d79699316f14bb367cbbc19dd0"
     },
     {
       "name": "Flyers-Windows-Portable.zip",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.1/Flyers-Windows-Portable.zip",
-      "size": 6154019,
-      "digest": "sha256:b12d7ebfc31370f44221e1500a25b1998fe4c01a8a5e52849b14e5c616c24ed8"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.2/Flyers-Windows-Portable.zip",
+      "size": 6157245,
+      "digest": "sha256:ce7dbf8d3414d4b9543a226caf0b4712e7448efa92d2f00169a9ef07e4b8adf4"
     }
   ]
 }
