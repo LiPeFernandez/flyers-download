@@ -1,27 +1,33 @@
 {
-  "tag_name": "v0.1.7",
-  "name": "Flyers v0.1.7",
-  "body": "## Novidades da v0.1.7\n\n- **Correção no tempo limite ao gerar vídeos**: removido o corte prematuro de 120 segundos na interface durante a criação de vídeos; agora o app acompanha o progresso real em tempo real (`Preparando roteiro`, `Enviando`, `Renderizando`, `Baixando`), tolera falhas transitórias de rede e só acusa timeout se a tarefa realmente parar de responder.\n- **Mais estabilidade nas chamadas de IA e polling de vídeo**: timeouts HTTP explícitos no runtime de modelos, limite de 20s com fallback no enriquecimento do prompt e janela de até 8 minutos no polling de vídeo (xAI Grok, OpenAI Sora e Google Gemini).\n- **Atualizador e distribuição mais seguros**: verificação obrigatória de integridade via `SHA256SUMS.txt` (fail-closed) e build automatizado no CI.\n\n### Instaladores\n- **macOS (Apple Silicon):** `Flyers-macOS.dmg` (abra o arquivo e arraste `Flyers` para `Aplicativos`).\n- **Windows:** `Flyers-Windows-Setup.exe` (recomendado) ou `Flyers-Windows.msi`.",
-  "published_at": "2026-12-03T02:44:17Z",
-  "html_url": "https://github.com/LiPeFernandez/flyers-download/releases/tag/v0.1.7",
+  "tag_name": "v0.1.8",
+  "name": "Flyers v0.1.8",
+  "body": "## Novidades da v0.1.8\n\n- **Distribuição Windows aprimorada**: adicionados metadados oficiais do pacote (`publisher`, `copyright`, `homepage`), instalador `.msi` com suporte a Português (Brasil) e pacote alternativo **Portátil (`.zip`)** pronto para extrair e abrir sem precisar instalar.\n- **Pipeline preparado para assinatura Authenticode opcional**: suporte automático via secrets no CI caso um certificado Windows seja configurado futuramente.\n- **Guia de instalação atualizado para Windows 11**: instruções claras para desbloquear avisos do SmartScreen e do Controle Inteligente de Aplicativos.\n\n### Instaladores\n- **macOS (Apple Silicon):** `Flyers-macOS.dmg` (abra o arquivo e arraste `Flyers` para `Aplicativos`).\n- **Windows:** `Flyers-Windows-Setup.exe` (recomendado), `Flyers-Windows.msi` ou `Flyers-Windows-Portable.zip` (sem instalação).",
+  "published_at": "2026-12-03T03:11:24Z",
+  "html_url": "https://github.com/LiPeFernandez/flyers-download/releases/tag/v0.1.8",
   "assets": [
     {
       "name": "Flyers-macOS.dmg",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.1.7/Flyers-macOS.dmg",
-      "size": 6488462,
-      "digest": "sha256:bc2c9e325a37c4a54948df3b962a2965a34063772d2d8b9d768e10062ab62180"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.1.8/Flyers-macOS.dmg",
+      "size": 6488247,
+      "digest": "sha256:a474ec88d23972b070ff37ed5d92e026392f55273437b1350075123fa4c01a99"
     },
     {
       "name": "Flyers-Windows-Setup.exe",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.1.7/Flyers-Windows-Setup.exe",
-      "size": 6454072,
-      "digest": "sha256:1ee5c659b341c009070d5c6d1a28efc88f93b5d76f13206d440e5cc68dd98e44"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.1.8/Flyers-Windows-Setup.exe",
+      "size": 6451962,
+      "digest": "sha256:e864f1740be7fbcca8e61f90da79b22b6f3d99ede7189fe2d77499ab83d88cba"
     },
     {
       "name": "Flyers-Windows.msi",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.1.7/Flyers-Windows.msi",
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.1.8/Flyers-Windows.msi",
       "size": 8183808,
-      "digest": "sha256:fe7509c799782506dc6f58c50c6ef6f6b7fd08bcbfe44be5130a154e01960b51"
+      "digest": "sha256:d3810d955f33c31cde6912c9e25669932ca2b050e0e204ea3c27a9908b88d99b"
+    },
+    {
+      "name": "Flyers-Windows-Portable.zip",
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.1.8/Flyers-Windows-Portable.zip",
+      "size": 6155135,
+      "digest": "sha256:adbbcf6f82b72703ed8264b3a082402fc4dc3174fc66e34df69d7f8666b3de62"
     }
   ]
 }

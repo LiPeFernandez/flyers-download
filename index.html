@@ -18,7 +18,7 @@
         --border: rgba(255, 255, 255, 0.11);
         --border-strong: rgba(255, 255, 255, 0.2);
         --text: #f5f7fb;
-        --muted: rgba(226, 232, 245, 0.68);
+        --muted: rgba(226, 232, 245, 0.7);
         --accent: #ffffff;
         --accent-fg: #0b0c10;
       }
@@ -40,7 +40,7 @@
       }
       main {
         width: 100%;
-        max-width: 560px;
+        max-width: 580px;
         background: var(--panel);
         backdrop-filter: blur(24px) saturate(140%);
         -webkit-backdrop-filter: blur(24px) saturate(140%);
@@ -135,6 +135,27 @@
         opacity: 0.72;
         margin-top: 2px;
       }
+      .alt-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .alt-link {
+        font-size: 12px;
+        color: var(--muted);
+        text-decoration: none;
+        padding: 6px 10px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.03);
+        transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+      }
+      .alt-link:hover {
+        color: var(--text);
+        border-color: var(--border-strong);
+        background: rgba(255, 255, 255, 0.07);
+      }
       .arrow {
         font-size: 18px;
         opacity: 0.75;
@@ -160,11 +181,24 @@
         display: grid;
         gap: 8px;
       }
-      .install-box ol {
+      .install-box.highlight {
+        border-color: rgba(255, 255, 255, 0.24);
+        background: rgba(255, 255, 255, 0.065);
+      }
+      .install-box ol,
+      .install-box ul {
         margin: 0;
         padding-left: 18px;
         display: grid;
-        gap: 4px;
+        gap: 5px;
+      }
+      .install-box p {
+        margin: 0;
+      }
+      .install-box code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 12px;
+        color: #e4e8f1;
       }
       .cmd-row {
         display: flex;
@@ -177,9 +211,6 @@
       }
       .cmd-row code {
         flex: 1;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-        font-size: 12px;
-        color: #e4e8f1;
         overflow-x: auto;
         white-space: nowrap;
       }
@@ -218,7 +249,7 @@
       <div class="brand">
         <img src="./flyers-logo.png" alt="Flyers" />
         <span>Flyers</span>
-        <span class="badge" id="version-badge">v0.1.7</span>
+        <span class="badge" id="version-badge">v0.1.8</span>
       </div>
 
       <h1>Baixe o Flyers</h1>
@@ -252,8 +283,59 @@
         </a>
       </div>
 
-      <div class="notes">
-        <div class="install-box">
+      <div class="alt-links" id="win-alternatives">
+        <a
+          id="btn-win-msi"
+          class="alt-link"
+          href="https://github.com/LiPeFernandez/flyers-download/releases/latest/download/Flyers-Windows.msi"
+        >
+          Windows alternativo (.msi)
+        </a>
+        <a
+          id="btn-win-zip"
+          class="alt-link"
+          href="https://github.com/LiPeFernandez/flyers-download/releases/latest/download/Flyers-Windows-Portable.zip"
+        >
+          Windows portátil sem instalar (.zip)
+        </a>
+      </div>
+
+      <div class="notes" id="install-notes">
+        <div class="install-box" id="win-box">
+          <strong>Instalação no Windows 10 / 11 (importante):</strong>
+          <ul>
+            <li>
+              <strong>SmartScreen ("O Windows protegeu o computador"):</strong> clique em
+              <strong>Mais informações → Executar assim mesmo</strong>.
+            </li>
+            <li>
+              <strong>Se o arquivo baixado vier bloqueado:</strong> clique com o botão direito no
+              instalador → <strong>Propriedades</strong> → marque <strong>Desbloquear</strong> →
+              <strong>OK</strong> e execute novamente.
+            </li>
+            <li>
+              <strong>Controle Inteligente de Aplicativos (Windows 11):</strong> o Windows 11 novo
+              bloqueia qualquer aplicativo independente que ainda não tenha certificado comercial
+              pago da Microsoft — exibindo <em>"O Controle Inteligente de Aplicativos bloqueou um
+              aplicativo que pode não ser seguro"</em>. Para liberar a instalação:
+              <ol style="margin-top: 6px;">
+                <li>Abra o menu <strong>Iniciar</strong> e pesquise por <strong>Segurança do Windows</strong>.</li>
+                <li>Vá em <strong>Controle de aplicativos e do navegador</strong> → <strong>Configurações do Controle Inteligente de Aplicativos</strong>.</li>
+                <li>Selecione <strong>Desativado</strong> e confirme.</li>
+                <li>Execute novamente o <code>Flyers-Windows-Setup.exe</code> (ou use o <code>Flyers-Windows.msi</code> / <code>Flyers-Windows-Portable.zip</code> acima).</li>
+              </ol>
+            </li>
+          </ul>
+          <p style="font-size: 12px;">
+            Dica: se preferir liberar pelo PowerShell (remove o selo de download da internet do arquivo):
+          </p>
+          <div class="cmd-row">
+            <code id="win-fix-cmd">Unblock-File "$env:USERPROFILE\Downloads\Flyers-Windows-Setup.exe"</code>
+            <button type="button" class="copy-btn" data-copy="win-fix-cmd">Copiar</button>
+          </div>
+        </div>
+
+        <div class="install-box" id="mac-box">
           <strong>Primeira abertura no macOS (importante):</strong>
           <ol>
             <li>Abra o <code>Flyers-macOS.dmg</code> e arraste <strong>Flyers</strong> para a pasta <strong>Aplicativos</strong>.</li>
@@ -262,12 +344,10 @@
           </ol>
           <div class="cmd-row">
             <code id="mac-fix-cmd">xattr -cr /Applications/Flyers.app && open /Applications/Flyers.app</code>
-            <button type="button" class="copy-btn" id="copy-mac-cmd">Copiar</button>
+            <button type="button" class="copy-btn" data-copy="mac-fix-cmd">Copiar</button>
           </div>
         </div>
-        <div>
-          <strong>Windows:</strong> execute o <code>Flyers-Windows-Setup.exe</code>. Se o Windows SmartScreen aparecer, clique em <strong>Mais informações → Executar assim mesmo</strong>.
-        </div>
+
         <div>
           <strong>Guia incluso:</strong> ao abrir pela primeira vez, o Flyers mostra um passo a passo interativo com tudo o que ele faz.
         </div>
@@ -284,58 +364,88 @@
         const isWin = /Windows/i.test(navigator.userAgent);
         const btnMac = document.getElementById("btn-mac");
         const btnWin = document.getElementById("btn-win");
+        const btnWinMsi = document.getElementById("btn-win-msi");
+        const btnWinZip = document.getElementById("btn-win-zip");
         const macMeta = document.getElementById("mac-meta");
         const winMeta = document.getElementById("win-meta");
         const badge = document.getElementById("version-badge");
         const container = document.getElementById("downloads");
-        const copyBtn = document.getElementById("copy-mac-cmd");
-        const cmdEl = document.getElementById("mac-fix-cmd");
+        const notesContainer = document.getElementById("install-notes");
+        const winBox = document.getElementById("win-box");
+        const macBox = document.getElementById("mac-box");
 
-        if (copyBtn && cmdEl) {
-          copyBtn.addEventListener("click", async () => {
-            try {
-              await navigator.clipboard.writeText(cmdEl.textContent.trim());
-              copyBtn.textContent = "Copiado!";
-              setTimeout(() => {
-                copyBtn.textContent = "Copiar";
-              }, 2000);
-            } catch {
-              copyBtn.textContent = "Selecione e copie";
-            }
-          });
+        if (isWin) {
+          btnWin.className = "btn primary";
+          btnMac.className = "btn secondary";
+          container.prepend(btnWin);
+          winBox.classList.add("highlight");
+          notesContainer.prepend(winBox);
+        } else {
+          macBox.classList.add("highlight");
+          notesContainer.prepend(macBox);
         }
 
+        document.querySelectorAll("[data-copy]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const targetId = btn.getAttribute("data-copy");
+            const el = document.getElementById(targetId);
+            if (!el) return;
+            try {
+              await navigator.clipboard.writeText(el.textContent.trim());
+              btn.textContent = "Copiado!";
+              setTimeout(() => {
+                btn.textContent = "Copiar";
+              }, 2000);
+            } catch {
+              btn.textContent = "Selecione e copie";
+            }
+          });
+        });
+
         const fmtSize = (bytes) => `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+
+        const applyRelease = (release) => {
+          if (!release) return;
+          if (release.tag_name) badge.textContent = release.tag_name;
+          const assets = release.assets || [];
+          const mac = assets.find((a) => a.name.endsWith(".dmg"));
+          const winExe = assets.find((a) => a.name.endsWith(".exe"));
+          const winMsi = assets.find((a) => a.name.endsWith(".msi"));
+          const winZip = assets.find((a) => a.name.endsWith(".zip"));
+
+          if (mac) {
+            btnMac.href = mac.browser_download_url;
+            macMeta.textContent = `Apple Silicon (M1–M4) · ${mac.name} (${fmtSize(mac.size)})`;
+          }
+          if (winExe) {
+            btnWin.href = winExe.browser_download_url;
+            winMeta.textContent = `Windows 10 / 11 (64-bit) · ${winExe.name} (${fmtSize(winExe.size)})`;
+          }
+          if (winMsi && btnWinMsi) {
+            btnWinMsi.href = winMsi.browser_download_url;
+            btnWinMsi.textContent = `Windows alternativo .msi (${fmtSize(winMsi.size)})`;
+          }
+          if (winZip && btnWinZip) {
+            btnWinZip.href = winZip.browser_download_url;
+            btnWinZip.textContent = `Windows portátil .zip (${fmtSize(winZip.size)})`;
+          }
+        };
+
+        try {
+          const manifestRes = await fetch("./latest.json", { cache: "no-cache" });
+          if (manifestRes.ok) {
+            applyRelease(await manifestRes.json());
+            return;
+          }
+        } catch {
+          // fallback para API do GitHub
+        }
 
         try {
           const res = await fetch(
             "https://api.github.com/repos/LiPeFernandez/flyers-download/releases/latest"
           );
-          if (!res.ok) return;
-          const release = await res.json();
-          if (release.tag_name) badge.textContent = release.tag_name;
-
-          const assets = release.assets || [];
-          const mac = assets.find((a) => a.name.endsWith(".dmg"));
-          const win =
-            assets.find((a) => a.name.endsWith(".exe")) ||
-            assets.find((a) => a.name.endsWith(".msi"));
-
-          if (mac) {
-            btnMac.href = mac.browser_download_url;
-            btnMac.classList.remove("disabled");
-            macMeta.textContent = `Apple Silicon (M1–M4) · ${mac.name} (${fmtSize(mac.size)})`;
-          }
-          if (win) {
-            btnWin.href = win.browser_download_url;
-            btnWin.classList.remove("disabled");
-            winMeta.textContent = `Windows 10 / 11 (64-bit) · ${win.name} (${fmtSize(win.size)})`;
-            if (isWin) {
-              btnWin.className = "btn primary";
-              btnMac.className = "btn secondary";
-              container.prepend(btnWin);
-            }
-          }
+          if (res.ok) applyRelease(await res.json());
         } catch {
           // Mantém links diretos padrão
         }
