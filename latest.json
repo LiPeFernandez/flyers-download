@@ -1,33 +1,33 @@
 {
-  "tag_name": "v0.1.9",
-  "name": "Flyers v0.1.9",
-  "body": "## Novidades da v0.1.9\n\n- **Empacotamento e identidade alinhados**: pacote desktop renomeado para `flyers-desktop` com versão única `0.1.9` entre workspace Rust, frontend e bundle Tauri, preservando o instalador e os dados locais.\n- **Qualidade e estabilidade no desktop**: suíte de CI ampliada para macOS e Windows com testes unitários do frontend (Vitest), testes do app desktop e validação automática de versão e licença.\n- **Verificação mais confiável de ambiente**: detecção de Docker corrigida para não travar com processos pendentes e validação de integridade SHA-256 em modo seguro no atualizador.\n\n### Instaladores\n- **macOS (Apple Silicon):** `Flyers-macOS.dmg` (abra o arquivo e arraste `Flyers` para `Aplicativos`).\n- **Windows:** `Flyers-Windows-Setup.exe` (recomendado), `Flyers-Windows.msi` ou `Flyers-Windows-Portable.zip` (sem instalação).",
-  "published_at": "2026-12-03T18:20:43Z",
-  "html_url": "https://github.com/LiPeFernandez/flyers-download/releases/tag/v0.1.9",
+  "tag_name": "v0.2.0",
+  "name": "Flyers v0.2.0",
+  "body": "## Novidades da v0.2.0\n\n- **Pesquisa web com preços reais de produtos no Brasil**: extração limpa de palavras-chave do produto e fallback estruturado em catálogos brasileiros (Zoom/Buscapé) com preços em BRL, loja, imagem, link e destaque automático do menor preço verificado.\n- **Correção da atualização pelo aplicativo**: corrigido o loop reativo no modal de atualização que mantinha o botão \"Atualizar\" bloqueado (`disabled`) e adicionado fechamento por tecla `Esc`.\n\n### Instaladores\n- **macOS (Apple Silicon):** `Flyers-macOS.dmg` (abra o arquivo e arraste `Flyers` para `Aplicativos`).\n- **Windows:** `Flyers-Windows-Setup.exe` (recomendado), `Flyers-Windows.msi` ou `Flyers-Windows-Portable.zip` (sem instalação).",
+  "published_at": "2026-12-03T19:23:02Z",
+  "html_url": "https://github.com/LiPeFernandez/flyers-download/releases/tag/v0.2.0",
   "assets": [
     {
       "name": "Flyers-macOS.dmg",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.1.9/Flyers-macOS.dmg",
-      "size": 6541044,
-      "digest": "sha256:5d7673182546dfdff17221be93d1c35354b3779401dbd3af25e24df3a804d83a"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.0/Flyers-macOS.dmg",
+      "size": 6553943,
+      "digest": "sha256:57cfd2a36ff9fa5c0782dbf54cda515bad8ec76e4986b90d524ff781b22d5726"
     },
     {
       "name": "Flyers-Windows-Setup.exe",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.1.9/Flyers-Windows-Setup.exe",
-      "size": 6450395,
-      "digest": "sha256:cc25e7b0c064513c61d01c57306eb87304cdd109353690421c0957deae20c776"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.0/Flyers-Windows-Setup.exe",
+      "size": 6457095,
+      "digest": "sha256:3f5dfd9721ccfd39efb08a069fc6aaa635c1204379c8cd85b33be6efbd97ed3d"
     },
     {
       "name": "Flyers-Windows.msi",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.1.9/Flyers-Windows.msi",
-      "size": 8179712,
-      "digest": "sha256:aaaf9ad5a8e00ec5272ba6be5701e6b4f612ab15e71a42764930a1ed88f15025"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.0/Flyers-Windows.msi",
+      "size": 8187904,
+      "digest": "sha256:81679a5b739475e702109b93d817dc026790857fef4d16bd14210857a10f85cf"
     },
     {
       "name": "Flyers-Windows-Portable.zip",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.1.9/Flyers-Windows-Portable.zip",
-      "size": 6152193,
-      "digest": "sha256:418f6fd3d3df6fb5c670ce734f1f9f788e4c3c27da13d6d85442abd6b4f7a94c"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.0/Flyers-Windows-Portable.zip",
+      "size": 6162876,
+      "digest": "sha256:2bc31e9354d290ba4837fc14393883cf3467322172eb9f383342c988d1999906"
     }
   ]
 }
