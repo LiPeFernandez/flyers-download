@@ -1,27 +1,27 @@
 {
-  "tag_name": "v0.1.6",
-  "name": "Flyers v0.1.6",
-  "body": "## Novidades da v0.1.6\n\n- **Direção inteligente antes de gerar vídeo**: ao pedir um vídeo sem formato ou duração definidos (ex.: \"crie um vídeo para o Instagram\"), o agente agora pergunta proporção (`9:16` Reels/Stories, `4:5`, `1:1` ou `16:9`), duração e estilo antes de gastar a API — e combina sua resposta automaticamente com o pedido original.\n- **Suporte real a formato, duração e resolução por provedor**: xAI Grok (`grok-imagine-video-1.5`), OpenAI Sora, Google Gemini e o fallback storyboard via ffmpeg agora respeitam a proporção e a duração escolhidas, com enriquecimento cinematográfico do prompt.\n- **Mais transparência e player vertical**: a resposta no chat exibe provedor, modelo, proporção, duração e resolução utilizados, e o player de vídeo se adapta corretamente a vídeos verticais (`9:16`).\n\n### Instaladores\n- **macOS (Apple Silicon):** `Flyers-macOS.dmg` — abra o arquivo e arraste `Flyers` para `Aplicativos`.\n- **Windows:** `Flyers-Windows-Setup.exe` (recomendado) ou `Flyers-Windows.msi`.",
-  "html_url": "https://github.com/LiPeFernandez/flyers-download/releases/tag/v0.1.6",
-  "published_at": "2026-12-03T01:45:58Z",
+  "tag_name": "v0.1.7",
+  "name": "Flyers v0.1.7",
+  "body": "## Novidades da v0.1.7\n\n- **Correção no tempo limite ao gerar vídeos**: removido o corte prematuro de 120 segundos na interface durante a criação de vídeos; agora o app acompanha o progresso real em tempo real (`Preparando roteiro`, `Enviando`, `Renderizando`, `Baixando`), tolera falhas transitórias de rede e só acusa timeout se a tarefa realmente parar de responder.\n- **Mais estabilidade nas chamadas de IA e polling de vídeo**: timeouts HTTP explícitos no runtime de modelos, limite de 20s com fallback no enriquecimento do prompt e janela de até 8 minutos no polling de vídeo (xAI Grok, OpenAI Sora e Google Gemini).\n- **Atualizador e distribuição mais seguros**: verificação obrigatória de integridade via `SHA256SUMS.txt` (fail-closed) e build automatizado no CI.\n\n### Instaladores\n- **macOS (Apple Silicon):** `Flyers-macOS.dmg` (abra o arquivo e arraste `Flyers` para `Aplicativos`).\n- **Windows:** `Flyers-Windows-Setup.exe` (recomendado) ou `Flyers-Windows.msi`.",
+  "published_at": "2026-12-03T02:44:17Z",
+  "html_url": "https://github.com/LiPeFernandez/flyers-download/releases/tag/v0.1.7",
   "assets": [
     {
       "name": "Flyers-macOS.dmg",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.1.6/Flyers-macOS.dmg",
-      "size": 6469932,
-      "digest": "sha256:e92c60259c8737114e542127d39b656be03f15c12db5ee3201179b45007d7bce"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.1.7/Flyers-macOS.dmg",
+      "size": 6488462,
+      "digest": "sha256:bc2c9e325a37c4a54948df3b962a2965a34063772d2d8b9d768e10062ab62180"
     },
     {
       "name": "Flyers-Windows-Setup.exe",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.1.6/Flyers-Windows-Setup.exe",
-      "size": 6448707,
-      "digest": "sha256:76ce7653b243202660454e3b19454b5ae6d1245148be43fe69b2aab9b96b1112"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.1.7/Flyers-Windows-Setup.exe",
+      "size": 6454072,
+      "digest": "sha256:1ee5c659b341c009070d5c6d1a28efc88f93b5d76f13206d440e5cc68dd98e44"
     },
     {
       "name": "Flyers-Windows.msi",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.1.6/Flyers-Windows.msi",
-      "size": 8175616,
-      "digest": "sha256:eb3889e51f592aed4a6ff08cab2f75ea3863944cdee0512b54a334b35576b146"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.1.7/Flyers-Windows.msi",
+      "size": 8183808,
+      "digest": "sha256:fe7509c799782506dc6f58c50c6ef6f6b7fd08bcbfe44be5130a154e01960b51"
     }
   ]
 }
