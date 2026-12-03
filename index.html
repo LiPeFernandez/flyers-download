@@ -1,455 +1,658 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Baixar Flyers</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flyers | Seu assistente de IA que roda no seu computador</title>
     <meta
       name="description"
-      content="Baixe o Flyers para macOS ou Windows — seu assistente autônomo local."
-    />
-    <link rel="icon" type="image/png" href="./flyers-logo.png" />
-    <style>
-      :root {
-        color-scheme: dark;
-        --bg: #07080b;
-        --panel: rgba(20, 22, 30, 0.72);
-        --panel-soft: rgba(255, 255, 255, 0.045);
-        --border: rgba(255, 255, 255, 0.11);
-        --border-strong: rgba(255, 255, 255, 0.2);
-        --text: #f5f7fb;
-        --muted: rgba(226, 232, 245, 0.7);
-        --accent: #ffffff;
-        --accent-fg: #0b0c10;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        min-height: 100vh;
-        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        background:
-          radial-gradient(640px circle at 18% 8%, rgba(120, 145, 255, 0.14), transparent 60%),
-          radial-gradient(520px circle at 85% 90%, rgba(160, 120, 255, 0.1), transparent 58%),
-          var(--bg);
-        color: var(--text);
-        display: grid;
-        place-items: center;
-        padding: 32px 18px;
-      }
-      main {
-        width: 100%;
-        max-width: 580px;
-        background: var(--panel);
-        backdrop-filter: blur(24px) saturate(140%);
-        -webkit-backdrop-filter: blur(24px) saturate(140%);
-        border: 1px solid var(--border);
-        border-radius: 24px;
-        padding: 36px 32px 28px;
-        box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, 0.14),
-          0 28px 80px rgba(0, 0, 0, 0.62);
-      }
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 18px;
-      }
-      .brand img {
-        width: 40px;
-        height: 40px;
-        object-fit: contain;
-        padding: 6px;
-        border-radius: 12px;
-        background: var(--panel-soft);
-        border: 1px solid var(--border);
-      }
-      .brand span {
-        font-size: 18px;
-        font-weight: 600;
-        letter-spacing: -0.01em;
-      }
-      .badge {
-        margin-left: auto;
-        font-size: 12px;
-        color: var(--muted);
-        border: 1px solid var(--border);
-        background: var(--panel-soft);
-        padding: 4px 10px;
-        border-radius: 999px;
-      }
-      h1 {
-        margin: 0 0 10px;
-        font-size: 28px;
-        line-height: 1.15;
-        letter-spacing: -0.02em;
-      }
-      p.lead {
-        margin: 0 0 24px;
-        font-size: 15px;
-        line-height: 1.55;
-        color: var(--muted);
-      }
-      .buttons {
-        display: grid;
-        gap: 10px;
-      }
-      .btn {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        text-decoration: none;
-        border-radius: 14px;
-        padding: 15px 18px;
-        font-weight: 600;
-        font-size: 15px;
-        transition: transform 0.12s ease, background 0.14s ease, border-color 0.14s ease;
-      }
-      .btn:hover {
-        transform: translateY(-1px);
-      }
-      .btn.primary {
-        background: var(--accent);
-        color: var(--accent-fg);
-      }
-      .btn.secondary {
-        background: var(--panel-soft);
-        color: var(--text);
-        border: 1px solid var(--border);
-      }
-      .btn.secondary:hover {
-        border-color: var(--border-strong);
-        background: rgba(255, 255, 255, 0.08);
-      }
-      .btn.disabled {
-        opacity: 0.55;
-        pointer-events: none;
-      }
-      .btn small {
-        display: block;
-        font-weight: 400;
-        font-size: 12px;
-        opacity: 0.72;
-        margin-top: 2px;
-      }
-      .alt-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-top: 10px;
-      }
-      .alt-link {
-        font-size: 12px;
-        color: var(--muted);
-        text-decoration: none;
-        padding: 6px 10px;
-        border-radius: 10px;
-        border: 1px solid var(--border);
-        background: rgba(255, 255, 255, 0.03);
-        transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
-      }
-      .alt-link:hover {
-        color: var(--text);
-        border-color: var(--border-strong);
-        background: rgba(255, 255, 255, 0.07);
-      }
-      .arrow {
-        font-size: 18px;
-        opacity: 0.75;
-      }
-      .notes {
-        margin-top: 22px;
-        padding-top: 18px;
-        border-top: 1px solid var(--border);
-        display: grid;
-        gap: 12px;
-        font-size: 13px;
-        color: var(--muted);
-        line-height: 1.55;
-      }
-      .notes strong {
-        color: var(--text);
-      }
-      .install-box {
-        background: var(--panel-soft);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 14px 16px;
-        display: grid;
-        gap: 8px;
-      }
-      .install-box.highlight {
-        border-color: rgba(255, 255, 255, 0.24);
-        background: rgba(255, 255, 255, 0.065);
-      }
-      .install-box ol,
-      .install-box ul {
-        margin: 0;
-        padding-left: 18px;
-        display: grid;
-        gap: 5px;
-      }
-      .install-box p {
-        margin: 0;
-      }
-      .install-box code {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-        font-size: 12px;
-        color: #e4e8f1;
-      }
-      .cmd-row {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        background: rgba(6, 8, 12, 0.65);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 8px 10px;
-      }
-      .cmd-row code {
-        flex: 1;
-        overflow-x: auto;
-        white-space: nowrap;
-      }
-      .copy-btn {
-        border: 1px solid var(--border-strong);
-        background: rgba(255, 255, 255, 0.08);
-        color: var(--text);
-        border-radius: 8px;
-        padding: 5px 10px;
-        font-size: 12px;
-        font-weight: 600;
-        cursor: pointer;
-        flex-shrink: 0;
-      }
-      .copy-btn:hover {
-        background: rgba(255, 255, 255, 0.14);
-      }
-      .status {
-        margin-top: 16px;
-        font-size: 12px;
-        color: #7c8494;
-        display: flex;
-        justify-content: space-between;
-        gap: 12px;
-        flex-wrap: wrap;
-      }
-      .status a {
-        color: #a9b4c9;
-        text-decoration: underline;
-        text-underline-offset: 3px;
-      }
-    </style>
+      content="Baixe o Flyers para macOS (Apple Silicon) ou Windows 64-bit. Seus dados, chaves e sessões ficam locais e ações externas pedem sua aprovação."
+    >
+    <meta name="theme-color" content="#0b0d12">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
+    >
+    <link rel="canonical" href="https://lipefernandez.github.io/flyers-download/">
+    <link rel="icon" type="image/png" href="./flyers-logo.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:url" content="https://lipefernandez.github.io/flyers-download/">
+    <meta property="og:title" content="Flyers | Seu assistente de IA que roda no seu computador">
+    <meta
+      property="og:description"
+      content="Baixe o Flyers para macOS ou Windows. Dados, chaves e sessões ficam locais e ações externas pedem sua aprovação."
+    >
+    <meta property="og:image" content="https://lipefernandez.github.io/flyers-download/assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Logo Flyers e frase: Seu assistente de IA que roda no seu computador">
+
+    <link rel="stylesheet" href="./assets/style.css">
+    <script src="./assets/app.js" defer></script>
   </head>
   <body>
-    <main>
-      <div class="brand">
-        <img src="./flyers-logo.png" alt="Flyers" />
-        <span>Flyers</span>
-        <span class="badge" id="version-badge">v0.1.8</span>
-      </div>
+    <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
 
-      <h1>Baixe o Flyers</h1>
-      <p class="lead">
-        Seu assistente autônomo local. Conversa, pesquisa, leitura de documentos, automações e integrações direto no seu computador.
-      </p>
+    <div id="copy-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
-      <div class="buttons" id="downloads">
-        <a
-          id="btn-mac"
-          class="btn primary"
-          href="https://github.com/LiPeFernandez/flyers-download/releases/latest/download/Flyers-macOS.dmg"
-        >
-          <span>
-            Baixar para macOS
-            <small id="mac-meta">Apple Silicon (M1 / M2 / M3 / M4) · Instalador .dmg</small>
-          </span>
-          <span class="arrow">↓</span>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#topo">
+          <img src="./flyers-logo.png" alt="" width="34" height="34">
+          <span>Flyers</span>
         </a>
 
+        <nav class="nav-links" aria-label="Navegação principal">
+          <a href="#baixar">Baixar</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#funcionalidades">Funcionalidades</a>
+          <a href="#novidades">Novidades</a>
+        </nav>
+
         <a
-          id="btn-win"
-          class="btn secondary"
-          href="https://github.com/LiPeFernandez/flyers-download/releases/latest/download/Flyers-Windows-Setup.exe"
+          class="version-pill"
+          href="https://github.com/LiPeFernandez/flyers-download/releases"
+          rel="noopener noreferrer"
+          title="Ver versões publicadas"
         >
-          <span>
-            Baixar para Windows
-            <small id="win-meta">Windows 10 / 11 (64-bit) · Instalador .exe</small>
-          </span>
-          <span class="arrow">↓</span>
+          <span class="sr-only">Versão atual: </span><span data-version-text>última versão</span>
         </a>
       </div>
+    </header>
 
-      <div class="alt-links" id="win-alternatives">
-        <a
-          id="btn-win-msi"
-          class="alt-link"
-          href="https://github.com/LiPeFernandez/flyers-download/releases/latest/download/Flyers-Windows.msi"
-        >
-          Windows alternativo (.msi)
-        </a>
-        <a
-          id="btn-win-zip"
-          class="alt-link"
-          href="https://github.com/LiPeFernandez/flyers-download/releases/latest/download/Flyers-Windows-Portable.zip"
-        >
-          Windows portátil sem instalar (.zip)
-        </a>
-      </div>
+    <main id="conteudo-principal">
+      <section class="hero" id="topo" aria-labelledby="hero-title">
+        <div class="container">
+          <div class="hero-card">
+            <p class="hero-eyebrow">Distribuição oficial desktop</p>
+            <h1 id="hero-title">Seu assistente de IA que roda no seu computador</h1>
+            <p class="hero-lead">
+              Seus dados, chaves de API e sessões de navegador ficam salvos localmente na sua máquina,
+              e qualquer ação externa pede sua aprovação antes de executar.
+            </p>
 
-      <div class="notes" id="install-notes">
-        <div class="install-box" id="win-box">
-          <strong>Instalação no Windows 10 / 11 (importante):</strong>
-          <ul>
-            <li>
-              <strong>SmartScreen ("O Windows protegeu o computador"):</strong> clique em
-              <strong>Mais informações → Executar assim mesmo</strong>.
-            </li>
-            <li>
-              <strong>Se o arquivo baixado vier bloqueado:</strong> clique com o botão direito no
-              instalador → <strong>Propriedades</strong> → marque <strong>Desbloquear</strong> →
-              <strong>OK</strong> e execute novamente.
-            </li>
-            <li>
-              <strong>Controle Inteligente de Aplicativos (Windows 11):</strong> o Windows 11 novo
-              bloqueia qualquer aplicativo independente que ainda não tenha certificado comercial
-              pago da Microsoft — exibindo <em>"O Controle Inteligente de Aplicativos bloqueou um
-              aplicativo que pode não ser seguro"</em>. Para liberar a instalação:
-              <ol style="margin-top: 6px;">
-                <li>Abra o menu <strong>Iniciar</strong> e pesquise por <strong>Segurança do Windows</strong>.</li>
-                <li>Vá em <strong>Controle de aplicativos e do navegador</strong> → <strong>Configurações do Controle Inteligente de Aplicativos</strong>.</li>
-                <li>Selecione <strong>Desativado</strong> e confirme.</li>
-                <li>Execute novamente o <code>Flyers-Windows-Setup.exe</code> (ou use o <code>Flyers-Windows.msi</code> / <code>Flyers-Windows-Portable.zip</code> acima).</li>
-              </ol>
-            </li>
-          </ul>
-          <p style="font-size: 12px;">
-            Dica: se preferir liberar pelo PowerShell (remove o selo de download da internet do arquivo):
-          </p>
-          <div class="cmd-row">
-            <code id="win-fix-cmd">Unblock-File "$env:USERPROFILE\Downloads\Flyers-Windows-Setup.exe"</code>
-            <button type="button" class="copy-btn" data-copy="win-fix-cmd">Copiar</button>
+            <div id="hero-primary-wrap" class="hero-cta-wrap">
+              <div class="hero-actions">
+                <a
+                  id="hero-cta"
+                  class="btn btn-primary"
+                  href="#baixar"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v12" />
+                    <path d="m7 10 5 5 5-5" />
+                    <path d="M5 21h14" />
+                  </svg>
+                  <span id="hero-cta-label">Baixar o Flyers</span>
+                </a>
+                <a class="btn btn-secondary" href="#baixar">Outras plataformas e versões</a>
+              </div>
+              <p id="hero-meta" class="hero-meta">
+                macOS Apple Silicon e Windows 64-bit · última versão disponível nas releases oficiais
+              </p>
+            </div>
+
+            <div id="hero-unsupported" class="hero-notice" hidden>
+              <p id="hero-unsupported-text">
+                O Flyers é um aplicativo de computador. Abra esta página no seu Mac (Apple Silicon) ou PC (Windows 64-bit).
+              </p>
+              <div class="hero-actions">
+                <button type="button" class="btn btn-secondary" data-copy-url>
+                  Copiar link desta página
+                </button>
+                <a class="btn btn-secondary" href="#baixar">Ver instaladores disponíveis</a>
+              </div>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div class="install-box" id="mac-box">
-          <strong>Primeira abertura no macOS (importante):</strong>
-          <ol>
-            <li>Abra o <code>Flyers-macOS.dmg</code> e arraste <strong>Flyers</strong> para a pasta <strong>Aplicativos</strong>.</li>
-            <li>Como o app ainda não possui certificado Apple Developer, o macOS bloqueia a primeira abertura. Clique em <strong>OK</strong>, abra <strong>Ajustes do Sistema → Privacidade e Segurança</strong>, role até o fim e clique em <strong>Abrir Mesmo Assim</strong>.</li>
-            <li>Ou, se preferir liberar direto pelo <strong>Terminal</strong> (1 vez só):</li>
-          </ol>
-          <div class="cmd-row">
-            <code id="mac-fix-cmd">xattr -cr /Applications/Flyers.app && open /Applications/Flyers.app</code>
-            <button type="button" class="copy-btn" data-copy="mac-fix-cmd">Copiar</button>
+      <section class="section" id="baixar" aria-labelledby="baixar-title">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="baixar-title">Baixar o Flyers</h2>
+            <p>
+              Escolha o instalador do seu sistema. Os links abaixo apontam sempre para a última release oficial publicada no GitHub.
+            </p>
+          </div>
+
+          <div class="download-grid" id="download-grid">
+            <article class="glass-card platform-card" id="card-mac">
+              <div class="platform-head">
+                <span class="platform-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z" />
+                  </svg>
+                </span>
+                <div class="platform-title-wrap">
+                  <div class="platform-title-row">
+                    <h3>macOS (Apple Silicon)</h3>
+                    <span class="tag-badge tag-recommended" data-rec-tag hidden>Recomendado</span>
+                  </div>
+                  <p class="platform-req">Mac com chip Apple Silicon (M1, M2, M3 ou M4)</p>
+                </div>
+              </div>
+
+              <dl class="asset-meta">
+                <div class="asset-meta-row">
+                  <dt>Arquivo</dt>
+                  <dd><code>Flyers-macOS.dmg</code></dd>
+                </div>
+                <div class="asset-meta-row">
+                  <dt>Versão</dt>
+                  <dd data-asset-version>última versão</dd>
+                </div>
+                <div class="asset-meta-row">
+                  <dt>Tamanho</dt>
+                  <dd data-asset-size>Ver na release</dd>
+                </div>
+              </dl>
+
+              <div class="sha-block" data-sha-wrap hidden>
+                <span class="sha-label">SHA-256 oficial</span>
+                <div class="code-row">
+                  <code id="sha-mac" data-sha-value></code>
+                  <button type="button" class="btn-copy" data-copy-target="sha-mac" aria-label="Copiar SHA-256 do instalador macOS">Copiar</button>
+                </div>
+              </div>
+
+              <p class="helper-note">
+                Para saber se o seu Mac usa Apple Silicon, abra o menu Apple e clique em
+                <a href="https://support.apple.com/pt-br/116943" rel="noopener noreferrer">Sobre Este Mac</a>.
+              </p>
+
+              <div class="platform-actions">
+                <a
+                  class="btn btn-primary"
+                  href="https://github.com/LiPeFernandez/flyers-download/releases/latest/download/Flyers-macOS.dmg"
+                  rel="noopener noreferrer"
+                >
+                  Baixar Flyers-macOS.dmg
+                </a>
+                <details class="verify-details">
+                  <summary>Como verificar o SHA-256</summary>
+                  <p>No Terminal do macOS, rode o comando abaixo na pasta onde o arquivo foi baixado e compare o resultado:</p>
+                  <div class="code-row">
+                    <code id="cmd-verify-mac">shasum -a 256 Flyers-macOS.dmg</code>
+                    <button type="button" class="btn-copy" data-copy-target="cmd-verify-mac" aria-label="Copiar comando de verificação do macOS">Copiar</button>
+                  </div>
+                </details>
+              </div>
+            </article>
+
+            <article class="glass-card platform-card" id="card-win-exe">
+              <div class="platform-head">
+                <span class="platform-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M2 3.5 10.8 2v9.2H2V3.5zm9.9-1.7L22 0v11.2h-10.1V1.8zM2 12.6h8.8V22L2 20.5v-7.9zm9.9 0H22V24l-10.1-1.8v-9.6z" />
+                  </svg>
+                </span>
+                <div class="platform-title-wrap">
+                  <div class="platform-title-row">
+                    <h3>Windows 64-bit (Setup)</h3>
+                    <span class="tag-badge tag-recommended" data-rec-tag hidden>Recomendado</span>
+                  </div>
+                  <p class="platform-req">Windows 10 ou 11 (64-bit), instalador padrão</p>
+                </div>
+              </div>
+
+              <dl class="asset-meta">
+                <div class="asset-meta-row">
+                  <dt>Arquivo</dt>
+                  <dd><code>Flyers-Windows-Setup.exe</code></dd>
+                </div>
+                <div class="asset-meta-row">
+                  <dt>Versão</dt>
+                  <dd data-asset-version>última versão</dd>
+                </div>
+                <div class="asset-meta-row">
+                  <dt>Tamanho</dt>
+                  <dd data-asset-size>Ver na release</dd>
+                </div>
+              </dl>
+
+              <div class="sha-block" data-sha-wrap hidden>
+                <span class="sha-label">SHA-256 oficial</span>
+                <div class="code-row">
+                  <code id="sha-win-exe" data-sha-value></code>
+                  <button type="button" class="btn-copy" data-copy-target="sha-win-exe" aria-label="Copiar SHA-256 do instalador Windows Setup">Copiar</button>
+                </div>
+              </div>
+
+              <div class="platform-actions">
+                <a
+                  class="btn btn-primary"
+                  href="https://github.com/LiPeFernandez/flyers-download/releases/latest/download/Flyers-Windows-Setup.exe"
+                  rel="noopener noreferrer"
+                >
+                  Baixar Flyers-Windows-Setup.exe
+                </a>
+                <details class="verify-details">
+                  <summary>Como verificar o SHA-256</summary>
+                  <p>No PowerShell do Windows, execute o comando abaixo na pasta Downloads:</p>
+                  <div class="code-row">
+                    <code id="cmd-verify-win-exe">Get-FileHash .\Flyers-Windows-Setup.exe -Algorithm SHA256</code>
+                    <button type="button" class="btn-copy" data-copy-target="cmd-verify-win-exe" aria-label="Copiar comando de verificação do Windows Setup">Copiar</button>
+                  </div>
+                </details>
+              </div>
+            </article>
+
+            <article class="glass-card platform-card" id="card-win-msi">
+              <div class="platform-head">
+                <span class="platform-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M2 3.5 10.8 2v9.2H2V3.5zm9.9-1.7L22 0v11.2h-10.1V1.8zM2 12.6h8.8V22L2 20.5v-7.9zm9.9 0H22V24l-10.1-1.8v-9.6z" />
+                  </svg>
+                </span>
+                <div class="platform-title-wrap">
+                  <div class="platform-title-row">
+                    <h3>Windows 64-bit (MSI)</h3>
+                  </div>
+                  <p class="platform-req">Windows 10 ou 11 (64-bit), pacote instalador alternativo</p>
+                </div>
+              </div>
+
+              <dl class="asset-meta">
+                <div class="asset-meta-row">
+                  <dt>Arquivo</dt>
+                  <dd><code>Flyers-Windows.msi</code></dd>
+                </div>
+                <div class="asset-meta-row">
+                  <dt>Versão</dt>
+                  <dd data-asset-version>última versão</dd>
+                </div>
+                <div class="asset-meta-row">
+                  <dt>Tamanho</dt>
+                  <dd data-asset-size>Ver na release</dd>
+                </div>
+              </dl>
+
+              <div class="sha-block" data-sha-wrap hidden>
+                <span class="sha-label">SHA-256 oficial</span>
+                <div class="code-row">
+                  <code id="sha-win-msi" data-sha-value></code>
+                  <button type="button" class="btn-copy" data-copy-target="sha-win-msi" aria-label="Copiar SHA-256 do pacote Windows MSI">Copiar</button>
+                </div>
+              </div>
+
+              <div class="platform-actions">
+                <a
+                  class="btn btn-secondary"
+                  href="https://github.com/LiPeFernandez/flyers-download/releases/latest/download/Flyers-Windows.msi"
+                  rel="noopener noreferrer"
+                >
+                  Baixar Flyers-Windows.msi
+                </a>
+                <details class="verify-details">
+                  <summary>Como verificar o SHA-256</summary>
+                  <p>No PowerShell do Windows, execute o comando abaixo na pasta Downloads:</p>
+                  <div class="code-row">
+                    <code id="cmd-verify-win-msi">Get-FileHash .\Flyers-Windows.msi -Algorithm SHA256</code>
+                    <button type="button" class="btn-copy" data-copy-target="cmd-verify-win-msi" aria-label="Copiar comando de verificação do Windows MSI">Copiar</button>
+                  </div>
+                </details>
+              </div>
+            </article>
+
+            <article class="glass-card platform-card" id="card-win-zip">
+              <div class="platform-head">
+                <span class="platform-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M2 3.5 10.8 2v9.2H2V3.5zm9.9-1.7L22 0v11.2h-10.1V1.8zM2 12.6h8.8V22L2 20.5v-7.9zm9.9 0H22V24l-10.1-1.8v-9.6z" />
+                  </svg>
+                </span>
+                <div class="platform-title-wrap">
+                  <div class="platform-title-row">
+                    <h3>Windows 64-bit (Portátil)</h3>
+                  </div>
+                  <p class="platform-req">Windows 10 ou 11 (64-bit), sem precisar instalar</p>
+                </div>
+              </div>
+
+              <dl class="asset-meta">
+                <div class="asset-meta-row">
+                  <dt>Arquivo</dt>
+                  <dd><code>Flyers-Windows-Portable.zip</code></dd>
+                </div>
+                <div class="asset-meta-row">
+                  <dt>Versão</dt>
+                  <dd data-asset-version>última versão</dd>
+                </div>
+                <div class="asset-meta-row">
+                  <dt>Tamanho</dt>
+                  <dd data-asset-size>Ver na release</dd>
+                </div>
+              </dl>
+
+              <div class="sha-block" data-sha-wrap hidden>
+                <span class="sha-label">SHA-256 oficial</span>
+                <div class="code-row">
+                  <code id="sha-win-zip" data-sha-value></code>
+                  <button type="button" class="btn-copy" data-copy-target="sha-win-zip" aria-label="Copiar SHA-256 do pacote Windows portátil">Copiar</button>
+                </div>
+              </div>
+
+              <div class="platform-actions">
+                <a
+                  class="btn btn-secondary"
+                  href="https://github.com/LiPeFernandez/flyers-download/releases/latest/download/Flyers-Windows-Portable.zip"
+                  rel="noopener noreferrer"
+                >
+                  Baixar Flyers-Windows-Portable.zip
+                </a>
+                <details class="verify-details">
+                  <summary>Como verificar o SHA-256</summary>
+                  <p>No PowerShell do Windows, execute o comando abaixo na pasta Downloads:</p>
+                  <div class="code-row">
+                    <code id="cmd-verify-win-zip">Get-FileHash .\Flyers-Windows-Portable.zip -Algorithm SHA256</code>
+                    <button type="button" class="btn-copy" data-copy-target="cmd-verify-win-zip" aria-label="Copiar comando de verificação do Windows portátil">Copiar</button>
+                  </div>
+                </details>
+              </div>
+            </article>
+          </div>
+
+          <div class="glass-card unsupported-row">
+            <h3>Linux e Mac Intel: ainda não disponível</h3>
+            <p>
+              Hoje os instaladores oficiais atendem macOS com chip Apple Silicon e Windows 64-bit.
+              Ainda não há pacote oficial para Linux nem para Mac com processador Intel.
+            </p>
+          </div>
+
+          <section class="accordion-list" aria-label="Avisos de primeira instalação">
+            <details class="glass-card install-accordion">
+              <summary>Primeira abertura no macOS</summary>
+              <div class="accordion-body">
+                <p>
+                  O Flyers ainda não é assinado com um certificado pago da Apple, por isso o macOS pede uma confirmação manual na primeira vez que você abre o app.
+                </p>
+                <ol>
+                  <li>Abra o arquivo <code>Flyers-macOS.dmg</code> e arraste o <strong>Flyers</strong> para a pasta <strong>Aplicativos</strong>.</li>
+                  <li>Tente abrir o Flyers normalmente. Quando o macOS exibir o aviso de desenvolvedor não identificado, clique em <strong>OK</strong>.</li>
+                  <li>Abra <strong>Ajustes do Sistema</strong>, entre em <strong>Privacidade e Segurança</strong>, role até o final e clique em <strong>Abrir Mesmo Assim</strong>.</li>
+                </ol>
+                <p>
+                  Se preferir liberar pelo Terminal, o comando abaixo remove apenas a marca de quarentena que o navegador grava nos arquivos baixados. Use somente se você baixou o instalador desta página oficial e conferiu o SHA-256:
+                </p>
+                <div class="code-row">
+                  <code id="cmd-mac-quarantine">xattr -cr /Applications/Flyers.app</code>
+                  <button type="button" class="btn-copy" data-copy-target="cmd-mac-quarantine" aria-label="Copiar comando de liberação no macOS">Copiar</button>
+                </div>
+              </div>
+            </details>
+
+            <details class="glass-card install-accordion">
+              <summary>Aviso do Windows SmartScreen e Controle de Aplicativos</summary>
+              <div class="accordion-body">
+                <p>
+                  O instalador ainda não possui um certificado comercial pago da Microsoft, por isso o Windows pode exibir um aviso de proteção antes de executar.
+                </p>
+                <ul>
+                  <li>
+                    <strong>Windows SmartScreen ("O Windows protegeu o computador"):</strong> clique em
+                    <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>.
+                  </li>
+                  <li>
+                    <strong>Arquivo marcado como vindo da internet:</strong> clique com o botão direito no instalador, abra
+                    <strong>Propriedades</strong>, marque <strong>Desbloquear</strong> e clique em <strong>OK</strong>.
+                  </li>
+                  <li>
+                    <strong>Alternativa pelo PowerShell:</strong> o comando abaixo remove apenas a marca de download da internet do instalador baixado desta página oficial:
+                  </li>
+                </ul>
+                <div class="code-row">
+                  <code id="cmd-win-unblock">Unblock-File "$env:USERPROFILE\Downloads\Flyers-Windows-Setup.exe"</code>
+                  <button type="button" class="btn-copy" data-copy-target="cmd-win-unblock" aria-label="Copiar comando Unblock-File do Windows">Copiar</button>
+                </div>
+              </div>
+            </details>
+          </section>
+        </div>
+      </section>
+
+      <section class="section" id="como-funciona" aria-labelledby="como-funciona-title">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="como-funciona-title">Como funciona</h2>
+            <p>
+              O Flyers foi desenhado para rodar direto na sua máquina, sem precisar enviar sua operação para um servidor de terceiros.
+            </p>
+          </div>
+
+          <div class="pillars-grid">
+            <article class="glass-card pillar-card">
+              <span class="pillar-num">01</span>
+              <h3>Roda no seu computador</h3>
+              <p>
+                O aplicativo executa na sua estação com navegador dedicado por agente e suporte opcional a container Linux via Docker.
+                Hoje as rotinas agendadas funcionam enquanto o aplicativo está aberto.
+              </p>
+            </article>
+
+            <article class="glass-card pillar-card">
+              <span class="pillar-num">02</span>
+              <h3>Dados, chaves e sessões ficam locais</h3>
+              <p>
+                Histórico de conversas, memória dos agentes, chaves de API e perfis de navegador ficam armazenados na sua máquina, com redação de segredos antes de registros.
+              </p>
+            </article>
+
+            <article class="glass-card pillar-card">
+              <span class="pillar-num">03</span>
+              <h3>Ações externas esperam sua aprovação</h3>
+              <p>
+                Antes de executar ações externas ou comandos sensíveis, o Flyers apresenta um Cartão de Aprovação com nonce de uso único para você aprovar ou recusar.
+              </p>
+            </article>
           </div>
         </div>
+      </section>
 
-        <div>
-          <strong>Guia incluso:</strong> ao abrir pela primeira vez, o Flyers mostra um passo a passo interativo com tudo o que ele faz.
+      <section class="section" id="funcionalidades" aria-labelledby="funcionalidades-title">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="funcionalidades-title">Funcionalidades</h2>
+            <p>
+              Estado real do aplicativo hoje, separando o que já está disponível no instalador do que ainda está em desenvolvimento.
+            </p>
+          </div>
+
+          <div class="features-group">
+            <h3>Disponível agora</h3>
+            <div class="features-grid" id="features-available">
+              <article class="glass-card feature-card">
+                <div class="feature-card-top">
+                  <h4>Chat com vários agentes locais</h4>
+                  <span class="tag-badge tag-available">Disponível</span>
+                </div>
+                <p>Crie agentes com nome, papel, instruções e avatar próprios, com histórico e memória salvos na sua máquina.</p>
+              </article>
+
+              <article class="glass-card feature-card">
+                <div class="feature-card-top">
+                  <h4>Escolha de provedor e modelo</h4>
+                  <span class="tag-badge tag-available">Disponível</span>
+                </div>
+                <p>Use sua chave da Google (Gemini), OpenAI ou xAI (Grok), com validação da chave e seleção de modelo dentro do app.</p>
+              </article>
+
+              <article class="glass-card feature-card">
+                <div class="feature-card-top">
+                  <h4>Cartão de Aprovação para ações externas</h4>
+                  <span class="tag-badge tag-available">Disponível</span>
+                </div>
+                <p>Ações externas e comandos sensíveis pedem sua aprovação com assinatura e nonce de uso único antes de executar.</p>
+              </article>
+
+              <article class="glass-card feature-card">
+                <div class="feature-card-top">
+                  <h4>Navegador por agente com controle na tela</h4>
+                  <span class="tag-badge tag-available">Disponível</span>
+                </div>
+                <p>Cada agente usa um Chromium dedicado com sessões locais. Você pode abrir a tela, acompanhar e assumir para login ou 2FA.</p>
+              </article>
+
+              <article class="glass-card feature-card">
+                <div class="feature-card-top">
+                  <h4>Ambiente Linux opcional com Docker</h4>
+                  <span class="tag-badge tag-available">Disponível</span>
+                </div>
+                <p>Quando o Docker está ativo na estação, os agentes podem usar um container Linux compartilhado com desktop VNC. Sem Docker, o app usa o Chromium local.</p>
+              </article>
+
+              <article class="glass-card feature-card">
+                <div class="feature-card-top">
+                  <h4>Conectores MCP e autenticação OAuth</h4>
+                  <span class="tag-badge tag-available">Disponível</span>
+                </div>
+                <p>Integre ferramentas via protocolo MCP (stdio, HTTP, OAuth PKCE ou Nango), mantendo tokens e configurações no seu computador.</p>
+              </article>
+
+              <article class="glass-card feature-card">
+                <div class="feature-card-top">
+                  <h4>Reuniões no Microsoft Teams com transcrição e resumo</h4>
+                  <span class="tag-badge tag-available">Disponível</span>
+                </div>
+                <p>O agente entra em links do Microsoft Teams, captura áudio para transcrição com o provedor configurado e gera o resumo da reunião.</p>
+              </article>
+
+              <article class="glass-card feature-card">
+                <div class="feature-card-top">
+                  <h4>Pesquisa web e comparação de preços em BRL</h4>
+                  <span class="tag-badge tag-available">Disponível</span>
+                </div>
+                <p>Busca na web integrada ao chat, com extração de preços reais em reais e destaque da menor oferta encontrada.</p>
+              </article>
+
+              <article class="glass-card feature-card">
+                <div class="feature-card-top">
+                  <h4>Rotinas agendadas com o app aberto</h4>
+                  <span class="tag-badge tag-available">Disponível</span>
+                </div>
+                <p>Crie tarefas recorrentes por intervalo para seus agentes executarem enquanto o Flyers estiver aberto no computador.</p>
+              </article>
+
+              <article class="glass-card feature-card">
+                <div class="feature-card-top">
+                  <h4>Geração de imagem e vídeo via API</h4>
+                  <span class="tag-badge tag-available">Disponível</span>
+                </div>
+                <p>Gere imagens e vídeos usando sua chave de Google, OpenAI ou Grok, com escolha de proporção e duração no vídeo (ajustes de qualidade em evolução).</p>
+              </article>
+
+              <article class="glass-card feature-card">
+                <div class="feature-card-top">
+                  <h4>Atualização pelo app com verificação SHA-256</h4>
+                  <span class="tag-badge tag-available">Disponível</span>
+                </div>
+                <p>O Flyers verifica novas versões no canal oficial e confere o hash SHA-256 antes de instalar, recusando downloads sem verificação.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="features-group">
+            <h3>Em desenvolvimento</h3>
+            <div class="features-grid" id="features-in-dev">
+              <article class="glass-card feature-card">
+                <div class="feature-card-top">
+                  <h4>Execução em segundo plano (daemon local)</h4>
+                  <span class="tag-badge tag-dev">Em desenvolvimento</span>
+                </div>
+                <p>Serviço local na bandeja para manter rotinas ativas em segundo plano sem depender da janela aberta.</p>
+              </article>
+
+              <article class="glass-card feature-card">
+                <div class="feature-card-top">
+                  <h4>Refino da geração de imagem e vídeo</h4>
+                  <span class="tag-badge tag-dev">Em desenvolvimento</span>
+                </div>
+                <p>Opções completas de resolução, áudio e controle de qualidade para imagem e vídeo nos provedores compatíveis.</p>
+              </article>
+
+              <article class="glass-card feature-card">
+                <div class="feature-card-top">
+                  <h4>Suporte a Claude e chamada nativa de ferramentas</h4>
+                  <span class="tag-badge tag-dev">Em desenvolvimento</span>
+                </div>
+                <p>Integração direta com a API do Claude e streaming de respostas com ferramentas nativas nos provedores.</p>
+              </article>
+
+              <article class="glass-card feature-card">
+                <div class="feature-card-top">
+                  <h4>Canais de entrada e voz local</h4>
+                  <span class="tag-badge tag-dev">Em desenvolvimento</span>
+                </div>
+                <p>Receber comandos por mensageiros (como Telegram e Slack) e transcrição ou fala local sem depender só de APIs externas.</p>
+              </article>
+
+              <article class="glass-card feature-card">
+                <div class="feature-card-top">
+                  <h4>Assinatura comercial e notarização</h4>
+                  <span class="tag-badge tag-dev">Em desenvolvimento</span>
+                </div>
+                <p>Certificados pagos para eliminar os avisos de primeira abertura no macOS e no Windows SmartScreen.</p>
+              </article>
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div class="status">
-        <span id="release-meta">Distribuição oficial Flyers</span>
-        <a href="https://github.com/LiPeFernandez/flyers-download/releases/latest">Ver todas as versões</a>
-      </div>
+      <section class="section" id="novidades" aria-labelledby="novidades-title">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="novidades-title">Novidades das últimas versões</h2>
+            <p>
+              Histórico resumido das releases oficiais publicadas neste canal de distribuição.
+            </p>
+          </div>
+
+          <div class="releases-list" id="releases-list">
+            <article class="glass-card release-card">
+              <div class="release-head">
+                <h3>
+                  <a href="https://github.com/LiPeFernandez/flyers-download/releases/latest" rel="noopener noreferrer">
+                    Última release oficial
+                  </a>
+                </h3>
+              </div>
+              <p class="release-text">
+                Consulte as notas completas da última versão diretamente na página de releases do GitHub.
+              </p>
+            </article>
+          </div>
+
+          <div class="releases-footer">
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/LiPeFernandez/flyers-download/releases"
+              rel="noopener noreferrer"
+            >
+              Ver todas as versões
+            </a>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <script>
-      (async () => {
-        const isWin = /Windows/i.test(navigator.userAgent);
-        const btnMac = document.getElementById("btn-mac");
-        const btnWin = document.getElementById("btn-win");
-        const btnWinMsi = document.getElementById("btn-win-msi");
-        const btnWinZip = document.getElementById("btn-win-zip");
-        const macMeta = document.getElementById("mac-meta");
-        const winMeta = document.getElementById("win-meta");
-        const badge = document.getElementById("version-badge");
-        const container = document.getElementById("downloads");
-        const notesContainer = document.getElementById("install-notes");
-        const winBox = document.getElementById("win-box");
-        const macBox = document.getElementById("mac-box");
-
-        if (isWin) {
-          btnWin.className = "btn primary";
-          btnMac.className = "btn secondary";
-          container.prepend(btnWin);
-          winBox.classList.add("highlight");
-          notesContainer.prepend(winBox);
-        } else {
-          macBox.classList.add("highlight");
-          notesContainer.prepend(macBox);
-        }
-
-        document.querySelectorAll("[data-copy]").forEach((btn) => {
-          btn.addEventListener("click", async () => {
-            const targetId = btn.getAttribute("data-copy");
-            const el = document.getElementById(targetId);
-            if (!el) return;
-            try {
-              await navigator.clipboard.writeText(el.textContent.trim());
-              btn.textContent = "Copiado!";
-              setTimeout(() => {
-                btn.textContent = "Copiar";
-              }, 2000);
-            } catch {
-              btn.textContent = "Selecione e copie";
-            }
-          });
-        });
-
-        const fmtSize = (bytes) => `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-
-        const applyRelease = (release) => {
-          if (!release) return;
-          if (release.tag_name) badge.textContent = release.tag_name;
-          const assets = release.assets || [];
-          const mac = assets.find((a) => a.name.endsWith(".dmg"));
-          const winExe = assets.find((a) => a.name.endsWith(".exe"));
-          const winMsi = assets.find((a) => a.name.endsWith(".msi"));
-          const winZip = assets.find((a) => a.name.endsWith(".zip"));
-
-          if (mac) {
-            btnMac.href = mac.browser_download_url;
-            macMeta.textContent = `Apple Silicon (M1–M4) · ${mac.name} (${fmtSize(mac.size)})`;
-          }
-          if (winExe) {
-            btnWin.href = winExe.browser_download_url;
-            winMeta.textContent = `Windows 10 / 11 (64-bit) · ${winExe.name} (${fmtSize(winExe.size)})`;
-          }
-          if (winMsi && btnWinMsi) {
-            btnWinMsi.href = winMsi.browser_download_url;
-            btnWinMsi.textContent = `Windows alternativo .msi (${fmtSize(winMsi.size)})`;
-          }
-          if (winZip && btnWinZip) {
-            btnWinZip.href = winZip.browser_download_url;
-            btnWinZip.textContent = `Windows portátil .zip (${fmtSize(winZip.size)})`;
-          }
-        };
-
-        try {
-          const manifestRes = await fetch("./latest.json", { cache: "no-cache" });
-          if (manifestRes.ok) {
-            applyRelease(await manifestRes.json());
-            return;
-          }
-        } catch {
-          // fallback para API do GitHub
-        }
-
-        try {
-          const res = await fetch(
-            "https://api.github.com/repos/LiPeFernandez/flyers-download/releases/latest"
-          );
-          if (res.ok) applyRelease(await res.json());
-        } catch {
-          // Mantém links diretos padrão
-        }
-      })();
-    </script>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-row">
+          <p class="footer-meta">
+            Distribuição oficial do Flyers · Versão atual: <strong data-version-text>última versão</strong>
+          </p>
+          <div class="footer-links">
+            <a href="https://github.com/LiPeFernandez/flyers-download/releases" rel="noopener noreferrer">Releases</a>
+            <a href="https://github.com/LiPeFernandez/flyers-download" rel="noopener noreferrer">Repositório flyers-download</a>
+          </div>
+        </div>
+        <p class="footer-meta">
+          Projeto em desenvolvimento. Instaladores e hashes SHA-256 são publicados exclusivamente nas releases oficiais deste repositório.
+        </p>
+      </div>
+    </footer>
   </body>
 </html>

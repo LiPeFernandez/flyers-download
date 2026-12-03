@@ -1,0 +1,119 @@
+{
+  "updated_at": "2026-12-03",
+  "available": [
+    {
+      "id": "multi-agents",
+      "title": "Chat com vários agentes locais",
+      "description": "Crie agentes com nome, papel, instruções e avatar próprios, com histórico e memória salvos na sua máquina.",
+      "status": "available",
+      "status_label": "Disponível"
+    },
+    {
+      "id": "models-and-keys",
+      "title": "Escolha de provedor e modelo",
+      "description": "Use sua chave da Google (Gemini), OpenAI ou xAI (Grok), com validação da chave e seleção de modelo dentro do app.",
+      "status": "available",
+      "status_label": "Disponível"
+    },
+    {
+      "id": "approval-cards",
+      "title": "Cartão de Aprovação para ações externas",
+      "description": "Ações externas e comandos sensíveis pedem sua aprovação com assinatura e nonce de uso único antes de executar.",
+      "status": "available",
+      "status_label": "Disponível"
+    },
+    {
+      "id": "bot-browser",
+      "title": "Navegador por agente com controle na tela",
+      "description": "Cada agente usa um Chromium dedicado com sessões locais. Você pode abrir a tela, acompanhar e assumir para login ou 2FA.",
+      "status": "available",
+      "status_label": "Disponível"
+    },
+    {
+      "id": "docker-vm",
+      "title": "Ambiente Linux opcional com Docker",
+      "description": "Quando o Docker está ativo na estação, os agentes podem usar um container Linux compartilhado com desktop VNC. Sem Docker, o app usa o Chromium local.",
+      "status": "available",
+      "status_label": "Disponível"
+    },
+    {
+      "id": "mcp-oauth",
+      "title": "Conectores MCP e autenticação OAuth",
+      "description": "Integre ferramentas via protocolo MCP (stdio, HTTP, OAuth PKCE ou Nango), mantendo tokens e configurações no seu computador.",
+      "status": "available",
+      "status_label": "Disponível"
+    },
+    {
+      "id": "teams-meetings",
+      "title": "Reuniões no Microsoft Teams com transcrição e resumo",
+      "description": "O agente entra em links do Microsoft Teams, captura áudio para transcrição com o provedor configurado e gera o resumo da reunião.",
+      "status": "available",
+      "status_label": "Disponível"
+    },
+    {
+      "id": "web-search-prices",
+      "title": "Pesquisa web e comparação de preços em BRL",
+      "description": "Busca na web integrada ao chat, com extração de preços reais em reais e destaque da menor oferta encontrada.",
+      "status": "available",
+      "status_label": "Disponível"
+    },
+    {
+      "id": "routines-open-app",
+      "title": "Rotinas agendadas com o app aberto",
+      "description": "Crie tarefas recorrentes por intervalo para seus agentes executarem enquanto o Flyers estiver aberto no computador.",
+      "status": "available",
+      "status_label": "Disponível"
+    },
+    {
+      "id": "media-generation",
+      "title": "Geração de imagem e vídeo via API",
+      "description": "Gere imagens e vídeos usando sua chave de Google, OpenAI ou Grok, com escolha de proporção e duração no vídeo (ajustes de qualidade em evolução).",
+      "status": "available",
+      "status_label": "Disponível"
+    },
+    {
+      "id": "updater-sha256",
+      "title": "Atualização pelo app com verificação SHA-256",
+      "description": "O Flyers verifica novas versões no canal oficial e confere o hash SHA-256 antes de instalar, recusando downloads sem verificação.",
+      "status": "available",
+      "status_label": "Disponível"
+    }
+  ],
+  "in_development": [
+    {
+      "id": "background-daemon",
+      "title": "Execução em segundo plano (daemon local)",
+      "description": "Serviço local na bandeja para manter rotinas ativas em segundo plano sem depender da janela aberta.",
+      "status": "in_development",
+      "status_label": "Em desenvolvimento"
+    },
+    {
+      "id": "media-quality",
+      "title": "Refino da geração de imagem e vídeo",
+      "description": "Opções completas de resolução, áudio e controle de qualidade para imagem e vídeo nos provedores compatíveis.",
+      "status": "in_development",
+      "status_label": "Em desenvolvimento"
+    },
+    {
+      "id": "claude-native-tools",
+      "title": "Suporte a Claude e chamada nativa de ferramentas",
+      "description": "Integração direta com a API do Claude e streaming de respostas com ferramentas nativas nos provedores.",
+      "status": "in_development",
+      "status_label": "Em desenvolvimento"
+    },
+    {
+      "id": "channels-and-voice",
+      "title": "Canais de entrada e voz local",
+      "description": "Receber comandos por mensageiros (como Telegram e Slack) e transcrição ou fala local sem depender só de APIs externas.",
+      "status": "in_development",
+      "status_label": "Em desenvolvimento"
+    },
+    {
+      "id": "signed-installers",
+      "title": "Assinatura comercial e notarização",
+      "description": "Certificados pagos para eliminar os avisos de primeira abertura no macOS e no Windows SmartScreen.",
+      "status": "in_development",
+      "status_label": "Em desenvolvimento"
+    }
+  ]
+}
