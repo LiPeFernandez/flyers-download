@@ -1,33 +1,33 @@
 {
-  "tag_name": "v0.1.8",
-  "name": "Flyers v0.1.8",
-  "body": "## Novidades da v0.1.8\n\n- **Distribuição Windows aprimorada**: adicionados metadados oficiais do pacote (`publisher`, `copyright`, `homepage`), instalador `.msi` com suporte a Português (Brasil) e pacote alternativo **Portátil (`.zip`)** pronto para extrair e abrir sem precisar instalar.\n- **Pipeline preparado para assinatura Authenticode opcional**: suporte automático via secrets no CI caso um certificado Windows seja configurado futuramente.\n- **Guia de instalação atualizado para Windows 11**: instruções claras para desbloquear avisos do SmartScreen e do Controle Inteligente de Aplicativos.\n\n### Instaladores\n- **macOS (Apple Silicon):** `Flyers-macOS.dmg` (abra o arquivo e arraste `Flyers` para `Aplicativos`).\n- **Windows:** `Flyers-Windows-Setup.exe` (recomendado), `Flyers-Windows.msi` ou `Flyers-Windows-Portable.zip` (sem instalação).",
-  "published_at": "2026-12-03T03:11:24Z",
-  "html_url": "https://github.com/LiPeFernandez/flyers-download/releases/tag/v0.1.8",
+  "tag_name": "v0.1.9",
+  "name": "Flyers v0.1.9",
+  "body": "## Novidades da v0.1.9\n\n- **Empacotamento e identidade alinhados**: pacote desktop renomeado para `flyers-desktop` com versão única `0.1.9` entre workspace Rust, frontend e bundle Tauri, preservando o instalador e os dados locais.\n- **Qualidade e estabilidade no desktop**: suíte de CI ampliada para macOS e Windows com testes unitários do frontend (Vitest), testes do app desktop e validação automática de versão e licença.\n- **Verificação mais confiável de ambiente**: detecção de Docker corrigida para não travar com processos pendentes e validação de integridade SHA-256 em modo seguro no atualizador.\n\n### Instaladores\n- **macOS (Apple Silicon):** `Flyers-macOS.dmg` (abra o arquivo e arraste `Flyers` para `Aplicativos`).\n- **Windows:** `Flyers-Windows-Setup.exe` (recomendado), `Flyers-Windows.msi` ou `Flyers-Windows-Portable.zip` (sem instalação).",
+  "published_at": "2026-12-03T18:20:43Z",
+  "html_url": "https://github.com/LiPeFernandez/flyers-download/releases/tag/v0.1.9",
   "assets": [
     {
       "name": "Flyers-macOS.dmg",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.1.8/Flyers-macOS.dmg",
-      "size": 6488247,
-      "digest": "sha256:a474ec88d23972b070ff37ed5d92e026392f55273437b1350075123fa4c01a99"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.1.9/Flyers-macOS.dmg",
+      "size": 6541044,
+      "digest": "sha256:5d7673182546dfdff17221be93d1c35354b3779401dbd3af25e24df3a804d83a"
     },
     {
       "name": "Flyers-Windows-Setup.exe",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.1.8/Flyers-Windows-Setup.exe",
-      "size": 6451962,
-      "digest": "sha256:e864f1740be7fbcca8e61f90da79b22b6f3d99ede7189fe2d77499ab83d88cba"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.1.9/Flyers-Windows-Setup.exe",
+      "size": 6450395,
+      "digest": "sha256:cc25e7b0c064513c61d01c57306eb87304cdd109353690421c0957deae20c776"
     },
     {
       "name": "Flyers-Windows.msi",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.1.8/Flyers-Windows.msi",
-      "size": 8183808,
-      "digest": "sha256:d3810d955f33c31cde6912c9e25669932ca2b050e0e204ea3c27a9908b88d99b"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.1.9/Flyers-Windows.msi",
+      "size": 8179712,
+      "digest": "sha256:aaaf9ad5a8e00ec5272ba6be5701e6b4f612ab15e71a42764930a1ed88f15025"
     },
     {
       "name": "Flyers-Windows-Portable.zip",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.1.8/Flyers-Windows-Portable.zip",
-      "size": 6155135,
-      "digest": "sha256:adbbcf6f82b72703ed8264b3a082402fc4dc3174fc66e34df69d7f8666b3de62"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.1.9/Flyers-Windows-Portable.zip",
+      "size": 6152193,
+      "digest": "sha256:418f6fd3d3df6fb5c670ce734f1f9f788e4c3c27da13d6d85442abd6b4f7a94c"
     }
   ]
 }
