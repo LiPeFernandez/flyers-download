@@ -3,29 +3,29 @@
   "name": "Flyers v0.2.2",
   "body": "## Novidades da v0.2.2\n\n- **Agentes de notícias funcionam como pedido**: ao criar um agente, o Flyers gera um contrato de trabalho com objetivo, fontes, buscas e formato de entrega, em vez de uma descrição genérica. O agente não responde mais com explicações de como criar agentes.\n- **Pesquisa em várias fontes**: a busca consulta portais variados (g1, Folha, Estadão, BBC, Reuters, CNN Brasil e notícias recentes), remove links repetidos e limita o resultado, em vez de depender de uma única fonte.\n- **Pedido completo preservado**: fontes, frequência e formato citados no pedido não são mais cortados ao criar o agente.\n\n### Instaladores\n- **macOS (Apple Silicon):** `Flyers-macOS.dmg` (abra o arquivo e arraste `Flyers` para `Aplicativos`).\n- **Windows:** `Flyers-Windows-Setup.exe` (recomendado), `Flyers-Windows.msi` ou `Flyers-Windows-Portable.zip` (sem instalação).",
   "published_at": "2026-12-03T23:08:37Z",
-  "html_url": "https://github.com/LiPeFernandez/flyers-download/releases/tag/v0.2.2",
+  "html_url": "https://stflyersrel0ca3ba.blob.core.windows.net/releases/latest/",
   "assets": [
     {
       "name": "Flyers-macOS.dmg",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.2/Flyers-macOS.dmg",
+      "browser_download_url": "https://stflyersrel0ca3ba.blob.core.windows.net/releases/latest/Flyers-macOS.dmg",
       "size": 6547423,
       "digest": "sha256:09762314c0526df27a28d474646e150f10e011551490eaa2b2797e8086aa4aa1"
     },
     {
       "name": "Flyers-Windows-Setup.exe",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.2/Flyers-Windows-Setup.exe",
+      "browser_download_url": "https://stflyersrel0ca3ba.blob.core.windows.net/releases/latest/Flyers-Windows-Setup.exe",
       "size": 6453815,
       "digest": "sha256:d2c972ad5e3e169b351b0a830f8a092a7a3ae2ff2f99c4fe0aecdbeb65b093eb"
     },
     {
       "name": "Flyers-Windows.msi",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.2/Flyers-Windows.msi",
+      "browser_download_url": "https://stflyersrel0ca3ba.blob.core.windows.net/releases/latest/Flyers-Windows.msi",
       "size": 8183808,
       "digest": "sha256:34eee58d3944ba009609e62370fcecc89a4155d79699316f14bb367cbbc19dd0"
     },
     {
       "name": "Flyers-Windows-Portable.zip",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.2/Flyers-Windows-Portable.zip",
+      "browser_download_url": "https://stflyersrel0ca3ba.blob.core.windows.net/releases/latest/Flyers-Windows-Portable.zip",
       "size": 6157245,
       "digest": "sha256:ce7dbf8d3414d4b9543a226caf0b4712e7448efa92d2f00169a9ef07e4b8adf4"
     }
