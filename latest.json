@@ -21,7 +21,7 @@
       "name": "Flyers-Windows.msi",
       "browser_download_url": "https://stflyersrel0ca3ba.blob.core.windows.net/releases/latest/Flyers-Windows.msi",
       "size": 8183808,
-      "digest": "sha256:34eee58d3944ba009609e62370fcecc89a4155d79699316f14bb367cbbc19dd0"
+      "digest": "sha256:b3b80cc42aba8fb1d1090c33d4ec11d1db393bc5cbdf71b442e1fb5109754969"
     },
     {
       "name": "Flyers-Windows-Portable.zip",
