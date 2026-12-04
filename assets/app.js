@@ -1,8 +1,7 @@
 (() => {
   "use strict";
 
-  const REPO = "LiPeFernandez/flyers-download";
-  const API_BASE = `https://api.github.com/repos/${REPO}`;
+  const DOWNLOAD_BASE = "https://stflyersrel0ca3ba.blob.core.windows.net/releases/latest";
   const CACHE_KEY = "flyers_download_release_cache_v1";
   const CACHE_TTL_MS = 10 * 60 * 1000;
 
@@ -13,7 +12,7 @@
       label: "Baixar para macOS",
       shortReq: "Apple Silicon (M1 ou mais novo)",
       cardId: "card-mac",
-      url: `https://github.com/${REPO}/releases/latest/download/Flyers-macOS.dmg`,
+      url: `${DOWNLOAD_BASE}/Flyers-macOS.dmg`,
     },
     winExe: {
       name: "Flyers-Windows-Setup.exe",
@@ -21,7 +20,7 @@
       label: "Baixar para Windows",
       shortReq: "Windows 10 ou 11 (64-bit)",
       cardId: "card-win-exe",
-      url: `https://github.com/${REPO}/releases/latest/download/Flyers-Windows-Setup.exe`,
+      url: `${DOWNLOAD_BASE}/Flyers-Windows-Setup.exe`,
     },
     winMsi: {
       name: "Flyers-Windows.msi",
@@ -29,7 +28,7 @@
       label: "Baixar Windows (.msi)",
       shortReq: "Windows 10 ou 11 (64-bit)",
       cardId: "card-win-msi",
-      url: `https://github.com/${REPO}/releases/latest/download/Flyers-Windows.msi`,
+      url: `${DOWNLOAD_BASE}/Flyers-Windows.msi`,
     },
     winZip: {
       name: "Flyers-Windows-Portable.zip",
@@ -37,7 +36,7 @@
       label: "Baixar Windows portátil (.zip)",
       shortReq: "Windows 10 ou 11 (64-bit)",
       cardId: "card-win-zip",
-      url: `https://github.com/${REPO}/releases/latest/download/Flyers-Windows-Portable.zip`,
+      url: `${DOWNLOAD_BASE}/Flyers-Windows-Portable.zip`,
     },
   };
 
@@ -258,88 +257,6 @@
     }
   }
 
-  function renderReleaseBody(container, bodyText) {
-    if (!bodyText || typeof bodyText !== "string") return;
-    const lines = bodyText
-      .split(/\r?\n/)
-      .map((line) => line.trim())
-      .filter((line) => line.length > 0 && !line.startsWith("#"));
-
-    const bullets = lines
-      .filter((line) => /^[-*]\s+/.test(line))
-      .map((line) =>
-        line
-          .replace(/^[-*]\s+/, "")
-          .replace(/\*\*(.*?)\*\*/g, "$1")
-          .replace(/`([^`]+)`/g, "$1")
-      )
-      .slice(0, 6);
-
-    if (bullets.length > 0) {
-      const ul = document.createElement("ul");
-      ul.className = "release-notes";
-      for (const item of bullets) {
-        const li = document.createElement("li");
-        li.textContent = item;
-        ul.appendChild(li);
-      }
-      container.appendChild(ul);
-      return;
-    }
-
-    const p = document.createElement("p");
-    p.className = "release-text";
-    p.textContent = lines.slice(0, 4).join("\n");
-    container.appendChild(p);
-  }
-
-  function renderReleases(releases) {
-    const list = document.getElementById("releases-list");
-    if (!list || !Array.isArray(releases) || releases.length === 0) return;
-
-    const valid = releases
-      .filter((rel) => rel && !rel.draft && typeof rel.tag_name === "string")
-      .slice(0, 3);
-    if (valid.length === 0) return;
-
-    const frag = document.createDocumentFragment();
-    for (const rel of valid) {
-      const article = document.createElement("article");
-      article.className = "glass-card release-card";
-
-      const head = document.createElement("div");
-      head.className = "release-head";
-
-      const h3 = document.createElement("h3");
-      const link = document.createElement("a");
-      const safeUrl =
-        typeof rel.html_url === "string" &&
-        rel.html_url.startsWith(`https://github.com/${REPO}/`)
-          ? rel.html_url
-          : `https://github.com/${REPO}/releases`;
-      link.href = safeUrl;
-      link.rel = "noopener noreferrer";
-      link.textContent = rel.name || rel.tag_name;
-      h3.appendChild(link);
-      head.appendChild(h3);
-
-      const dateStr = formatDate(rel.published_at);
-      if (dateStr) {
-        const time = document.createElement("time");
-        time.className = "release-date";
-        time.dateTime = rel.published_at;
-        time.textContent = dateStr;
-        head.appendChild(time);
-      }
-
-      article.appendChild(head);
-      renderReleaseBody(article, rel.body);
-      frag.appendChild(article);
-    }
-
-    list.replaceChildren(frag);
-  }
-
   function renderFeatures(data) {
     if (!data || typeof data !== "object") return;
     const renderList = (items, containerId, badgeClass) => {
@@ -399,18 +316,6 @@
       );
     } catch {
       // Ignora erro de quota ou modo privado
-    }
-  }
-
-  async function fetchJson(url) {
-    try {
-      const res = await fetch(url, {
-        headers: { Accept: "application/vnd.github+json" },
-      });
-      if (!res.ok) return null;
-      return await res.json();
-    } catch {
-      return null;
     }
   }
 
@@ -488,76 +393,22 @@
     const cached = readCache();
 
     let latest = cached ? cached.latest : null;
-    let releases = cached ? cached.releases : null;
     let shaSums = cached ? cached.shaSums || {} : {};
 
     if (!latest) {
-      // Primeiro lê latest.json estático (sem limite da API), depois tenta a API do GitHub
-      const [localLatest, apiLatest, apiReleases] = await Promise.all([
-        fetchLocalJson("./latest.json"),
-        fetchJson(`${API_BASE}/releases/latest`),
-        fetchJson(`${API_BASE}/releases?per_page=3`),
-      ]);
-
-      latest = apiLatest || localLatest;
-      releases = Array.isArray(apiReleases) && apiReleases.length > 0
-        ? apiReleases
-        : latest
-          ? [latest]
-          : null;
-
-      // Se a API não trouxe digest nos assets, tenta usar os digests de latest.json da mesma tag
-      if (
-        latest &&
-        localLatest &&
-        latest.tag_name === localLatest.tag_name &&
-        Array.isArray(localLatest.assets)
-      ) {
-        for (const localAsset of localLatest.assets) {
-          const hash = normalizeSha(localAsset && localAsset.digest);
-          if (hash && localAsset.name) {
-            shaSums[localAsset.name] = hash;
-          }
-        }
-      }
-
-      const hasShaSum = await (async () => {
-        if (!latest || !Array.isArray(latest.assets)) return false;
-        const missingSha = Object.values(ASSETS).some((spec) => {
-          const found = findAsset(latest.assets, spec);
-          if (!found) return false;
-          return !normalizeSha(found.digest) && !normalizeSha(shaSums[spec.name]);
-        });
-        if (!missingSha) return false;
-        const sumsAsset = latest.assets.find(
-          (item) => item && item.name === "SHA256SUMS.txt" && typeof item.url === "string"
-        );
-        if (!sumsAsset) return false;
-        try {
-          const res = await fetch(sumsAsset.url, {
-            headers: { Accept: "application/octet-stream" },
-          });
-          if (!res.ok) return false;
-          Object.assign(shaSums, parseSha256Sums(await res.text()));
-          return true;
-        } catch {
-          return false;
-        }
-      })();
-      void hasShaSum;
-
+      latest = await fetchLocalJson("./latest.json");
       if (latest) {
-        writeCache({ latest, releases, shaSums });
+        for (const asset of latest.assets || []) {
+          const hash = normalizeSha(asset && asset.digest);
+          if (hash && asset.name) shaSums[asset.name] = hash;
+        }
+        writeCache({ latest, shaSums });
       }
     }
 
     if (latest) {
       applyLatestRelease(latest, shaSums, platform);
     }
-    if (releases) {
-      renderReleases(releases);
-    }
-
     const featuresData = await featuresPromise;
     if (featuresData) {
       renderFeatures(featuresData);
