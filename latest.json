@@ -1,33 +1,33 @@
 {
-  "tag_name": "v0.2.4",
-  "name": "Flyers v0.2.4",
-  "body": "## Novidades da v0.2.4\n\n### Instaladores\n- **macOS (Apple Silicon):** `Flyers-macOS.dmg`.\n- **Windows:** `Flyers-Windows-Setup.exe` (recomendado), `Flyers-Windows.msi` ou `Flyers-Windows-Portable.zip`.",
-  "published_at": "2026-12-04T21:14:04Z",
-  "html_url": "https://github.com/LiPeFernandez/flyers-download/releases/tag/v0.2.4",
+  "tag_name": "v0.2.5",
+  "name": "Flyers v0.2.5",
+  "body": "## Novidades da v0.2.5\n\n### Vídeos\n- **Perguntas do vídeo em cards**: as clarificações antes de gerar o vídeo aparecem como cards com opções clicáveis e campo livre para resposta própria.\n- **Botão Enviar respostas**: todas as respostas são enviadas de uma vez, num único envio.\n- **Limite de 15 s por vídeo nesta versão**: a versão atual gera vídeos de até 15 segundos. Vídeos mais longos ficam para uma versão futura.\n\n### Correções\n- **Player de vídeo corrigido**: o player de vídeo não trava mais ao reproduzir.\n\n### Instaladores\n- **macOS (Apple Silicon):** `Flyers-macOS.dmg` (abra o arquivo e arraste `Flyers` para `Aplicativos`).\n- **Windows:** `Flyers-Windows-Setup.exe` (recomendado), `Flyers-Windows.msi` ou `Flyers-Windows-Portable.zip` (sem instalação).",
+  "published_at": "2026-12-05T21:04:25Z",
+  "html_url": "https://github.com/LiPeFernandez/flyers-download/releases/tag/v0.2.5",
   "assets": [
     {
       "name": "Flyers-macOS.dmg",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.4/Flyers-macOS.dmg",
-      "size": 6516772,
-      "digest": "sha256:98da9f3265a5758b0ad1d88420dffe15514bbf7511704cf4ef97dcde747e02ce"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.5/Flyers-macOS.dmg",
+      "size": 6519906,
+      "digest": "sha256:ad73819658d9400a85f6ea37f21f4e056091f3015ca80db6fa081b672cc8cae9"
     },
     {
       "name": "Flyers-Windows-Setup.exe",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.4/Flyers-Windows-Setup.exe",
-      "size": 6466519,
-      "digest": "sha256:e73ec8e779150020a5d045a04690b3cedda7d3557f413a7e6555333a808cc35e"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.5/Flyers-Windows-Setup.exe",
+      "size": 6471552,
+      "digest": "sha256:94aa7f268d820cc083de0ab5a888bfed4f6c8f283254cac253979696c7237279"
     },
     {
       "name": "Flyers-Windows.msi",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.4/Flyers-Windows.msi",
-      "size": 8204288,
-      "digest": "sha256:543f529e79cd05632696d74473943571efdb0820a625a33555dc605df9fb5c6e"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.5/Flyers-Windows.msi",
+      "size": 8208384,
+      "digest": "sha256:5bcfb5114da143e56ff608cb921a38f83b669a30ae4f56eb83bd7afbe6545865"
     },
     {
       "name": "Flyers-Windows-Portable.zip",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.4/Flyers-Windows-Portable.zip",
-      "size": 6031860,
-      "digest": "sha256:1ba0dc5c447eaa993b4180d6a4dcd678a39f228cec88e83c32e3a255830b1cd6"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.5/Flyers-Windows-Portable.zip",
+      "size": 6181672,
+      "digest": "sha256:f3800385349a398c2226a642aa39256073f7ff5a02a6f702717a02afa7136d8c"
     }
   ]
 }
