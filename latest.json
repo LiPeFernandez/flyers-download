@@ -1,27 +1,27 @@
 {
-  "tag_name": "v0.2.8",
-  "name": "Flyers v0.2.8",
-  "body": "## Novidades da v0.2.8\n\n### Vídeos\n- **Concat corrigido**: as cenas são resolvidas contra a pasta de dados do app e conferidas antes da montagem. Se uma cena faltar ou estiver vazia, a mensagem diz qual cena e por quê.\n- **Roteiro falado com 120 s por chamada**: em timeout, há uma nova tentativa e, se ainda falhar, o roteiro é pedido cena a cena.\n- **Plano bloqueado**: se o roteiro falado não ficar pronto, o plano fica bloqueado com o motivo real. Ele não é aprovável e pode ser refeito com \"Tentar o roteiro de novo\".\n- **Aprovação pelo chat**: aprova só com frase explícita (\"aprovado\", \"aprova\", \"aprovo\", \"pode gerar\", \"gera o vídeo\" ou \"pode gerar o vídeo\") e só com plano pendente não bloqueado.\n\n### Instaladores\n- **macOS (Apple Silicon):** `Flyers-macOS.dmg` (abra o arquivo e arraste `Flyers` para `Aplicativos`).\n- **Windows:** `Flyers-Windows-Setup.exe` (recomendado) ou `Flyers-Windows-Portable.zip` (sem instalação).",
-  "published_at": "2026-12-07T12:29:28Z",
-  "html_url": "https://github.com/LiPeFernandez/flyers-download/releases/tag/v0.2.8",
+  "tag_name": "v0.2.9",
+  "name": "Flyers v0.2.9",
+  "body": "## Novidades da v0.2.9\n\n### Conexões (MCP)\n- **Chave Nango embutida**: o instalador carrega a chave da conta Nango. Sem `nango.key` local, o app usa a chave do build automaticamente, inclusive em contas novas. Isso corrige o erro de `GOOGLE_OAUTH_CLIENT_ID` em outros PCs.\n- **Power BI** conecta pela integração Nango `microsoft-power-bi`.\n\n### Narração e voz\n- Correções de narração, voz e player nas cenas de vídeo.\n\n### Vídeo\n- Sidecar **ffmpeg** voltou a ser empacotado (LGPL), como na 0.2.8. A montagem não depende mais do ffmpeg do sistema.\n\n### Origem do build\n- Código: `main` no commit `3e52128` (inclui `673393e`, correção do Power BI).\n- Tag do código `v0.2.9`: `1094cb1` (não movida).\n\n### Instaladores\n- **macOS (Apple Silicon):** `Flyers-macOS.dmg` (ad-hoc; abra e arraste `Flyers` para `Aplicativos`).\n- **Windows:** `Flyers-Windows-Setup.exe` (recomendado; sem assinatura Authenticode) ou `Flyers-Windows-Portable.zip`.\n- Confira os hashes em `SHA256SUMS.txt`.\n",
+  "published_at": "2026-12-07T15:30:00Z",
+  "html_url": "https://github.com/LiPeFernandez/flyers-download/releases/tag/v0.2.9",
   "assets": [
     {
       "name": "Flyers-macOS.dmg",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.8/Flyers-macOS.dmg",
-      "size": 16685626,
-      "digest": "sha256:d15bbb588fab61654d4d18f92ffe8518e1702d1fbb125232a9aec9da3ec0fb3d"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.9/Flyers-macOS.dmg",
+      "size": 15924886,
+      "digest": "sha256:260876819f2524eeecb781d36779ad9c47b17493045a19bf04ccd06d975f9596"
     },
     {
       "name": "Flyers-Windows-Setup.exe",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.8/Flyers-Windows-Setup.exe",
-      "size": 48169034,
-      "digest": "sha256:43472d48bef6dcbe484ee977ba42bfab014eaaa59765b18334a3c0e6dfa7d031"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.9/Flyers-Windows-Setup.exe",
+      "size": 48188479,
+      "digest": "sha256:9bdcb37c330774e03e84f9eb5d7a03ec871a975b8a0e8b481f17e895b302121e"
     },
     {
       "name": "Flyers-Windows-Portable.zip",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.8/Flyers-Windows-Portable.zip",
-      "size": 61951204,
-      "digest": "sha256:3931a070b98248254cee013c02523e48e3f3545a1e84827484c4acfb1c24b5da"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.9/Flyers-Windows-Portable.zip",
+      "size": 61995112,
+      "digest": "sha256:0683f5a828d33e0e6190b5d097851429225f4bfa4c024f5174dc0c788ecdb683"
     }
   ]
 }
