@@ -1,27 +1,27 @@
 {
-  "tag_name": "v0.2.7",
-  "name": "Flyers v0.2.7",
-  "body": "## Novidades da v0.2.7\n\n### Vídeos\n- **Narração corrigida**: quando o pedido pede narração, cada cena recebe sua fala. Se a narração falhar, o card mostra o motivo real.\n- **Geração por cenas corrigida**: ao aprovar, a geração começa de verdade e o card acompanha cena a cena. Se falhar, o card mostra o erro e permite aprovar ou cancelar de novo.\n\n### Instaladores\n- **macOS (Apple Silicon):** `Flyers-macOS.dmg` (abra o arquivo e arraste `Flyers` para `Aplicativos`).\n- **Windows:** `Flyers-Windows-Setup.exe` (recomendado) ou `Flyers-Windows-Portable.zip` (sem instalação).\n",
-  "published_at": "2026-12-07T04:15:00Z",
-  "html_url": "https://github.com/LiPeFernandez/flyers-download/releases/tag/v0.2.7",
+  "tag_name": "v0.2.8",
+  "name": "Flyers v0.2.8",
+  "body": "## Novidades da v0.2.8\n\n### Vídeos\n- **Concat corrigido**: as cenas são resolvidas contra a pasta de dados do app e conferidas antes da montagem. Se uma cena faltar ou estiver vazia, a mensagem diz qual cena e por quê.\n- **Roteiro falado com 120 s por chamada**: em timeout, há uma nova tentativa e, se ainda falhar, o roteiro é pedido cena a cena.\n- **Plano bloqueado**: se o roteiro falado não ficar pronto, o plano fica bloqueado com o motivo real. Ele não é aprovável e pode ser refeito com \"Tentar o roteiro de novo\".\n- **Aprovação pelo chat**: aprova só com frase explícita (\"aprovado\", \"aprova\", \"aprovo\", \"pode gerar\", \"gera o vídeo\" ou \"pode gerar o vídeo\") e só com plano pendente não bloqueado.\n\n### Instaladores\n- **macOS (Apple Silicon):** `Flyers-macOS.dmg` (abra o arquivo e arraste `Flyers` para `Aplicativos`).\n- **Windows:** `Flyers-Windows-Setup.exe` (recomendado) ou `Flyers-Windows-Portable.zip` (sem instalação).",
+  "published_at": "2026-12-07T12:29:28Z",
+  "html_url": "https://github.com/LiPeFernandez/flyers-download/releases/tag/v0.2.8",
   "assets": [
     {
       "name": "Flyers-macOS.dmg",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.7/Flyers-macOS.dmg",
-      "size": 16679831,
-      "digest": "sha256:f30693c12e6b9578cb2bbf5fdb081ad8d01a370eb4c3816870fb85645b21b3be"
-    },
-    {
-      "name": "Flyers-Windows-Portable.zip",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.7/Flyers-Windows-Portable.zip",
-      "size": 61936950,
-      "digest": "sha256:8a62b27b1bf14afcf97cee945edc9868a5200f34ea098ac582b3338a50c9cb7d"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.8/Flyers-macOS.dmg",
+      "size": 16685626,
+      "digest": "sha256:d15bbb588fab61654d4d18f92ffe8518e1702d1fbb125232a9aec9da3ec0fb3d"
     },
     {
       "name": "Flyers-Windows-Setup.exe",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.7/Flyers-Windows-Setup.exe",
-      "size": 48153883,
-      "digest": "sha256:d6ee40857b4c3e504d5759f2a193f91fe9d484e1f086018f823699560dd4a344"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.8/Flyers-Windows-Setup.exe",
+      "size": 48169034,
+      "digest": "sha256:43472d48bef6dcbe484ee977ba42bfab014eaaa59765b18334a3c0e6dfa7d031"
+    },
+    {
+      "name": "Flyers-Windows-Portable.zip",
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.8/Flyers-Windows-Portable.zip",
+      "size": 61951204,
+      "digest": "sha256:3931a070b98248254cee013c02523e48e3f3545a1e84827484c4acfb1c24b5da"
     }
   ]
 }

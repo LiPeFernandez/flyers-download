@@ -166,7 +166,7 @@
               <div class="platform-actions">
                 <a
                   class="btn btn-primary"
-                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.7/Flyers-macOS.dmg"
+                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.8/Flyers-macOS.dmg"
                   rel="noopener noreferrer"
                 >
                   Baixar Flyers-macOS.dmg
@@ -224,7 +224,7 @@
               <div class="platform-actions">
                 <a
                   class="btn btn-primary"
-                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.7/Flyers-Windows-Setup.exe"
+                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.8/Flyers-Windows-Setup.exe"
                   rel="noopener noreferrer"
                 >
                   Baixar Flyers-Windows-Setup.exe
@@ -235,63 +235,6 @@
                   <div class="code-row">
                     <code id="cmd-verify-win-exe">Get-FileHash .\Flyers-Windows-Setup.exe -Algorithm SHA256</code>
                     <button type="button" class="btn-copy" data-copy-target="cmd-verify-win-exe" aria-label="Copiar comando de verificação do Windows Setup">Copiar</button>
-                  </div>
-                </details>
-              </div>
-            </article>
-
-            <article class="glass-card platform-card" id="card-win-msi">
-              <div class="platform-head">
-                <span class="platform-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M2 3.5 10.8 2v9.2H2V3.5zm9.9-1.7L22 0v11.2h-10.1V1.8zM2 12.6h8.8V22L2 20.5v-7.9zm9.9 0H22V24l-10.1-1.8v-9.6z" />
-                  </svg>
-                </span>
-                <div class="platform-title-wrap">
-                  <div class="platform-title-row">
-                    <h3>Windows 64-bit (MSI)</h3>
-                  </div>
-                  <p class="platform-req">Windows 10 ou 11 (64-bit), pacote instalador alternativo</p>
-                </div>
-              </div>
-
-              <dl class="asset-meta">
-                <div class="asset-meta-row">
-                  <dt>Arquivo</dt>
-                  <dd><code>Flyers-Windows.msi</code></dd>
-                </div>
-                <div class="asset-meta-row">
-                  <dt>Versão</dt>
-                  <dd data-asset-version>última versão</dd>
-                </div>
-                <div class="asset-meta-row">
-                  <dt>Tamanho</dt>
-                  <dd data-asset-size>Ver na release</dd>
-                </div>
-              </dl>
-
-              <div class="sha-block" data-sha-wrap hidden>
-                <span class="sha-label">SHA-256 oficial</span>
-                <div class="code-row">
-                  <code id="sha-win-msi" data-sha-value></code>
-                  <button type="button" class="btn-copy" data-copy-target="sha-win-msi" aria-label="Copiar SHA-256 do pacote Windows MSI">Copiar</button>
-                </div>
-              </div>
-
-              <div class="platform-actions">
-                <a
-                  class="btn btn-secondary"
-                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.6/Flyers-Windows.msi"
-                  rel="noopener noreferrer"
-                >
-                  Baixar Flyers-Windows.msi
-                </a>
-                <details class="verify-details">
-                  <summary>Como verificar o SHA-256</summary>
-                  <p>No PowerShell do Windows, execute o comando abaixo na pasta Downloads:</p>
-                  <div class="code-row">
-                    <code id="cmd-verify-win-msi">Get-FileHash .\Flyers-Windows.msi -Algorithm SHA256</code>
-                    <button type="button" class="btn-copy" data-copy-target="cmd-verify-win-msi" aria-label="Copiar comando de verificação do Windows MSI">Copiar</button>
                   </div>
                 </details>
               </div>
@@ -338,7 +281,7 @@
               <div class="platform-actions">
                 <a
                   class="btn btn-secondary"
-                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.7/Flyers-Windows-Portable.zip"
+                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.8/Flyers-Windows-Portable.zip"
                   rel="noopener noreferrer"
                 >
                   Baixar Flyers-Windows-Portable.zip
@@ -613,6 +556,16 @@
           <div class="releases-list" id="releases-list">
             <article class="glass-card release-card">
               <div class="release-head">
+                <h3>Versão 0.2.8</h3>
+              </div>
+              <div class="release-text">
+<ul class="release-list"><li><strong>Concatenação de cenas corrigida</strong>: as cenas são resolvidas contra a pasta de dados do app e conferidas antes da montagem; se uma cena faltar, a mensagem diz qual.</li><li><strong>Roteiro falado com 120 s</strong>: em timeout há nova tentativa e, se falhar, o roteiro é pedido cena a cena.</li><li><strong>Plano bloqueado com motivo</strong>: se o roteiro falado não ficar pronto, o plano fica bloqueado e pode ser refeito com "Tentar o roteiro de novo".</li><li><strong>Aprovação pelo chat</strong>: aprova só com frase explícita e só com plano pendente não bloqueado.</li></ul>
+<h4 class="release-subhead">Instaladores</h4>
+<ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado) ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li></ul>
+              </div>
+            </article>
+            <article class="glass-card release-card">
+              <div class="release-head">
                 <h3>Versão 0.2.7</h3>
               </div>
               <div class="release-text">
@@ -628,7 +581,7 @@
               <div class="release-text">
 <ul class="release-list"><li><strong>Vídeos longos por cenas</strong>: o vídeo é montado cena a cena, com duração definida pelo roteiro.</li><li><strong>Lugar real nas cenas</strong>: quando o roteiro cita um lugar, o app busca uma foto real no Wikimedia Commons.</li><li><strong>Narração</strong>: a narração usa a voz xAI, com fallback automático para a OpenAI.</li><li><strong>Legendas queimadas</strong>: o vídeo final sai com legendas embutidas.</li></ul>
 <h4 class="release-subhead">Instaladores</h4>
-<ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado), <code>Flyers-Windows.msi</code> ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li></ul>
+<ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado) ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li></ul>
               </div>
             </article>
             <article class="glass-card release-card">
@@ -638,7 +591,7 @@
               <div class="release-text">
 <ul class="release-list"><li><strong>Perguntas do vídeo em cards</strong>: as clarificações antes de gerar o vídeo aparecem como cards com opções clicáveis e campo livre para resposta própria.</li><li><strong>Botão Enviar respostas</strong>: todas as respostas são enviadas de uma vez, num único envio.</li><li><strong>Limite de 15 s por vídeo nesta versão</strong>: a versão atual gera vídeos de até 15 segundos. Vídeos mais longos ficam para uma versão futura.</li><li><strong>Player de vídeo corrigido</strong>: o player de vídeo não trava mais ao reproduzir.</li></ul>
 <h4 class="release-subhead">Instaladores</h4>
-<ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado), <code>Flyers-Windows.msi</code> ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li></ul>
+<ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado) ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li></ul>
               </div>
             </article>
             <article class="glass-card release-card">
@@ -648,7 +601,7 @@
               <div class="release-text">
 <ul class="release-list"><li><strong>Rodapé da barra lateral com as tarefas corrigido</strong>: a lista de tarefas no painel tem o layout ajustado (textos longos com reticências, sem estourar a coluna).</li><li><strong>Tarefas em segundo plano (F2)</strong>: as tarefas de geração rodam em segundo plano e podem ser acompanhadas na lista de tarefas, sem depender da tela aberta.</li><li><strong>Indicador &quot;pensando&quot; e resposta sem trocar de tela</strong>: enquanto o agente trabalha aparece o indicador &quot;Pensando…&quot;, e a resposta é exibida no mesmo flyer, sem precisar mudar de tela.</li></ul>
 <h4 class="release-subhead">Instaladores</h4>
-<ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado), <code>Flyers-Windows.msi</code> ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li></ul>
+<ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado) ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li></ul>
               </div>
             </article>
             <article class="glass-card release-card">
@@ -658,7 +611,7 @@
               <div class="release-text">
 <ul class="release-list"><li><strong>Agentes de notícias funcionam como pedido</strong>: ao criar um agente, o Flyers gera um contrato de trabalho com objetivo, fontes, buscas e formato de entrega, em vez de uma descrição genérica. O agente não responde mais com explicações de como criar agentes.</li><li><strong>Pesquisa em várias fontes</strong>: a busca consulta portais variados (g1, Folha, Estadão, BBC, Reuters, CNN Brasil e notícias recentes), remove links repetidos e limita o resultado, em vez de depender de uma única fonte.</li><li><strong>Pedido completo preservado</strong>: fontes, frequência e formato citados no pedido não são mais cortados ao criar o agente.</li></ul>
 <h4 class="release-subhead">Instaladores</h4>
-<ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado), <code>Flyers-Windows.msi</code> ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li></ul>
+<ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado) ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li></ul>
               </div>
             </article>
             <article class="glass-card release-card">
@@ -668,7 +621,7 @@
               <div class="release-text">
 <ul class="release-list"><li><strong>Conexão de apps sem configuração local</strong>: as conexões OAuth (Gmail, Google Drive, Outlook, Slack, GitHub etc.) funcionam em qualquer computador que instale o Flyers, sem precisar de chave local.</li><li><strong>Pesquisa web somente pelo Google</strong>: removidas as buscas no Bing e no DuckDuckGo e os catálogos Zoom/Buscapé.</li></ul>
 <h4 class="release-subhead">Instaladores</h4>
-<ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado), <code>Flyers-Windows.msi</code> ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li></ul>
+<ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado) ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li></ul>
               </div>
             </article>
             <article class="glass-card release-card">
@@ -678,7 +631,7 @@
               <div class="release-text">
 <ul class="release-list"><li><strong>Pesquisa web com preços reais de produtos no Brasil</strong>: extração limpa de palavras-chave do produto e fallback estruturado em catálogos brasileiros (Zoom/Buscapé) com preços em BRL, loja, imagem, link e destaque automático do menor preço verificado.</li><li><strong>Correção da atualização pelo aplicativo</strong>: corrigido o loop reativo no modal de atualização que mantinha o botão &quot;Atualizar&quot; bloqueado (<code>disabled</code>) e adicionado fechamento por tecla <code>Esc</code>.</li></ul>
 <h4 class="release-subhead">Instaladores</h4>
-<ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado), <code>Flyers-Windows.msi</code> ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li></ul>
+<ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado) ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li></ul>
               </div>
             </article>
             <article class="glass-card release-card">
@@ -688,7 +641,7 @@
               <div class="release-text">
 <ul class="release-list"><li><strong>Empacotamento e identidade alinhados</strong>: pacote desktop renomeado para <code>flyers-desktop</code> com versão única <code>0.1.9</code> entre workspace Rust, frontend e bundle Tauri, preservando o instalador e os dados locais.</li><li><strong>Qualidade e estabilidade no desktop</strong>: suíte de CI ampliada para macOS e Windows com testes unitários do frontend (Vitest), testes do app desktop e validação automática de versão e licença.</li><li><strong>Verificação mais confiável de ambiente</strong>: detecção de Docker corrigida para não travar com processos pendentes e validação de integridade SHA-256 em modo seguro no atualizador.</li></ul>
 <h4 class="release-subhead">Instaladores</h4>
-<ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado), <code>Flyers-Windows.msi</code> ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li></ul>
+<ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado) ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li></ul>
               </div>
             </article>
             <article class="glass-card release-card">
@@ -698,7 +651,7 @@
               <div class="release-text">
 <ul class="release-list"><li><strong>Distribuição Windows aprimorada</strong>: adicionados metadados oficiais do pacote (<code>publisher</code>, <code>copyright</code>, <code>homepage</code>), instalador <code>.msi</code> com suporte a Português (Brasil) e pacote alternativo <strong>Portátil (<code>.zip</code>)</strong> pronto para extrair e abrir sem precisar instalar.</li><li><strong>Pipeline preparado para assinatura Authenticode opcional</strong>: suporte automático via secrets no CI caso um certificado Windows seja configurado futuramente.</li><li><strong>Guia de instalação atualizado para Windows 11</strong>: instruções claras para desbloquear avisos do SmartScreen e do Controle Inteligente de Aplicativos.</li></ul>
 <h4 class="release-subhead">Instaladores</h4>
-<ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado), <code>Flyers-Windows.msi</code> ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li></ul>
+<ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado) ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li></ul>
               </div>
             </article>
             <article class="glass-card release-card">
