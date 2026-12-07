@@ -1,33 +1,27 @@
 {
-  "tag_name": "v0.2.6",
-  "name": "Flyers v0.2.6",
-  "body": "## Novidades da v0.2.6\n\n### Vídeos\n- **Vídeos longos por cenas**: o vídeo é montado cena a cena, com duração definida pelo roteiro.\n- **Lugar real nas cenas**: quando o roteiro cita um lugar, o app busca uma foto real no Wikimedia Commons.\n- **Narração**: a narração usa a voz xAI, com fallback automático para a OpenAI.\n- **Legendas queimadas**: o vídeo final sai com legendas embutidas.\n\n### Instaladores\n- **macOS (Apple Silicon):** `Flyers-macOS.dmg` (abra o arquivo e arraste `Flyers` para `Aplicativos`).\n- **Windows:** `Flyers-Windows-Setup.exe` (recomendado), `Flyers-Windows.msi` ou `Flyers-Windows-Portable.zip` (sem instalação).\n",
-  "published_at": "2026-12-07T03:09:27Z",
-  "html_url": "https://github.com/LiPeFernandez/flyers-download/releases/tag/v0.2.6",
+  "tag_name": "v0.2.7",
+  "name": "Flyers v0.2.7",
+  "body": "## Novidades da v0.2.7\n\n### Vídeos\n- **Narração corrigida**: quando o pedido pede narração, cada cena recebe sua fala. Se a narração falhar, o card mostra o motivo real.\n- **Geração por cenas corrigida**: ao aprovar, a geração começa de verdade e o card acompanha cena a cena. Se falhar, o card mostra o erro e permite aprovar ou cancelar de novo.\n\n### Instaladores\n- **macOS (Apple Silicon):** `Flyers-macOS.dmg` (abra o arquivo e arraste `Flyers` para `Aplicativos`).\n- **Windows:** `Flyers-Windows-Setup.exe` (recomendado) ou `Flyers-Windows-Portable.zip` (sem instalação).\n",
+  "published_at": "2026-12-07T04:15:00Z",
+  "html_url": "https://github.com/LiPeFernandez/flyers-download/releases/tag/v0.2.7",
   "assets": [
     {
       "name": "Flyers-macOS.dmg",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.6/Flyers-macOS.dmg",
-      "size": 16732261,
-      "digest": "sha256:279ae3500f0579b2e227842fba4e26d21deef97db09fc4a917d35e07c15ddb8d"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.7/Flyers-macOS.dmg",
+      "size": 16679831,
+      "digest": "sha256:f30693c12e6b9578cb2bbf5fdb081ad8d01a370eb4c3816870fb85645b21b3be"
     },
     {
       "name": "Flyers-Windows-Portable.zip",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.6/Flyers-Windows-Portable.zip",
-      "size": 63658303,
-      "digest": "sha256:d605088c2a7bcec92fb4d03c3255f32fc0647e48df5218d158e00383e1ac3038"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.7/Flyers-Windows-Portable.zip",
+      "size": 61936950,
+      "digest": "sha256:8a62b27b1bf14afcf97cee945edc9868a5200f34ea098ac582b3338a50c9cb7d"
     },
     {
       "name": "Flyers-Windows-Setup.exe",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.6/Flyers-Windows-Setup.exe",
-      "size": 48131006,
-      "digest": "sha256:559d3a0af33aaa9cd8c05e8b9a3ebc3f778646c67cad20d092611c6ae3b4b89b"
-    },
-    {
-      "name": "Flyers-Windows.msi",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.6/Flyers-Windows.msi",
-      "size": 63963136,
-      "digest": "sha256:e59ad179a7772a215e3c8f2a88c678b99387bbce10dd6b001831223a5a4f516a"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.7/Flyers-Windows-Setup.exe",
+      "size": 48153883,
+      "digest": "sha256:d6ee40857b4c3e504d5759f2a193f91fe9d484e1f086018f823699560dd4a344"
     }
   ]
 }
