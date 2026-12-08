@@ -1,27 +1,33 @@
 {
-  "tag_name": "v0.2.9",
-  "name": "Flyers v0.2.9",
-  "body": "## Novidades da v0.2.9\n\n### Conexões (MCP)\n- **Chave Nango embutida**: o instalador carrega a chave da conta Nango. Sem `nango.key` local, o app usa a chave do build automaticamente, inclusive em contas novas. Isso corrige o erro de `GOOGLE_OAUTH_CLIENT_ID` em outros PCs.\n- **Power BI** conecta pela integração Nango `microsoft-power-bi`.\n\n### Narração e voz\n- Correções de narração, voz e player nas cenas de vídeo.\n\n### Vídeo\n- Sidecar **ffmpeg** voltou a ser empacotado (LGPL), como na 0.2.8. A montagem não depende mais do ffmpeg do sistema.\n\n### Origem do build\n- Código: `main` no commit `3e52128` (inclui `673393e`, correção do Power BI).\n- Tag do código `v0.2.9`: `1094cb1` (não movida).\n\n### Instaladores\n- **macOS (Apple Silicon):** `Flyers-macOS.dmg` (ad-hoc; abra e arraste `Flyers` para `Aplicativos`).\n- **Windows:** `Flyers-Windows-Setup.exe` (recomendado; sem assinatura Authenticode) ou `Flyers-Windows-Portable.zip`.\n- Confira os hashes em `SHA256SUMS.txt`.\n",
-  "published_at": "2026-12-07T15:30:00Z",
-  "html_url": "https://github.com/LiPeFernandez/flyers-download/releases/tag/v0.2.9",
+  "tag_name": "v0.3.1",
+  "name": "Flyers v0.3.1",
+  "body": "## Novidades da v0.3.1\n\n### Geração de vídeo\n- **Pipeline narrado invertido**: a fala é gerada primeiro e o clipe é montado com a duração real da narração.\n- **Fala não cortada**: quando o roteiro excede o tempo do vídeo, o áudio é acelerado com `atempo` e a legenda é escalada pelo mesmo fator para continuar sincronizada.\n- **Clipes intermediários na pasta do job**: arquivos parciais são guardados na pasta do job, facilitando inspeção e depuração.\n- **Aprovação do plano sem travar**: o plano de vídeo pendente é persistido no banco, então aprovar não reinicia nem perde o estado.\n- **FFmpeg empacotado como sidecar**: sem fallback para FFmpeg do sistema; no Linux o encoder usa `libx264`.\n- **Roteiro mais tolerante**: o orçamento de palavras substitui o limite rígido de caracteres e é calibrado automaticamente pela voz escolhida.\n\n### Voz automática\n- **Seleção por personagem**: a IA escolhe entre as vozes xAI de acordo com o tom e o personagem do vídeo.\n- **Roteiro mais animado**: narração com ritmo e entonação ajustados para soar mais natural.\n- **QC de cobertura sem pausas**: o controle de qualidade não conta mais as pausas de fala, evitando falsos negativos.\n- **Cards de plano antigos inativos**: planos anteriores ficam inativos quando um novo plano é gerado, evitando aprovação acidental.\n\n### Integrações\n- **Power BI**: mapeado para a integração Nango existente.\n- **Nango nos instaladores**: chave Nango garantida nos builds de release e validada no CI.\n\n### Instaladores\n- **macOS (Apple Silicon):** `Flyers-macOS.dmg` (abra o arquivo e arraste `Flyers` para `Aplicativos`).\n- **Windows:** `Flyers-Windows-Setup.exe` (recomendado) ou `Flyers-Windows-Portable.zip` (sem instalação).",
+  "published_at": "2026-12-08T04:06:06Z",
+  "html_url": "https://github.com/LiPeFernandez/flyers-download/releases/tag/v0.3.1",
   "assets": [
     {
       "name": "Flyers-macOS.dmg",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.9/Flyers-macOS.dmg",
-      "size": 15924886,
-      "digest": "sha256:260876819f2524eeecb781d36779ad9c47b17493045a19bf04ccd06d975f9596"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.1/Flyers-macOS.dmg",
+      "size": 20221138,
+      "digest": "sha256:010fa30041b396e5536f5ee58f28f290102df670a1bf5703e9321da4e6d5d735"
     },
     {
       "name": "Flyers-Windows-Setup.exe",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.9/Flyers-Windows-Setup.exe",
-      "size": 48188479,
-      "digest": "sha256:9bdcb37c330774e03e84f9eb5d7a03ec871a975b8a0e8b481f17e895b302121e"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.1/Flyers-Windows-Setup.exe",
+      "size": 48239982,
+      "digest": "sha256:2f9036df6e067831bb6fbc8307105b80c922a3fb53bd96595e742e31a8fc0328"
+    },
+    {
+      "name": "Flyers-Windows.msi",
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.1/Flyers-Windows.msi",
+      "size": 64118784,
+      "digest": "sha256:b2a94b1d2c1edabf0d1f4da7f00208436c4d5dbc696af5367fc24a5b68cfb922"
     },
     {
       "name": "Flyers-Windows-Portable.zip",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.9/Flyers-Windows-Portable.zip",
-      "size": 61995112,
-      "digest": "sha256:0683f5a828d33e0e6190b5d097851429225f4bfa4c024f5174dc0c788ecdb683"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.1/Flyers-Windows-Portable.zip",
+      "size": 63818871,
+      "digest": "sha256:2c56817ba85db29400a550b0cfff5c4f691d473c0e43e7bacc2fcb664cb9e8de"
     }
   ]
 }

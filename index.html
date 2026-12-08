@@ -166,7 +166,7 @@
               <div class="platform-actions">
                 <a
                   class="btn btn-primary"
-                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.9/Flyers-macOS.dmg"
+                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.1/Flyers-macOS.dmg"
                   rel="noopener noreferrer"
                 >
                   Baixar Flyers-macOS.dmg
@@ -224,7 +224,7 @@
               <div class="platform-actions">
                 <a
                   class="btn btn-primary"
-                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.9/Flyers-Windows-Setup.exe"
+                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.1/Flyers-Windows-Setup.exe"
                   rel="noopener noreferrer"
                 >
                   Baixar Flyers-Windows-Setup.exe
@@ -281,7 +281,7 @@
               <div class="platform-actions">
                 <a
                   class="btn btn-secondary"
-                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v0.2.9/Flyers-Windows-Portable.zip"
+                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.1/Flyers-Windows-Portable.zip"
                   rel="noopener noreferrer"
                 >
                   Baixar Flyers-Windows-Portable.zip
@@ -554,6 +554,16 @@
           </div>
 
           <div class="releases-list" id="releases-list">
+            <article class="glass-card release-card">
+              <div class="release-head">
+                <h3>Versão 0.3.1</h3>
+              </div>
+              <div class="release-text">
+<ul class="release-list"><li><strong>Pipeline narrado invertido</strong>: a fala é gerada primeiro e o clipe é montado com a duração real da narração.</li><li><strong>Fala não cortada</strong>: quando o roteiro excede o tempo do vídeo, o áudio é acelerado com <code>atempo</code> e a legenda é escalada pelo mesmo fator para continuar sincronizada.</li><li><strong>Clipes intermediários na pasta do job</strong>: arquivos parciais são guardados na pasta do job, facilitando inspeção e depuração.</li><li><strong>Aprovação do plano sem travar</strong>: o plano de vídeo pendente é persistido no banco, então aprovar não reinicia nem perde o estado.</li><li><strong>FFmpeg empacotado como sidecar</strong>: sem fallback para FFmpeg do sistema; no Linux o encoder usa <code>libx264</code>.</li><li><strong>Roteiro mais tolerante</strong>: o orçamento de palavras substitui o limite rígido de caracteres e é calibrado automaticamente pela voz escolhida.</li><li><strong>Seleção por personagem</strong>: a IA escolhe entre as vozes xAI de acordo com o tom e o personagem do vídeo.</li><li><strong>Roteiro mais animado</strong>: narração com ritmo e entonação ajustados para soar mais natural.</li><li><strong>QC de cobertura sem pausas</strong>: o controle de qualidade não conta mais as pausas de fala, evitando falsos negativos.</li><li><strong>Cards de plano antigos inativos</strong>: planos anteriores ficam inativos quando um novo plano é gerado, evitando aprovação acidental.</li><li><strong>Power BI</strong> mapeado para a integração Nango existente.</li><li><strong>Nango nos instaladores</strong>: chave Nango garantida nos builds de release e validada no CI.</li></ul>
+<h4 class="release-subhead">Instaladores</h4>
+<ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado) ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li></ul>
+              </div>
+            </article>
             <article class="glass-card release-card">
               <div class="release-head">
                 <h3>Versão 0.2.9</h3>

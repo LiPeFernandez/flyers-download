@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const DOWNLOAD_BASE = "https://stflyersrel0ca3ba.blob.core.windows.net/releases/latest";
+  const DOWNLOAD_BASE = "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.1";
   const CACHE_KEY = "flyers_download_release_cache_v1";
   const CACHE_TTL_MS = 10 * 60 * 1000;
 
@@ -214,6 +214,12 @@
       if (!card) return;
       const found = findAsset(assets, spec);
       resolvedByKey[key] = found;
+
+      // Sincroniza href com a URL canônica da release, quando disponível.
+      const link = card.querySelector("a[href]");
+      if (link && found && found.browser_download_url) {
+        link.setAttribute("href", found.browser_download_url);
+      }
 
       const verEl = card.querySelector("[data-asset-version]");
       const sizeEl = card.querySelector("[data-asset-size]");
