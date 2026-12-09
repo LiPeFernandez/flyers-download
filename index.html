@@ -6,7 +6,7 @@
     <title>Flyers | Seu assistente de IA que roda no seu computador</title>
     <meta
       name="description"
-      content="Baixe o Flyers para macOS (Apple Silicon) ou Windows 64-bit. Seus dados, chaves e sessões ficam locais e ações externas pedem sua aprovação."
+      content="Baixe o Flyers para macOS (Apple Silicon), Windows 64-bit ou Linux 64-bit. Seus dados, chaves e sessões ficam locais e ações externas pedem sua aprovação."
     >
     <meta name="theme-color" content="#0b0d12">
     <meta
@@ -90,7 +90,7 @@
                 <a class="btn btn-secondary" href="#baixar">Outras plataformas e versões</a>
               </div>
               <p id="hero-meta" class="hero-meta">
-                macOS Apple Silicon e Windows 64-bit · última versão disponível nas releases oficiais
+                macOS Apple Silicon, Windows 64-bit e Linux 64-bit · última versão disponível nas releases oficiais
               </p>
             </div>
 
@@ -166,7 +166,7 @@
               <div class="platform-actions">
                 <a
                   class="btn btn-primary"
-                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.1/Flyers-macOS.dmg"
+                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.2/Flyers-macOS.dmg"
                   rel="noopener noreferrer"
                 >
                   Baixar Flyers-macOS.dmg
@@ -224,7 +224,7 @@
               <div class="platform-actions">
                 <a
                   class="btn btn-primary"
-                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.1/Flyers-Windows-Setup.exe"
+                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.2/Flyers-Windows-Setup.exe"
                   rel="noopener noreferrer"
                 >
                   Baixar Flyers-Windows-Setup.exe
@@ -281,7 +281,7 @@
               <div class="platform-actions">
                 <a
                   class="btn btn-secondary"
-                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.1/Flyers-Windows-Portable.zip"
+                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.2/Flyers-Windows-Portable.zip"
                   rel="noopener noreferrer"
                 >
                   Baixar Flyers-Windows-Portable.zip
@@ -296,13 +296,131 @@
                 </details>
               </div>
             </article>
+            <article class="glass-card platform-card" id="card-linux-deb">
+              <div class="platform-head">
+                <span class="platform-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="m7 9 3 3-3 3" /><path d="M13 15h4" /></svg>
+                </span>
+                <div class="platform-title-wrap">
+                  <div class="platform-title-row">
+                    <h3>Linux 64-bit (.deb)</h3>
+                    <span class="tag-badge">Novo</span>
+                  </div>
+                  <p class="platform-req">Ubuntu, Debian e derivados (x86_64), versão inicial</p>
+                </div>
+              </div>
+
+              <dl class="asset-meta">
+                <div class="asset-meta-row">
+                  <dt>Arquivo</dt>
+                  <dd><code>Flyers-Linux.deb</code></dd>
+                </div>
+                <div class="asset-meta-row">
+                  <dt>Versão</dt>
+                  <dd data-asset-version>última versão</dd>
+                </div>
+                <div class="asset-meta-row">
+                  <dt>Tamanho</dt>
+                  <dd data-asset-size>Ver na release</dd>
+                </div>
+              </dl>
+
+              <div class="sha-block" data-sha-wrap hidden>
+                <span class="sha-label">SHA-256 oficial</span>
+                <div class="code-row">
+                  <code id="sha-linux-deb" data-sha-value></code>
+                  <button type="button" class="btn-copy" data-copy-target="sha-linux-deb" aria-label="Copiar SHA-256 do pacote Flyers-Linux.deb">Copiar</button>
+                </div>
+              </div>
+
+              <p class="helper-note">Instale com <code>sudo apt install ./Flyers-Linux.deb</code> na pasta Downloads.</p>
+
+              <div class="platform-actions">
+                <a
+                  class="btn btn-primary"
+                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.2/Flyers-Linux.deb"
+                  rel="noopener noreferrer"
+                >
+                  Baixar Flyers-Linux.deb
+                </a>
+                <details class="verify-details">
+                  <summary>Como verificar o SHA-256</summary>
+                  <p>No terminal, execute o comando abaixo na pasta Downloads:</p>
+                  <div class="code-row">
+                    <code id="cmd-verify-linux-deb">sha256sum Flyers-Linux.deb</code>
+                    <button type="button" class="btn-copy" data-copy-target="cmd-verify-linux-deb" aria-label="Copiar comando de verificação do pacote Flyers-Linux.deb">Copiar</button>
+                  </div>
+                </details>
+              </div>
+            </article>
+            <article class="glass-card platform-card" id="card-linux-appimage">
+              <div class="platform-head">
+                <span class="platform-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="m7 9 3 3-3 3" /><path d="M13 15h4" /></svg>
+                </span>
+                <div class="platform-title-wrap">
+                  <div class="platform-title-row">
+                    <h3>Linux 64-bit (AppImage)</h3>
+                    <span class="tag-badge">Novo</span>
+                  </div>
+                  <p class="platform-req">Outras distribuições Linux (x86_64), sem instalar, versão inicial</p>
+                </div>
+              </div>
+
+              <dl class="asset-meta">
+                <div class="asset-meta-row">
+                  <dt>Arquivo</dt>
+                  <dd><code>Flyers-Linux.AppImage</code></dd>
+                </div>
+                <div class="asset-meta-row">
+                  <dt>Versão</dt>
+                  <dd data-asset-version>última versão</dd>
+                </div>
+                <div class="asset-meta-row">
+                  <dt>Tamanho</dt>
+                  <dd data-asset-size>Ver na release</dd>
+                </div>
+              </dl>
+
+              <div class="sha-block" data-sha-wrap hidden>
+                <span class="sha-label">SHA-256 oficial</span>
+                <div class="code-row">
+                  <code id="sha-linux-appimage" data-sha-value></code>
+                  <button type="button" class="btn-copy" data-copy-target="sha-linux-appimage" aria-label="Copiar SHA-256 do pacote Flyers-Linux.AppImage">Copiar</button>
+                </div>
+              </div>
+
+              <p class="helper-note">Dê permissão de execução com <code>chmod +x Flyers-Linux.AppImage</code> e abra o arquivo.</p>
+
+              <div class="platform-actions">
+                <a
+                  class="btn btn-secondary"
+                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.2/Flyers-Linux.AppImage"
+                  rel="noopener noreferrer"
+                >
+                  Baixar Flyers-Linux.AppImage
+                </a>
+                <details class="verify-details">
+                  <summary>Como verificar o SHA-256</summary>
+                  <p>No terminal, execute o comando abaixo na pasta Downloads:</p>
+                  <div class="code-row">
+                    <code id="cmd-verify-linux-appimage">sha256sum Flyers-Linux.AppImage</code>
+                    <button type="button" class="btn-copy" data-copy-target="cmd-verify-linux-appimage" aria-label="Copiar comando de verificação do pacote Flyers-Linux.AppImage">Copiar</button>
+                  </div>
+                </details>
+              </div>
+            </article>
           </div>
 
           <div class="glass-card unsupported-row">
-            <h3>Linux e Mac Intel: ainda não disponível</h3>
+            <h3>Linux: versão nova, ainda em fase inicial</h3>
             <p>
-              Hoje os instaladores oficiais atendem macOS com chip Apple Silicon e Windows 64-bit.
-              Ainda não há pacote oficial para Linux nem para Mac com processador Intel.
+              A versão para Linux chegou na 0.3.2 e ainda não foi validada em todas as distribuições. A fala ainda não está disponível no Linux.
+              No Linux, a atualização automática ainda não instala a nova versão: para atualizar, baixe o pacote novo nesta página.
+            </p>
+            <h3>Mac Intel: ainda não disponível</h3>
+            <p>
+              Ainda não há pacote oficial para Mac com processador Intel.
             </p>
           </div>
 
@@ -554,6 +672,14 @@
           </div>
 
           <div class="releases-list" id="releases-list">
+            <article class="glass-card release-card">
+              <div class="release-head">
+                <h3>Versão 0.3.2</h3>
+              </div>
+              <div class="release-text">
+<h4 class="release-subhead">Integrações</h4><ul class="release-list"><li><strong>Nango próprio</strong>: o serviço de contas passa a trazer sua própria instância do Nango para gerenciar as integrações.</li><li><strong>Microsoft Teams, SharePoint e Power BI</strong> conectados pelo servidor do Flyers.</li><li>Reconectar, desconectar e confirmar ações dos apps conectados pelo servidor do Flyers.</li><li>Asana, Salesforce e Zoho CRM aparecem como <strong>Em breve</strong>.</li></ul><h4 class="release-subhead">Vídeo</h4><ul class="release-list"><li>Correções na geração, visualização e abertura de vídeos no Windows, com diagnóstico de falhas do player e abertura do arquivo no Explorer.</li><li>Controle de qualidade da narração mais tolerante a pausas naturais, com pausas longas encurtadas e nova tentativa após erro na geração da fala.</li><li>FFmpeg do macOS empacotado na arquitetura Apple Silicon.</li></ul><h4 class="release-subhead">Contas e identidade</h4><ul class="release-list"><li><strong>Tela de entrada</strong> e login com conta Microsoft.</li><li>Fluxo de login Microsoft completo, com vinculação e criação de usuários.</li><li>Cadastro público fechado por padrão.</li></ul><h4 class="release-subhead">Criação de agentes</h4><ul class="release-list"><li>Botão e modal para criar um novo agente.</li><li>Criação de agentes a partir do chat, quando você pede explicitamente.</li></ul><h4 class="release-subhead">Permissões</h4><ul class="release-list"><li>Permissões por conta, com fila, persistência e modal dedicado.</li><li>Leitura de arquivos restrita ao projeto.</li></ul><h4 class="release-subhead">Chat</h4><ul class="release-list"><li>Campo de escrita do chat refeito.</li><li>Enter funciona corretamente ao digitar com teclados de composição (IME).</li></ul><h4 class="release-subhead">Painéis</h4><ul class="release-list"><li>Painel de tarefas com status e detalhes.</li><li>Painel direito do agente simplificado, com seções recolhíveis.</li></ul><h4 class="release-subhead">Biblioteca</h4><ul class="release-list"><li>Biblioteca de arquivos gerados pelo agente, com inclusão automática como memória.</li><li>Arquivos da biblioteca separados por conta, e abertura de arquivos no Windows corrigida.</li></ul><h4 class="release-subhead">Linux</h4><ul class="release-list"><li>Primeira versão para Linux, nos formatos <code>.deb</code> e AppImage.</li></ul><h4 class="release-subhead">Limitações conhecidas</h4><ul class="release-list"><li>A versão Linux ainda não foi validada em todas as distribuições.</li><li>A fala ainda não está disponível no Linux.</li><li>No Linux, a atualização automática ainda não instala a nova versão; baixe o pacote novo nesta página.</li></ul><h4 class="release-subhead">Instaladores</h4><ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado) ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li><li><strong>Linux (novo):</strong> <code>Flyers-Linux.deb</code> ou <code>Flyers-Linux.AppImage</code>.</li></ul>
+              </div>
+            </article>
             <article class="glass-card release-card">
               <div class="release-head">
                 <h3>Versão 0.3.1</h3>

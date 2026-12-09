@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const DOWNLOAD_BASE = "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.1";
+  const DOWNLOAD_BASE = "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.2";
   const CACHE_KEY = "flyers_download_release_cache_v1";
   const CACHE_TTL_MS = 10 * 60 * 1000;
 
@@ -37,6 +37,22 @@
       shortReq: "Windows 10 ou 11 (64-bit)",
       cardId: "card-win-zip",
       url: `${DOWNLOAD_BASE}/Flyers-Windows-Portable.zip`,
+    },
+    linuxDeb: {
+      name: "Flyers-Linux.deb",
+      ext: ".deb",
+      label: "Baixar para Linux (.deb)",
+      shortReq: "Linux 64-bit (x86_64)",
+      cardId: "card-linux-deb",
+      url: `${DOWNLOAD_BASE}/Flyers-Linux.deb`,
+    },
+    linuxAppImage: {
+      name: "Flyers-Linux.AppImage",
+      ext: ".AppImage",
+      label: "Baixar para Linux (AppImage)",
+      shortReq: "Linux 64-bit (x86_64)",
+      cardId: "card-linux-appimage",
+      url: `${DOWNLOAD_BASE}/Flyers-Linux.AppImage`,
     },
   };
 
@@ -181,7 +197,7 @@
       if (msgEl) {
         if (platform === "linux") {
           msgEl.textContent =
-            "O Flyers ainda não tem instalador para Linux. Abra esta página em um Mac com Apple Silicon ou em um PC com Windows 64-bit.";
+            "A versão para Linux é nova e ainda está em fase inicial. Baixe o pacote Linux na seção Baixar o Flyers.";
         } else {
           msgEl.textContent =
             "O Flyers é um aplicativo de computador. Abra esta página no seu Mac (Apple Silicon) ou PC (Windows 64-bit).";

@@ -1,33 +1,39 @@
 {
-  "tag_name": "v0.3.1",
-  "name": "Flyers v0.3.1",
-  "body": "## Novidades da v0.3.1\n\n### Geração de vídeo\n- **Pipeline narrado invertido**: a fala é gerada primeiro e o clipe é montado com a duração real da narração.\n- **Fala não cortada**: quando o roteiro excede o tempo do vídeo, o áudio é acelerado com `atempo` e a legenda é escalada pelo mesmo fator para continuar sincronizada.\n- **Clipes intermediários na pasta do job**: arquivos parciais são guardados na pasta do job, facilitando inspeção e depuração.\n- **Aprovação do plano sem travar**: o plano de vídeo pendente é persistido no banco, então aprovar não reinicia nem perde o estado.\n- **FFmpeg empacotado como sidecar**: sem fallback para FFmpeg do sistema; no Linux o encoder usa `libx264`.\n- **Roteiro mais tolerante**: o orçamento de palavras substitui o limite rígido de caracteres e é calibrado automaticamente pela voz escolhida.\n\n### Voz automática\n- **Seleção por personagem**: a IA escolhe entre as vozes xAI de acordo com o tom e o personagem do vídeo.\n- **Roteiro mais animado**: narração com ritmo e entonação ajustados para soar mais natural.\n- **QC de cobertura sem pausas**: o controle de qualidade não conta mais as pausas de fala, evitando falsos negativos.\n- **Cards de plano antigos inativos**: planos anteriores ficam inativos quando um novo plano é gerado, evitando aprovação acidental.\n\n### Integrações\n- **Power BI**: mapeado para a integração Nango existente.\n- **Nango nos instaladores**: chave Nango garantida nos builds de release e validada no CI.\n\n### Instaladores\n- **macOS (Apple Silicon):** `Flyers-macOS.dmg` (abra o arquivo e arraste `Flyers` para `Aplicativos`).\n- **Windows:** `Flyers-Windows-Setup.exe` (recomendado) ou `Flyers-Windows-Portable.zip` (sem instalação).",
-  "published_at": "2026-12-08T04:06:06Z",
-  "html_url": "https://github.com/LiPeFernandez/flyers-download/releases/tag/v0.3.1",
+  "tag_name": "v0.3.2",
+  "name": "Flyers v0.3.2",
+  "body": "## Novidades da v0.3.2\n\n### Integrações\n- **Nango próprio**: o serviço de contas passa a trazer sua própria instância do Nango para gerenciar integrações.\n\n### Vídeo no Windows\n- Correções na geração, visualização e abertura de vídeos no Windows.\n\n### Contas e identidade\n- Tela de entrada e login com conta Microsoft.\n- Fluxo SSO Microsoft completo, com vinculação e criação de usuários.\n\n### Criação de agentes\n- Botão e modal para criar novo agente.\n- Criação de agentes a partir do chat.\n\n### Permissões\n- Permissões por conta, com fila, persistência e modal dedicado.\n\n### Chat\n- Campo de escrita do chat refeito.\n\n### Painéis\n- Painel de tarefas com status e detalhes.\n- Painel direito com seções recolhíveis.\n\n### Biblioteca\n- Biblioteca de arquivos do agente, com inclusão automática como memória.\n\n### Linux\n- Preparação para builds no Linux nos formatos AppImage e `.deb`.\n\n## Limitações conhecidas\n\n- O build Linux ainda não foi validado em uma máquina Linux.\n- A fala ainda não está disponível no Linux.\n- No Linux, a atualização automática ainda não instala a nova versão; baixe o pacote novo pela página de downloads.\n\n### Instaladores\n- **macOS (Apple Silicon):** `Flyers-macOS.dmg` (abra o arquivo e arraste `Flyers` para `Aplicativos`).\n- **Windows:** `Flyers-Windows-Setup.exe` (recomendado) ou `Flyers-Windows-Portable.zip` (sem instalação).\n- **Linux (novo):** `Flyers-Linux.deb` ou `Flyers-Linux.AppImage`.",
+  "published_at": "2026-12-09T19:54:43Z",
+  "html_url": "https://github.com/LiPeFernandez/flyers-download/releases/tag/v0.3.2",
   "assets": [
     {
       "name": "Flyers-macOS.dmg",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.1/Flyers-macOS.dmg",
-      "size": 20221138,
-      "digest": "sha256:010fa30041b396e5536f5ee58f28f290102df670a1bf5703e9321da4e6d5d735"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.2/Flyers-macOS.dmg",
+      "size": 19148094,
+      "digest": "sha256:8823593ada29f8376c7067d38a4f970c26681db2c2c2c1c3832aab33f7c38c07"
     },
     {
       "name": "Flyers-Windows-Setup.exe",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.1/Flyers-Windows-Setup.exe",
-      "size": 48239982,
-      "digest": "sha256:2f9036df6e067831bb6fbc8307105b80c922a3fb53bd96595e742e31a8fc0328"
-    },
-    {
-      "name": "Flyers-Windows.msi",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.1/Flyers-Windows.msi",
-      "size": 64118784,
-      "digest": "sha256:b2a94b1d2c1edabf0d1f4da7f00208436c4d5dbc696af5367fc24a5b68cfb922"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.2/Flyers-Windows-Setup.exe",
+      "size": 48331973,
+      "digest": "sha256:b2ee87581417518cdc11eb38175c78b56e8206633139a68795be24691a989576"
     },
     {
       "name": "Flyers-Windows-Portable.zip",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.1/Flyers-Windows-Portable.zip",
-      "size": 63818871,
-      "digest": "sha256:2c56817ba85db29400a550b0cfff5c4f691d473c0e43e7bacc2fcb664cb9e8de"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.2/Flyers-Windows-Portable.zip",
+      "size": 61960517,
+      "digest": "sha256:f6068621565f291183b6825b1f1a0f9c4f805233407ce224a650435eef85e4f0"
+    },
+    {
+      "name": "Flyers-Linux.deb",
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.2/Flyers-Linux.deb",
+      "size": 68729812,
+      "digest": "sha256:2fdaf7e013c81a0a376c721ebaf7b949aefdfedff14b64851ba19014f0b25fd0"
+    },
+    {
+      "name": "Flyers-Linux.AppImage",
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.2/Flyers-Linux.AppImage",
+      "size": 157768184,
+      "digest": "sha256:dd933f227b56daa3509299b622fcd071837ac5330ef9ad4cfe6bf65f3c6631b0"
     }
   ]
 }

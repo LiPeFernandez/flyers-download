@@ -38,4 +38,6 @@ O atualizador automático do Flyers e os links diretos dependem destes nomes exa
 - `Flyers-Windows-Setup.exe` (Windows 64-bit, instalador padrão)
 - `Flyers-Windows.msi` (Windows 64-bit, instalador MSI)
 - `Flyers-Windows-Portable.zip` (Windows 64-bit, portátil sem instalação, quando publicado na release)
+- `Flyers-Linux.deb` (Linux 64-bit, pacote .deb)
+- `Flyers-Linux.AppImage` (Linux 64-bit, AppImage)
 - `SHA256SUMS.txt` (arquivo de conferência SHA-256 publicado na release)
