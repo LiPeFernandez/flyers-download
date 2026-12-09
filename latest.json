@@ -1,39 +1,39 @@
 {
   "tag_name": "v0.3.2",
   "name": "Flyers v0.3.2",
-  "body": "## Novidades da v0.3.2\n\n### Integrações\n- **Nango próprio**: o serviço de contas passa a trazer sua própria instância do Nango para gerenciar integrações.\n\n### Vídeo no Windows\n- Correções na geração, visualização e abertura de vídeos no Windows.\n\n### Contas e identidade\n- Tela de entrada e login com conta Microsoft.\n- Fluxo SSO Microsoft completo, com vinculação e criação de usuários.\n\n### Criação de agentes\n- Botão e modal para criar novo agente.\n- Criação de agentes a partir do chat.\n\n### Permissões\n- Permissões por conta, com fila, persistência e modal dedicado.\n\n### Chat\n- Campo de escrita do chat refeito.\n\n### Painéis\n- Painel de tarefas com status e detalhes.\n- Painel direito com seções recolhíveis.\n\n### Biblioteca\n- Biblioteca de arquivos do agente, com inclusão automática como memória.\n\n### Linux\n- Preparação para builds no Linux nos formatos AppImage e `.deb`.\n\n## Limitações conhecidas\n\n- O build Linux ainda não foi validado em uma máquina Linux.\n- A fala ainda não está disponível no Linux.\n- No Linux, a atualização automática ainda não instala a nova versão; baixe o pacote novo pela página de downloads.\n\n### Instaladores\n- **macOS (Apple Silicon):** `Flyers-macOS.dmg` (abra o arquivo e arraste `Flyers` para `Aplicativos`).\n- **Windows:** `Flyers-Windows-Setup.exe` (recomendado) ou `Flyers-Windows-Portable.zip` (sem instalação).\n- **Linux (novo):** `Flyers-Linux.deb` ou `Flyers-Linux.AppImage`.",
-  "published_at": "2026-12-09T19:54:43Z",
+  "body": "## Novidades da v0.3.2\n\n### Integrações\n- **Nango próprio**: o serviço de contas passa a trazer sua própria instância do Nango para gerenciar integrações.\n\n### Vídeo no Windows\n- Correções na geração, visualização e abertura de vídeos no Windows.\n\n### Contas e identidade\n- Tela de entrada e login com conta Microsoft.\n- Fluxo SSO Microsoft completo, com vinculação e criação de usuários.\n\n### Criação de agentes\n- Botão e modal para criar novo agente.\n- Criação de agentes a partir do chat.\n\n### Permissões\n- Permissões por conta, com fila, persistência e modal dedicado.\n\n### Chat\n- Campo de escrita do chat refeito.\n\n### Painéis\n- Painel de tarefas com status e detalhes.\n- Painel direito com seções recolhíveis.\n\n### Biblioteca\n- Biblioteca de arquivos do agente, com inclusão automática como memória.\n\n### Linux\n- Preparação para builds no Linux nos formatos AppImage e `.deb`.\n\n### Correção urgente (substitui a 0.3.2 original)\n- Login obrigatório com conta Flyers (Microsoft ou e-mail e senha); não existe mais uso local sem conta.\n- Recomeço do zero: dados de versões anteriores ficam guardados em `app.flyers.desktop-pre-0.3.2-backup` e não são carregados.\n- Corrigido pedido de permissão antigo que travava a tela ao abrir.\n- Corrigido fechamento do app ao abrir conversas com vídeos.\n\n## Limitações conhecidas\n\n- O build Linux ainda não foi validado em uma máquina Linux.\n- A fala ainda não está disponível no Linux.\n- No Linux, a atualização automática ainda não instala a nova versão; baixe o pacote novo pela página de downloads.\n\n### Instaladores\n- **macOS (Apple Silicon):** `Flyers-macOS.dmg` (abra o arquivo e arraste `Flyers` para `Aplicativos`).\n- **Windows:** `Flyers-Windows-Setup.exe` (recomendado) ou `Flyers-Windows-Portable.zip` (sem instalação).\n- **Linux (novo):** `Flyers-Linux.deb` ou `Flyers-Linux.AppImage`.",
+  "published_at": "2026-12-09T21:00:51Z",
   "html_url": "https://github.com/LiPeFernandez/flyers-download/releases/tag/v0.3.2",
   "assets": [
     {
       "name": "Flyers-macOS.dmg",
       "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.2/Flyers-macOS.dmg",
-      "size": 19148094,
-      "digest": "sha256:8823593ada29f8376c7067d38a4f970c26681db2c2c2c1c3832aab33f7c38c07"
+      "size": 18431107,
+      "digest": "sha256:2ff04093f323973e0e20f651b3f8e7f0ba923d59ce194f626b3e33714b7ddd27"
     },
     {
       "name": "Flyers-Windows-Setup.exe",
       "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.2/Flyers-Windows-Setup.exe",
-      "size": 48331973,
-      "digest": "sha256:b2ee87581417518cdc11eb38175c78b56e8206633139a68795be24691a989576"
+      "size": 48309519,
+      "digest": "sha256:a6fb2e2c49d898262ad043fee557887f584e80f9788a2100b077188945572f89"
     },
     {
       "name": "Flyers-Windows-Portable.zip",
       "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.2/Flyers-Windows-Portable.zip",
-      "size": 61960517,
-      "digest": "sha256:f6068621565f291183b6825b1f1a0f9c4f805233407ce224a650435eef85e4f0"
+      "size": 62157265,
+      "digest": "sha256:3284f6336b6b65448f275d4f62cfb593836b4b482e5ba2396b4a562abebae7c9"
     },
     {
       "name": "Flyers-Linux.deb",
       "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.2/Flyers-Linux.deb",
-      "size": 68729812,
-      "digest": "sha256:2fdaf7e013c81a0a376c721ebaf7b949aefdfedff14b64851ba19014f0b25fd0"
+      "size": 68691774,
+      "digest": "sha256:ef7b948ae04e37b16b951f6f5f5a4d66d64296f073dbd46d3e0332aef9fc6e2f"
     },
     {
       "name": "Flyers-Linux.AppImage",
       "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.2/Flyers-Linux.AppImage",
-      "size": 157768184,
-      "digest": "sha256:dd933f227b56daa3509299b622fcd071837ac5330ef9ad4cfe6bf65f3c6631b0"
+      "size": 157731320,
+      "digest": "sha256:983c7556c36e5a79a95512ebfc7ff37ca45f30775ce2970ac52054d794d990ab"
     }
   ]
 }
