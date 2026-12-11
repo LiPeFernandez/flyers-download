@@ -2,7 +2,7 @@
   "use strict";
 
   const DOWNLOAD_BASE = "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.3";
-  const CACHE_KEY = "flyers_download_release_cache_v1";
+  const CACHE_KEY = "flyers_download_release_cache_" + DOWNLOAD_BASE.split("/").pop();
   const CACHE_TTL_MS = 10 * 60 * 1000;
 
   const ASSETS = {
