@@ -1,39 +1,27 @@
 {
-  "tag_name": "v0.3.3",
-  "name": "Flyers v0.3.3",
-  "body": "## Novidades da v0.3.3\n\n### Brand kit nos vídeos\n- **Site da marca detectado no pedido**, usado como fonte principal da identidade visual.\n- **Extração do brand kit** (logo, nome, resumo e paleta) com cache seguro por conta.\n- Roteiro usa o brand kit, com validação da marca e das fontes.\n- Paleta da marca aplicada aos prompts de geração dos clipes.\n- **Acabamento visual de marca** depois da montagem, inclusive em vídeos sem áudio.\n- Card do plano mostra a identidade da marca com logo, nome, resumo e paleta.\n\n### Vídeo\n- Respeita as cenas e durações pedidas: um clipe por cena com prompt próprio, proporção 9:16 enviada ao provedor e clipes curtos cortados no tempo pedido.\n- Storyboard criado pelo modelo quando o pedido não traz cenas, com selo indicando a divisão automática.\n- **Modo mudo**: plano sem voz e sem legenda, com o card escondendo os controles de voz.\n\n### Correções da 0.3.2\n- Login obrigatório: o app só entra com sessão válida no servidor de contas, e o login Microsoft conclui a sessão dentro do app.\n- Dados anteriores às contas são guardados em uma pasta de backup, sem apagar nada, e o app começa do zero.\n- Modal de permissão mostra só os pedidos pendentes do agente aberto.\n- Imagens e vídeos das conversas carregam sob demanda, deixando conversas longas mais leves.\n\n### Limitações conhecidas\n- A versão Linux ainda não foi validada em todas as distribuições.\n- A fala ainda não está disponível no Linux.\n- No Linux, a atualização automática ainda não instala a nova versão; baixe o pacote novo nesta página.\n\n### Instaladores\n- **macOS (Apple Silicon):** `Flyers-macOS.dmg` (abra o arquivo e arraste `Flyers` para `Aplicativos`).\n- **Windows:** `Flyers-Windows-Setup.exe` (recomendado) ou `Flyers-Windows-Portable.zip` (sem instalação).\n- **Linux:** `Flyers-Linux.deb` ou `Flyers-Linux.AppImage`.",
-  "published_at": "2026-12-11T15:02:50Z",
-  "html_url": "https://github.com/LiPeFernandez/flyers-download/releases/tag/v0.3.3",
+  "tag_name": "v0.3.4",
+  "name": "Flyers v0.3.4",
+  "body": "## Novidades da v0.3.4\n\n### Vídeo\n- **Editar cenas** direto no card do plano, com narração e duração de cada cena; deixar a narração vazia gera a cena sem fala.\n- Correção na finalização de vídeos no macOS e no Windows: o FFmpeg empacotado não falha mais com a opção `-preset`.\n\n### Arquivos gerados\n- Botão **Compartilhar** nos arquivos gerados, que no macOS abre o menu nativo de compartilhamento (AirDrop, Mail, Mensagens).\n\n### Permissões\n- Aprovar sempre um comando exato ou um programa para o agente, com a lista de permissões permanentes na tela da conta.\n- Aviso enquanto um comando aprovado está sendo executado.\n\n### Integrações\n- Conexão de apps pelo Nango próprio corrigida no servidor, evitando o erro de sessão expirada na tela de conexão.\n- Tela de conectores atualizada: comandos MCP (npx ou uvx) aparecem como comando local no computador do agente.\n\n### Chat\n- Campo de escrita sem contorno duplo e com altura sempre ajustada ao texto.\n\n### Limitações conhecidas\n- A versão Linux ainda não foi validada em todas as distribuições.\n- A fala ainda não está disponível no Linux.\n- No Linux, a atualização automática ainda não instala a nova versão; baixe o pacote novo nesta página.\n\n### Instaladores\n- **macOS (Apple Silicon):** `Flyers-macOS.dmg` (abra o arquivo e arraste `Flyers` para `Aplicativos`).\n- **Windows:** `Flyers-Windows-Setup.exe` (recomendado) ou `Flyers-Windows-Portable.zip` (sem instalação).\n- **Linux:** os pacotes da 0.3.4 ainda não foram publicados; por enquanto esta página continua oferecendo `Flyers-Linux.deb` e `Flyers-Linux.AppImage` da 0.3.3.",
+  "published_at": "2026-12-11T22:01:58Z",
+  "html_url": "https://github.com/LiPeFernandez/flyers-download/releases/tag/v0.3.4",
   "assets": [
     {
       "name": "Flyers-macOS.dmg",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.3/Flyers-macOS.dmg",
-      "size": 20180846,
-      "digest": "sha256:f08544613585d6f6887b24b52287bdbd7f6b216024abe740dfece46099b6d38a"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.4/Flyers-macOS.dmg",
+      "size": 20189763,
+      "digest": "sha256:53316ceec3b93fe0f11ea13004453e678b9f7b32d0f0d289663498622811bf44"
     },
     {
       "name": "Flyers-Windows-Setup.exe",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.3/Flyers-Windows-Setup.exe",
-      "size": 49096960,
-      "digest": "sha256:01d542b1502b612ffb441875ab0b9986e16d375d73ad6c4ea2854c8e00d244c1"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.4/Flyers-Windows-Setup.exe",
+      "size": 49104557,
+      "digest": "sha256:68a4b11c403337b9b316218570ba0599abcee4600cb6bad47c6aa04e18aa9076"
     },
     {
       "name": "Flyers-Windows-Portable.zip",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.3/Flyers-Windows-Portable.zip",
-      "size": 63063535,
-      "digest": "sha256:53e5e8ec066a40d57d6db702713ba257472d90ed442e2ace9d5f3ca5b4e47bc8"
-    },
-    {
-      "name": "Flyers-Linux.deb",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.3/Flyers-Linux.deb",
-      "size": 69909056,
-      "digest": "sha256:0bcc1bfecbeaa89f262ca6090455d63a4ca1df6cd69d05128c3206ca0f419848"
-    },
-    {
-      "name": "Flyers-Linux.AppImage",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.3/Flyers-Linux.AppImage",
-      "size": 159054328,
-      "digest": "sha256:0c26e4541e52355b57b227aaf71d39ac464ff2ebc1ec2698e163d95190d8c88b"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.4/Flyers-Windows-Portable.zip",
+      "size": 63078279,
+      "digest": "sha256:b2a15fffd753f3853b4b7cb001797c1af7e01590839f86b803ec4cceff71e6f3"
     }
   ]
 }

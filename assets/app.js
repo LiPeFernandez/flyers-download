@@ -1,7 +1,9 @@
 (() => {
   "use strict";
 
-  const DOWNLOAD_BASE = "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.3";
+  const DOWNLOAD_BASE = "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.4";
+  // Pacotes Linux da 0.3.4 ainda não publicados: os cards Linux seguem na 0.3.3.
+  const LINUX_DOWNLOAD_BASE = "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.3";
   const CACHE_KEY = "flyers_download_release_cache_" + DOWNLOAD_BASE.split("/").pop();
   const CACHE_TTL_MS = 10 * 60 * 1000;
 
@@ -44,7 +46,7 @@
       label: "Baixar para Linux (.deb)",
       shortReq: "Linux 64-bit (x86_64)",
       cardId: "card-linux-deb",
-      url: `${DOWNLOAD_BASE}/Flyers-Linux.deb`,
+      url: `${LINUX_DOWNLOAD_BASE}/Flyers-Linux.deb`,
     },
     linuxAppImage: {
       name: "Flyers-Linux.AppImage",
@@ -52,7 +54,7 @@
       label: "Baixar para Linux (AppImage)",
       shortReq: "Linux 64-bit (x86_64)",
       cardId: "card-linux-appimage",
-      url: `${DOWNLOAD_BASE}/Flyers-Linux.AppImage`,
+      url: `${LINUX_DOWNLOAD_BASE}/Flyers-Linux.AppImage`,
     },
   };
 
@@ -242,7 +244,7 @@
       const shaWrap = card.querySelector("[data-sha-wrap]");
       const shaCode = card.querySelector("[data-sha-value]");
 
-      if (verEl && tag) {
+      if (verEl && tag && found) {
         verEl.textContent = dateText ? `${tag} (${dateText})` : tag;
       }
       if (sizeEl && found) {
