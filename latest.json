@@ -1,27 +1,27 @@
 {
-  "tag_name": "v0.3.4",
-  "name": "Flyers v0.3.4",
-  "body": "## Novidades da v0.3.4\n\n### Vídeo\n- **Editar cenas** direto no card do plano, com narração e duração de cada cena; deixar a narração vazia gera a cena sem fala.\n- Correção na finalização de vídeos no macOS e no Windows: o FFmpeg empacotado não falha mais com a opção `-preset`.\n\n### Arquivos gerados\n- Botão **Compartilhar** nos arquivos gerados, que no macOS abre o menu nativo de compartilhamento (AirDrop, Mail, Mensagens).\n\n### Permissões\n- Aprovar sempre um comando exato ou um programa para o agente, com a lista de permissões permanentes na tela da conta.\n- Aviso enquanto um comando aprovado está sendo executado.\n\n### Integrações\n- Conexão de apps pelo Nango próprio corrigida no servidor, evitando o erro de sessão expirada na tela de conexão.\n- Tela de conectores atualizada: comandos MCP (npx ou uvx) aparecem como comando local no computador do agente.\n\n### Chat\n- Campo de escrita sem contorno duplo e com altura sempre ajustada ao texto.\n\n### Limitações conhecidas\n- A versão Linux ainda não foi validada em todas as distribuições.\n- A fala ainda não está disponível no Linux.\n- No Linux, a atualização automática ainda não instala a nova versão; baixe o pacote novo nesta página.\n\n### Instaladores\n- **macOS (Apple Silicon):** `Flyers-macOS.dmg` (abra o arquivo e arraste `Flyers` para `Aplicativos`).\n- **Windows:** `Flyers-Windows-Setup.exe` (recomendado) ou `Flyers-Windows-Portable.zip` (sem instalação).\n- **Linux:** os pacotes da 0.3.4 ainda não foram publicados; por enquanto esta página continua oferecendo `Flyers-Linux.deb` e `Flyers-Linux.AppImage` da 0.3.3.",
-  "published_at": "2026-12-11T22:01:58Z",
-  "html_url": "https://github.com/LiPeFernandez/flyers-download/releases/tag/v0.3.4",
+  "tag_name": "v0.3.5",
+  "name": "Flyers v0.3.5",
+  "body": "## Novidades da v0.3.5\n\n### Crie o vídeo e poste, de ponta a ponta\n- O agente agora consegue **gerar um vídeo e publicar no Instagram** num único pedido: ele expõe o arquivo local por uma URL pública temporária e segura (túnel local) e chama a postagem. Antes de qualquer publicação, aparece o Cartão de Aprovação para você confirmar.\n\n### Navegador sob seu controle\n- O navegador e o \"Computador do bot\" **só abrem quando você pede explicitamente** ou clica no botão. O agente trabalha em segundo plano (modo invisível) e não abre mais janelas sozinho.\n\n### Confirmações e permissões mais confortáveis\n- Os modais de permissão e de aprovação agora têm **tamanho fixo** com conteúdo rolável — os botões Aprovar/Negar nunca mais somem da tela quando o comando ou código é grande.\n\n### Sidebar mais esperta\n- O agente que recebeu a mensagem mais recente **sobe para o topo da lista** automaticamente.\n\n### Pesquisa na web sem poluição\n- Cards de resultado aparecem **só em buscas de compra/preço**. Notícias e pesquisas gerais vêm em texto com as fontes em link.\n\n### Correções\n- Conectores funcionando entre agentes diferentes no mesmo loop de ferramentas.\n- Atualizador instala corretamente o app em modo de desenvolvimento.\n\n### Limitações conhecidas\n- A versão Linux ainda não foi validada em todas as distribuições.\n- A fala ainda não está disponível no Linux.\n- No Linux, a atualização automática ainda não instala a nova versão; baixe o pacote novo nesta página.\n\n### Instaladores\n- **macOS (Apple Silicon):** `Flyers-macOS.dmg` (abra o arquivo e arraste `Flyers` para `Aplicativos`).\n- **Windows:** `Flyers-Windows-Setup.exe` (recomendado) ou `Flyers-Windows-Portable.zip` (sem instalação).\n- **Linux:** os pacotes da 0.3.5 ainda não foram publicados; por enquanto use os da 0.3.3.",
+  "published_at": "2026-12-12T04:06:00Z",
+  "html_url": "https://github.com/LiPeFernandez/flyers-download/releases/tag/v0.3.5",
   "assets": [
     {
       "name": "Flyers-macOS.dmg",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.4/Flyers-macOS.dmg",
-      "size": 20189763,
-      "digest": "sha256:53316ceec3b93fe0f11ea13004453e678b9f7b32d0f0d289663498622811bf44"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.5/Flyers-macOS.dmg",
+      "size": 20399458,
+      "digest": "sha256:dea375eaba3111bb31ce1e32c5432497d835a055b7d816f6c4c91b42c0a94699"
     },
     {
       "name": "Flyers-Windows-Setup.exe",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.4/Flyers-Windows-Setup.exe",
-      "size": 49104557,
-      "digest": "sha256:68a4b11c403337b9b316218570ba0599abcee4600cb6bad47c6aa04e18aa9076"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.5/Flyers-Windows-Setup.exe",
+      "size": 49274837,
+      "digest": "sha256:1c53d15cd58cfa3cebd94a002b854e9aec068a539dbeaf95387611b469e6e32c"
     },
     {
       "name": "Flyers-Windows-Portable.zip",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.4/Flyers-Windows-Portable.zip",
-      "size": 63078279,
-      "digest": "sha256:b2a15fffd753f3853b4b7cb001797c1af7e01590839f86b803ec4cceff71e6f3"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.5/Flyers-Windows-Portable.zip",
+      "size": 65105858,
+      "digest": "sha256:e58382fa0543ecf0721f2d573d9933c70d639a2dc1df5bdf6fd1f065b2d6a0a9"
     }
   ]
 }
