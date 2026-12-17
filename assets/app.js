@@ -1,8 +1,8 @@
 (() => {
   "use strict";
 
-  const DOWNLOAD_BASE = "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.8";
-  // Pacotes Linux da 0.3.4 ainda não publicados: os cards Linux seguem na 0.3.3.
+  const DOWNLOAD_BASE = "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.9";
+  // Pacotes Linux da 0.3.9 ainda não publicados: os cards Linux seguem na 0.3.3.
   const LINUX_DOWNLOAD_BASE = "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.3";
   const CACHE_KEY = "flyers_download_release_cache_" + DOWNLOAD_BASE.split("/").pop();
   const CACHE_TTL_MS = 10 * 60 * 1000;

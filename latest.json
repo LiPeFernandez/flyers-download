@@ -1,27 +1,27 @@
 {
-  "tag_name": "v0.3.8",
-  "name": "Flyers v0.3.8",
-  "body": "## Novidades da v0.3.8\n\n### Correção: mensagem de erro falsa ao atualizar no Windows\n- Ao instalar uma atualização pelo **Windows**, podia aparecer o erro *\"O Windows não pôde encontrar flyers-desktop.exe\"* — a atualização concluía mesmo assim, mas o app não reabria sozinho. Corrigido: o instalador agora espera a instalação terminar antes de reabrir o Flyers.\n\nInclui tudo da 0.3.7 (correção do \"session expired\" ao conectar integrações no Windows), da 0.3.6 (correção crítica de login) e da 0.3.5 (vídeo + postagem no Instagram, navegador sob seu controle, modais de tamanho fixo, sidebar mais esperta).\n\n### Limitações conhecidas\n- A versão Linux ainda não foi validada em todas as distribuições.\n- A fala ainda não está disponível no Linux.\n- No Linux, a atualização automática ainda não instala a nova versão; baixe o pacote novo nesta página.\n\n### Instaladores\n- **macOS (Apple Silicon):** `Flyers-macOS.dmg` (abra o arquivo e arraste `Flyers` para `Aplicativos`).\n- **Windows:** `Flyers-Windows-Setup.exe` (recomendado) ou `Flyers-Windows-Portable.zip` (sem instalação).\n- **Linux:** os pacotes da 0.3.8 ainda não foram publicados; por enquanto use os da 0.3.3.\n",
-  "published_at": "2026-12-16T16:45:00Z",
-  "html_url": "https://github.com/LiPeFernandez/flyers-download/releases/tag/v0.3.8",
+  "tag_name": "v0.3.9",
+  "name": "Flyers v0.3.9",
+  "body": "## Novidades da v0.3.9\n\n### Correção: conectar integrações no Windows\n- Corrigida a abertura do link de autenticação de integrações (Gmail, Outlook, OneDrive etc.) no **Windows**. Em versões recentes, o Windows mostrava *\"O Windows não pôde encontrar 'https://...'\"* e impedía a conexão. A URL agora abre corretamente no navegador padrão.\n\n### Correção: mensagem de erro falsa ao atualizar no Windows\n- Ao instalar uma atualização pelo **Windows**, podia aparecer o erro *\"O Windows não pôde encontrar flyers-desktop.exe\"* — a atualização concluía mesmo assim, mas o app não reabria sozinho. Corrigido: o instalador espera a instalação terminar antes de reabrir o Flyers.\n\nInclui tudo da 0.3.7, 0.3.6 (correção crítica de login) e 0.3.5 (vídeo + postagem no Instagram, navegador sob seu controle, modais de tamanho fixo, sidebar mais esperta).\n\n### Limitações conhecidas\n- A versão Linux ainda não foi validada em todas as distribuições.\n- A fala ainda não está disponível no Linux.\n- No Linux, a atualização automática ainda não instala a nova versão; baixe o pacote novo nesta página.\n\n### Instaladores\n- **macOS (Apple Silicon):** `Flyers-macOS.dmg` (abra o arquivo e arraste `Flyers` para `Aplicativos`).\n- **Windows:** `Flyers-Windows-Setup.exe` (recomendado) ou `Flyers-Windows-Portable.zip` (sem instalação).\n- **Linux:** os pacotes da 0.3.9 ainda não foram publicados; por enquanto use os da 0.3.3.\n",
+  "published_at": "2026-12-17T16:24:00Z",
+  "html_url": "https://github.com/LiPeFernandez/flyers-download/releases/tag/v0.3.9",
   "assets": [
     {
       "name": "Flyers-macOS.dmg",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.8/Flyers-macOS.dmg",
-      "size": 20399760,
-      "digest": "sha256:4897f7d1ace115457811e12bf7fba779df7376a335b6d690310b7846c363c84b"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.9/Flyers-macOS.dmg",
+      "size": 20398865,
+      "digest": "sha256:0d0379badb38fd1d05a97c15b69b08df2d942202d6cced74bc86c3bfc675adab"
     },
     {
       "name": "Flyers-Windows-Setup.exe",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.8/Flyers-Windows-Setup.exe",
-      "size": 49254694,
-      "digest": "sha256:44b028644962eec66ac00b06ba47cac4eebfd904d395063d2abf523ad3c8c46a"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.9/Flyers-Windows-Setup.exe",
+      "size": 49288925,
+      "digest": "sha256:5d383cd710edd9f7af148e674718ad2dd9f7c2e467cecce29410f34c96800424"
     },
     {
       "name": "Flyers-Windows-Portable.zip",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.8/Flyers-Windows-Portable.zip",
-      "size": 65108431,
-      "digest": "sha256:35c93fcfda97d07fbf4d66afb6d1090d402c3ec914499565b193e66652c71c52"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.9/Flyers-Windows-Portable.zip",
+      "size": 65107025,
+      "digest": "sha256:066233a3a1cf8dc011ed3b23162000f05b6fb0b8f50baa5daba0032acf8cad01"
     }
   ]
 }
