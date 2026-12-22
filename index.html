@@ -1,33 +1,36 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Flyers | Seu assistente de IA que roda no seu computador</title>
+    <title>Flyers v1.0.0 | Seu assistente de IA que roda no seu computador</title>
     <meta
       name="description"
-      content="Baixe o Flyers para macOS (Apple Silicon), Windows 64-bit ou Linux 64-bit. Seus dados, chaves e sessões ficam locais e ações externas pedem sua aprovação."
+      content="Baixe o Flyers v1.0.0 para macOS (Apple Silicon), Windows 64-bit ou Linux 64-bit. Seus dados, chaves e sessões ficam locais e ações externas pedem sua aprovação."
     >
-    <meta name="theme-color" content="#0b0d12">
+    <meta name="theme-color" content="#101011">
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://api.github.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
     >
     <link rel="canonical" href="https://lipefernandez.github.io/flyers-download/">
-    <link rel="icon" type="image/png" href="./flyers-logo.png">
+    <link rel="icon" href="./favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:url" content="https://lipefernandez.github.io/flyers-download/">
-    <meta property="og:title" content="Flyers | Seu assistente de IA que roda no seu computador">
+    <meta property="og:title" content="Flyers v1.0.0 | Seu assistente de IA que roda no seu computador">
     <meta
       property="og:description"
-      content="Baixe o Flyers para macOS ou Windows. Dados, chaves e sessões ficam locais e ações externas pedem sua aprovação."
+      content="Baixe o Flyers para macOS, Windows ou Linux. Dados, chaves e sessões ficam locais e ações externas pedem sua aprovação."
     >
     <meta property="og:image" content="https://lipefernandez.github.io/flyers-download/assets/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Logo Flyers e frase: Seu assistente de IA que roda no seu computador">
+    <meta property="og:image:alt" content="Marca Flyers C2 e frase: Seu assistente de IA que roda no seu computador">
 
     <link rel="stylesheet" href="./assets/style.css">
     <script src="./assets/app.js" defer></script>
@@ -39,9 +42,9 @@
 
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="#topo">
-          <img src="./flyers-logo.png" alt="" width="34" height="34">
-          <span>Flyers</span>
+        <a class="brand" href="#topo" aria-label="Flyers, início">
+          <img class="brand-lockup brand-lockup-dark" src="./assets/brand/lockup-dark.svg" alt="" width="160" height="40">
+          <img class="brand-lockup brand-lockup-light" src="./assets/brand/lockup-light.svg" alt="" width="160" height="40">
         </a>
 
         <nav class="nav-links" aria-label="Navegação principal">
@@ -51,14 +54,20 @@
           <a href="#novidades">Novidades</a>
         </nav>
 
-        <a
-          class="version-pill"
-          href="#baixar"
-          rel="noopener noreferrer"
-          title="Ver versões publicadas"
-        >
-          <span class="sr-only">Versão atual: </span><span data-version-text>última versão</span>
-        </a>
+        <div class="header-actions">
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Ativar tema claro">
+            <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+            </svg>
+            <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"></path>
+            </svg>
+          </button>
+          <a class="version-pill" href="#baixar" title="Ver instaladores da última versão publicada">
+            <span class="sr-only">Versão publicada: </span><span data-version-text>última versão</span>
+          </a>
+        </div>
       </div>
     </header>
 
@@ -66,44 +75,68 @@
       <section class="hero" id="topo" aria-labelledby="hero-title">
         <div class="container">
           <div class="hero-card">
-            <p class="hero-eyebrow">Distribuição oficial desktop</p>
-            <h1 id="hero-title">Seu assistente de IA que roda no seu computador</h1>
-            <p class="hero-lead">
-              Seus dados, chaves de API e sessões de navegador ficam salvos localmente na sua máquina,
-              e qualquer ação externa pede sua aprovação antes de executar.
-            </p>
-
-            <div id="hero-primary-wrap" class="hero-cta-wrap">
-              <div class="hero-actions">
-                <a
-                  id="hero-cta"
-                  class="btn btn-primary"
-                  href="#baixar"
-                >
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 3v12" />
-                    <path d="m7 10 5 5 5-5" />
-                    <path d="M5 21h14" />
-                  </svg>
-                  <span id="hero-cta-label">Baixar o Flyers</span>
-                </a>
-                <a class="btn btn-secondary" href="#baixar">Outras plataformas e versões</a>
-              </div>
-              <p id="hero-meta" class="hero-meta">
-                macOS Apple Silicon, Windows 64-bit e Linux 64-bit · última versão disponível nas releases oficiais
+            <div>
+              <p class="hero-eyebrow">Flyers v1.0.0</p>
+              <h1 id="hero-title">Seu assistente de IA que roda no seu computador</h1>
+              <p class="hero-lead">
+                Vários agentes, tema claro e escuro, computador remoto da conta e geração de documentos e mídia.
+                Seus dados, chaves de API e sessões ficam na sua máquina, e qualquer ação externa pede sua aprovação.
               </p>
+
+              <div id="hero-primary-wrap" class="hero-cta-wrap">
+                <div class="hero-actions">
+                  <a id="hero-cta" class="btn btn-primary" href="#baixar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 3v12" />
+                      <path d="m7 10 5 5 5-5" />
+                      <path d="M5 21h14" />
+                    </svg>
+                    <span id="hero-cta-label">Baixar o Flyers</span>
+                  </a>
+                  <a class="btn btn-secondary" href="#baixar">Outras plataformas e versões</a>
+                </div>
+                <p id="hero-meta" class="hero-meta">
+                  macOS Apple Silicon, Windows 64-bit e Linux 64-bit · última versão disponível nas releases oficiais
+                </p>
+              </div>
+
+              <div id="hero-unsupported" class="hero-notice" hidden>
+                <p id="hero-unsupported-text">
+                  O Flyers é um aplicativo de computador. Abra esta página no seu Mac (Apple Silicon), PC (Windows 64-bit) ou Linux 64-bit.
+                </p>
+                <div class="hero-actions">
+                  <button type="button" class="btn btn-secondary" data-copy-url>
+                    Copiar link desta página
+                  </button>
+                  <a class="btn btn-secondary" href="#baixar">Ver instaladores disponíveis</a>
+                </div>
+              </div>
             </div>
-
-            <div id="hero-unsupported" class="hero-notice" hidden>
-              <p id="hero-unsupported-text">
-                O Flyers é um aplicativo de computador. Abra esta página no seu Mac (Apple Silicon) ou PC (Windows 64-bit).
-              </p>
-              <div class="hero-actions">
-                <button type="button" class="btn btn-secondary" data-copy-url>
-                  Copiar link desta página
-                </button>
-                <a class="btn btn-secondary" href="#baixar">Ver instaladores disponíveis</a>
-              </div>
+            <div class="hero-visual">
+              <figure class="hero-mascot-frame">
+                <video
+                  id="hero-mascot-video"
+                  class="hero-mascot-video"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="auto"
+                  poster="./assets/mascot-working-poster.jpg"
+                  disablepictureinpicture
+                  disableremoteplayback
+                  aria-label="Mascote do Flyers mexendo no computador"
+                >
+                  <source src="./assets/mascot-working.mp4" type="video/mp4">
+                </video>
+                <img
+                  class="hero-mascot-still"
+                  src="./assets/mascot-working-poster.jpg"
+                  alt="Mascote do Flyers mexendo no computador"
+                  width="1280"
+                  height="720"
+                >
+              </figure>
             </div>
           </div>
         </div>
@@ -114,12 +147,16 @@
           <div class="section-header">
             <h2 id="baixar-title">Baixar o Flyers</h2>
             <p>
-              Escolha o instalador do seu sistema. Os links abaixo apontam sempre para a última release oficial publicada.
+              Escolha o instalador do seu sistema. Os links usam a última release oficial publicada e passam a servir a v1.0.0 automaticamente quando ela estiver disponível.
             </p>
           </div>
 
+          <div class="release-banner" id="release-banner" hidden>
+            <p id="release-banner-text"></p>
+          </div>
+
           <div class="download-grid" id="download-grid">
-            <article class="glass-card platform-card" id="card-mac">
+            <article class="card platform-card" id="card-mac">
               <div class="platform-head">
                 <span class="platform-icon" aria-hidden="true">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
@@ -158,6 +195,7 @@
                 </div>
               </div>
 
+              <p class="helper-note" data-asset-note hidden></p>
               <p class="helper-note">
                 Para saber se o seu Mac usa Apple Silicon, abra o menu Apple e clique em
                 <a href="https://support.apple.com/pt-br/116943" rel="noopener noreferrer">Sobre Este Mac</a>.
@@ -166,8 +204,8 @@
               <div class="platform-actions">
                 <a
                   class="btn btn-primary"
-                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v1.0.0/Flyers-macOS.dmg"
-                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v1.0.0/Flyers-macOS.dmg"
+                  data-download-link
+                  href="https://github.com/LiPeFernandez/flyers-download/releases/latest/download/Flyers-macOS.dmg"
                   rel="noopener noreferrer"
                 >
                   Baixar Flyers-macOS.dmg
@@ -183,7 +221,7 @@
               </div>
             </article>
 
-            <article class="glass-card platform-card" id="card-win-exe">
+            <article class="card platform-card" id="card-win-exe">
               <div class="platform-head">
                 <span class="platform-icon" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -222,11 +260,13 @@
                 </div>
               </div>
 
+              <p class="helper-note" data-asset-note hidden></p>
+
               <div class="platform-actions">
                 <a
                   class="btn btn-primary"
-                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v1.0.0/Flyers-Windows-Setup.exe"
-                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v1.0.0/Flyers-Windows-Setup.exe"
+                  data-download-link
+                  href="https://github.com/LiPeFernandez/flyers-download/releases/latest/download/Flyers-Windows-Setup.exe"
                   rel="noopener noreferrer"
                 >
                   Baixar Flyers-Windows-Setup.exe
@@ -242,7 +282,7 @@
               </div>
             </article>
 
-            <article class="glass-card platform-card" id="card-win-zip">
+            <article class="card platform-card" id="card-win-zip">
               <div class="platform-head">
                 <span class="platform-icon" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -280,11 +320,13 @@
                 </div>
               </div>
 
+              <p class="helper-note" data-asset-note hidden></p>
+
               <div class="platform-actions">
                 <a
                   class="btn btn-secondary"
-                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v1.0.0/Flyers-Windows-Portable.zip"
-                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v1.0.0/Flyers-Windows-Portable.zip"
+                  data-download-link
+                  href="https://github.com/LiPeFernandez/flyers-download/releases/latest/download/Flyers-Windows-Portable.zip"
                   rel="noopener noreferrer"
                 >
                   Baixar Flyers-Windows-Portable.zip
@@ -299,7 +341,8 @@
                 </details>
               </div>
             </article>
-            <article class="glass-card platform-card" id="card-linux-deb">
+
+            <article class="card platform-card" id="card-linux-deb">
               <div class="platform-head">
                 <span class="platform-icon" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="m7 9 3 3-3 3" /><path d="M13 15h4" /></svg>
@@ -307,9 +350,9 @@
                 <div class="platform-title-wrap">
                   <div class="platform-title-row">
                     <h3>Linux 64-bit (.deb)</h3>
-                    <span class="tag-badge">Novo</span>
+                    <span class="tag-badge tag-recommended" data-rec-tag hidden>Recomendado</span>
                   </div>
-                  <p class="platform-req">Ubuntu, Debian e derivados (x86_64), versão inicial</p>
+                  <p class="platform-req">Ubuntu, Debian e derivados (x86_64)</p>
                 </div>
               </div>
 
@@ -336,15 +379,17 @@
                 </div>
               </div>
 
+              <p class="helper-note" data-asset-note hidden></p>
               <p class="helper-note">Instale com <code>sudo apt install ./Flyers-Linux.deb</code> na pasta Downloads.</p>
 
               <div class="platform-actions">
                 <a
                   class="btn btn-primary"
-                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v1.0.0/Flyers-Linux.deb"
+                  data-download-link
+                  href="https://github.com/LiPeFernandez/flyers-download/releases"
                   rel="noopener noreferrer"
                 >
-                  Baixar Flyers-Linux.deb
+                  Ver Flyers-Linux.deb nas releases
                 </a>
                 <details class="verify-details">
                   <summary>Como verificar o SHA-256</summary>
@@ -356,7 +401,8 @@
                 </details>
               </div>
             </article>
-            <article class="glass-card platform-card" id="card-linux-appimage">
+
+            <article class="card platform-card" id="card-linux-appimage">
               <div class="platform-head">
                 <span class="platform-icon" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="m7 9 3 3-3 3" /><path d="M13 15h4" /></svg>
@@ -364,9 +410,9 @@
                 <div class="platform-title-wrap">
                   <div class="platform-title-row">
                     <h3>Linux 64-bit (AppImage)</h3>
-                    <span class="tag-badge">Novo</span>
+                    <span class="tag-badge tag-recommended" data-rec-tag hidden>Recomendado</span>
                   </div>
-                  <p class="platform-req">Outras distribuições Linux (x86_64), sem instalar, versão inicial</p>
+                  <p class="platform-req">Outras distribuições Linux (x86_64), com atualização automática na v1.0.0</p>
                 </div>
               </div>
 
@@ -393,15 +439,17 @@
                 </div>
               </div>
 
+              <p class="helper-note" data-asset-note hidden></p>
               <p class="helper-note">Dê permissão de execução com <code>chmod +x Flyers-Linux.AppImage</code> e abra o arquivo.</p>
 
               <div class="platform-actions">
                 <a
                   class="btn btn-secondary"
-                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v1.0.0/Flyers-Linux.AppImage"
+                  data-download-link
+                  href="https://github.com/LiPeFernandez/flyers-download/releases"
                   rel="noopener noreferrer"
                 >
-                  Baixar Flyers-Linux.AppImage
+                  Ver Flyers-Linux.AppImage nas releases
                 </a>
                 <details class="verify-details">
                   <summary>Como verificar o SHA-256</summary>
@@ -415,10 +463,10 @@
             </article>
           </div>
 
-          <div class="glass-card unsupported-row">
-            <h3>Linux: agora com atualização automática</h3>
+          <div class="card unsupported-row">
+            <h3>Linux na v1.0.0</h3>
             <p>
-              A partir da 1.0.0, o Flyers no Linux (<strong>AppImage</strong>) baixa, valida e instala atualizações sozinho, como no macOS e no Windows. Instalações via <code>.deb</code> continuam sendo atualizadas baixando o pacote novo nesta página. A fala ainda não está disponível no Linux.
+              Na v1.0.0, o Flyers no Linux (AppImage) baixa, valida e instala atualizações sozinho, como no macOS e no Windows. Instalações via <code>.deb</code> continuam sendo atualizadas baixando o pacote novo nesta página. A fala ainda não está disponível no Linux.
             </p>
             <h3>Mac Intel: ainda não disponível</h3>
             <p>
@@ -427,7 +475,7 @@
           </div>
 
           <section class="accordion-list" aria-label="Avisos de primeira instalação">
-            <details class="glass-card install-accordion">
+            <details class="card install-accordion">
               <summary>Primeira abertura no macOS</summary>
               <div class="accordion-body">
                 <p>
@@ -448,7 +496,7 @@
               </div>
             </details>
 
-            <details class="glass-card install-accordion">
+            <details class="card install-accordion">
               <summary>Aviso do Windows SmartScreen e Controle de Aplicativos</summary>
               <div class="accordion-body">
                 <p>
@@ -482,33 +530,32 @@
           <div class="section-header">
             <h2 id="como-funciona-title">Como funciona</h2>
             <p>
-              O Flyers foi desenhado para rodar direto na sua máquina, sem precisar enviar sua operação para um servidor de terceiros.
+              O Flyers foi desenhado para rodar direto na sua máquina, com aprovação explícita antes de qualquer ação externa.
             </p>
           </div>
 
           <div class="pillars-grid">
-            <article class="glass-card pillar-card">
+            <article class="card pillar-card">
               <span class="pillar-num">01</span>
               <h3>Roda no seu computador</h3>
               <p>
-                O aplicativo executa na sua estação com navegador dedicado por agente e suporte opcional a container Linux via Docker.
-                Hoje as rotinas agendadas funcionam enquanto o aplicativo está aberto.
+                O aplicativo executa na sua estação, com vários agentes, navegador dedicado e um computador remoto por conta.
               </p>
             </article>
 
-            <article class="glass-card pillar-card">
+            <article class="card pillar-card">
               <span class="pillar-num">02</span>
               <h3>Dados, chaves e sessões ficam locais</h3>
               <p>
-                Histórico de conversas, memória dos agentes, chaves de API e perfis de navegador ficam armazenados na sua máquina, com redação de segredos antes de registros.
+                Histórico de conversas, memória dos agentes, chaves de API e perfis de navegador ficam armazenados na sua máquina.
               </p>
             </article>
 
-            <article class="glass-card pillar-card">
+            <article class="card pillar-card">
               <span class="pillar-num">03</span>
               <h3>Ações externas esperam sua aprovação</h3>
               <p>
-                Antes de executar ações externas ou comandos sensíveis, o Flyers apresenta um Cartão de Aprovação com nonce de uso único para você aprovar ou recusar.
+                Antes de executar ações externas ou comandos sensíveis, o Flyers apresenta um Cartão de Aprovação para você aprovar ou recusar.
               </p>
             </article>
           </div>
@@ -520,99 +567,68 @@
           <div class="section-header">
             <h2 id="funcionalidades-title">Funcionalidades</h2>
             <p>
-              Estado real do aplicativo hoje, separando o que já está disponível no instalador do que ainda está em desenvolvimento.
+              Recursos da v1.0.0, separando o que já está disponível no aplicativo do que ainda está em desenvolvimento.
             </p>
           </div>
 
           <div class="features-group">
             <h3>Disponível agora</h3>
             <div class="features-grid" id="features-available">
-              <article class="glass-card feature-card">
+              <article class="card feature-card">
                 <div class="feature-card-top">
-                  <h4>Chat com vários agentes locais</h4>
+                  <h4>Múltiplos agentes locais</h4>
                   <span class="tag-badge tag-available">Disponível</span>
                 </div>
-                <p>Crie agentes com nome, papel, instruções e avatar próprios, com histórico e memória salvos na sua máquina.</p>
+                <p>Crie vários agentes com nome, papel, instruções e avatar próprios, com histórico e memória salvos na sua máquina.</p>
               </article>
-
-              <article class="glass-card feature-card">
+              <article class="card feature-card">
                 <div class="feature-card-top">
-                  <h4>Escolha de provedor e modelo</h4>
+                  <h4>Nova identidade visual claro/escuro</h4>
                   <span class="tag-badge tag-available">Disponível</span>
                 </div>
-                <p>Use sua chave da Google (Gemini), OpenAI ou xAI (Grok), com validação da chave e seleção de modelo dentro do app.</p>
+                <p>Tema claro e escuro acompanhando o sistema, mascote C2 e interface redesenhada da versão 1.0.0.</p>
               </article>
-
-              <article class="glass-card feature-card">
+              <article class="card feature-card">
                 <div class="feature-card-top">
-                  <h4>Cartão de Aprovação para ações externas</h4>
+                  <h4>Computador remoto dedicado por conta</h4>
                   <span class="tag-badge tag-available">Disponível</span>
                 </div>
-                <p>Ações externas e comandos sensíveis pedem sua aprovação com assinatura e nonce de uso único antes de executar.</p>
+                <p>Cada conta tem um computador remoto próprio. O agente opera essa máquina em segundo plano, com persistência real entre sessões.</p>
               </article>
-
-              <article class="glass-card feature-card">
+              <article class="card feature-card">
                 <div class="feature-card-top">
-                  <h4>Navegador por agente com controle na tela</h4>
+                  <h4>Documentos e mídia via IA</h4>
                   <span class="tag-badge tag-available">Disponível</span>
                 </div>
-                <p>Cada agente usa um Chromium dedicado com sessões locais. Você pode abrir a tela, acompanhar e assumir para login ou 2FA.</p>
+                <p>Gere e edite documentos e crie imagem e vídeo com o provedor configurado, direto no chat.</p>
               </article>
-
-              <article class="glass-card feature-card">
+              <article class="card feature-card">
                 <div class="feature-card-top">
-                  <h4>Ambiente Linux opcional com Docker</h4>
+                  <h4>Pesquisa web</h4>
                   <span class="tag-badge tag-available">Disponível</span>
                 </div>
-                <p>Quando o Docker está ativo na estação, os agentes podem usar um container Linux compartilhado com desktop VNC. Sem Docker, o app usa o Chromium local.</p>
+                <p>Busca na web integrada ao chat, com fontes em link e comparação de preços em reais quando o pedido for de compra.</p>
               </article>
-
-              <article class="glass-card feature-card">
+              <article class="card feature-card">
                 <div class="feature-card-top">
-                  <h4>Conectores MCP e autenticação OAuth</h4>
+                  <h4>Conectores MCP</h4>
                   <span class="tag-badge tag-available">Disponível</span>
                 </div>
-                <p>Integre ferramentas via protocolo MCP (stdio, HTTP, OAuth PKCE ou Nango), mantendo tokens e configurações no seu computador.</p>
+                <p>Integre ferramentas via protocolo MCP, mantendo tokens e configurações no seu computador.</p>
               </article>
-
-              <article class="glass-card feature-card">
+              <article class="card feature-card">
                 <div class="feature-card-top">
-                  <h4>Reuniões no Microsoft Teams com transcrição e resumo</h4>
+                  <h4>Rotinas agendadas</h4>
                   <span class="tag-badge tag-available">Disponível</span>
                 </div>
-                <p>O agente entra em links do Microsoft Teams, captura áudio para transcrição com o provedor configurado e gera o resumo da reunião.</p>
+                <p>Crie tarefas recorrentes para seus agentes executarem no Flyers.</p>
               </article>
-
-              <article class="glass-card feature-card">
+              <article class="card feature-card">
                 <div class="feature-card-top">
-                  <h4>Pesquisa web e comparação de preços em BRL</h4>
+                  <h4>macOS, Windows e Linux com atualização verificada</h4>
                   <span class="tag-badge tag-available">Disponível</span>
                 </div>
-                <p>Busca na web integrada ao chat, com extração de preços reais em reais e destaque da menor oferta encontrada.</p>
-              </article>
-
-              <article class="glass-card feature-card">
-                <div class="feature-card-top">
-                  <h4>Rotinas agendadas com o app aberto</h4>
-                  <span class="tag-badge tag-available">Disponível</span>
-                </div>
-                <p>Crie tarefas recorrentes por intervalo para seus agentes executarem enquanto o Flyers estiver aberto no computador.</p>
-              </article>
-
-              <article class="glass-card feature-card">
-                <div class="feature-card-top">
-                  <h4>Geração de imagem e vídeo via API</h4>
-                  <span class="tag-badge tag-available">Disponível</span>
-                </div>
-                <p>Gere imagens e vídeos usando sua chave de Google, OpenAI ou Grok, com escolha de proporção e duração no vídeo (ajustes de qualidade em evolução).</p>
-              </article>
-
-              <article class="glass-card feature-card">
-                <div class="feature-card-top">
-                  <h4>Atualização pelo app com verificação SHA-256</h4>
-                  <span class="tag-badge tag-available">Disponível</span>
-                </div>
-                <p>O Flyers verifica novas versões no canal oficial e confere o hash SHA-256 antes de instalar, recusando downloads sem verificação.</p>
+                <p>Instaladores oficiais para os três sistemas, com atualização automática que confere o hash SHA-256 antes de instalar.</p>
               </article>
             </div>
           </div>
@@ -620,44 +636,26 @@
           <div class="features-group">
             <h3>Em desenvolvimento</h3>
             <div class="features-grid" id="features-in-dev">
-              <article class="glass-card feature-card">
+              <article class="card feature-card">
                 <div class="feature-card-top">
-                  <h4>Execução em segundo plano (daemon local)</h4>
+                  <h4>Fala no Linux</h4>
                   <span class="tag-badge tag-dev">Em desenvolvimento</span>
                 </div>
-                <p>Serviço local na bandeja para manter rotinas ativas em segundo plano sem depender da janela aberta.</p>
+                <p>A síntese e o reconhecimento de fala ainda não estão disponíveis na versão Linux.</p>
               </article>
-
-              <article class="glass-card feature-card">
+              <article class="card feature-card">
                 <div class="feature-card-top">
-                  <h4>Refino da geração de imagem e vídeo</h4>
+                  <h4>Mac com processador Intel</h4>
                   <span class="tag-badge tag-dev">Em desenvolvimento</span>
                 </div>
-                <p>Opções completas de resolução, áudio e controle de qualidade para imagem e vídeo nos provedores compatíveis.</p>
+                <p>Ainda não há pacote oficial para Mac Intel. O instalador macOS atual é para Apple Silicon.</p>
               </article>
-
-              <article class="glass-card feature-card">
+              <article class="card feature-card">
                 <div class="feature-card-top">
-                  <h4>Suporte a Claude e chamada nativa de ferramentas</h4>
+                  <h4>Assinatura comercial dos instaladores</h4>
                   <span class="tag-badge tag-dev">Em desenvolvimento</span>
                 </div>
-                <p>Integração direta com a API do Claude e streaming de respostas com ferramentas nativas nos provedores.</p>
-              </article>
-
-              <article class="glass-card feature-card">
-                <div class="feature-card-top">
-                  <h4>Canais de entrada e voz local</h4>
-                  <span class="tag-badge tag-dev">Em desenvolvimento</span>
-                </div>
-                <p>Receber comandos por mensageiros (como Telegram e Slack) e transcrição ou fala local sem depender só de APIs externas.</p>
-              </article>
-
-              <article class="glass-card feature-card">
-                <div class="feature-card-top">
-                  <h4>Assinatura comercial e notarização</h4>
-                  <span class="tag-badge tag-dev">Em desenvolvimento</span>
-                </div>
-                <p>Certificados pagos para eliminar os avisos de primeira abertura no macOS e no Windows SmartScreen.</p>
+                <p>Certificados pagos para reduzir os avisos de primeira abertura no macOS e no Windows SmartScreen.</p>
               </article>
             </div>
           </div>
@@ -669,20 +667,21 @@
           <div class="section-header">
             <h2 id="novidades-title">Novidades das últimas versões</h2>
             <p>
-              Histórico resumido das releases oficiais publicadas neste canal de distribuição.
+              Histórico resumido das releases oficiais deste canal de distribuição, com a v1.0.0 em destaque.
             </p>
           </div>
 
           <div class="releases-list" id="releases-list">
-            <article class="glass-card release-card">
+            <article class="card release-card">
               <div class="release-head">
                 <h3>Versão 1.0.0</h3>
+                <span class="tag-badge tag-recommended">Identidade C2</span>
               </div>
               <div class="release-text">
 <h4 class="release-subhead">Identidade visual C2</h4><ul class="release-list"><li>Tema claro/escuro acompanhando o sistema, mascote próprio por estado e nova tela de entrada, login e onboarding.</li><li>Barra lateral redesenhada com busca (Ctrl+K), composer em duas linhas e painel do agente em abas.</li><li>Reconexão automática com fila de mensagens e aviso de offline.</li></ul><h4 class="release-subhead">Computador remoto da conta</h4><ul class="release-list"><li>O agente opera o computador da conta (screenshot, cliques, digitação) em background, com persistência real.</li></ul><h4 class="release-subhead">Documentos pela IA</h4><ul class="release-list"><li>Criação e edição de PDF, DOCX, XLSX, PPTX, TXT, MD, HTML, CSV e JSON pela IA, sem terminal.</li><li>Geração rápida com modelo dedicado e edição do último arquivo por referência ("ficou ruim, deixe mais bonito").</li></ul><h4 class="release-subhead">Vídeo</h4><ul class="release-list"><li>Plano dividido pelo teto de cada provedor, estimativa de custo por cena e edição fina de cena (texto/narração) com regeneração individual.</li><li>Marca real aplicada no vídeo, com detecção de logo no site da marca.</li></ul><h4 class="release-subhead">Canais e automação</h4><ul class="release-list"><li><strong>Canal Telegram</strong>: o agente recebe e responde mensagens direto no seu Telegram.</li><li><strong>Daemon headless</strong>: rotinas rodam sem interface gráfica.</li><li><strong>Memória</strong>: listar, editar e excluir memórias, com memória compartilhada entre agentes.</li><li><strong>Reuniões</strong>: Zoom e Google Meet via bot browser.</li></ul><h4 class="release-subhead">Agentes</h4><ul class="release-list"><li>Providers OpenRouter e Ollama, crítico de entrega e telemetria de modelo por job.</li><li>Compra sempre com aprovação; pesquisa pública longa atravessa bloqueios sem encerrar.</li><li>Backup em um clique do diretório de dados da conta.</li></ul><h4 class="release-subhead">Distribuição</h4><ul class="release-list"><li><strong>Linux com atualização automática</strong>: o AppImage baixa, valida (SHA-256) e instala a nova versão sozinho, reiniciando ao concluir.</li><li><strong>Pacotes Linux no CI</strong>: AppImage e <code>.deb</code> publicados junto com macOS e Windows.</li><li><strong>Notarização macOS verificada</strong> no pipeline de release.</li></ul><h4 class="release-subhead">Limitações conhecidas</h4><ul class="release-list"><li>A fala ainda não está disponível no Linux.</li></ul><h4 class="release-subhead">Instaladores</h4><ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado) ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li><li><strong>Linux:</strong> <code>Flyers-Linux.AppImage</code> (recomendado, com atualização automática) ou <code>Flyers-Linux.deb</code>.</li></ul>
               </div>
             </article>
-            <article class="glass-card release-card">
+            <article class="card release-card">
               <div class="release-head">
                 <h3>Versão 0.3.9</h3>
               </div>
@@ -692,7 +691,7 @@
 <p>Inclui tudo da 0.3.7, 0.3.6 (correção crítica de login) e 0.3.5.</p>
               </div>
             </article>
-            <article class="glass-card release-card">
+            <article class="card release-card">
               <div class="release-head">
                 <h3>Versão 0.3.7</h3>
               </div>
@@ -700,7 +699,7 @@
 <h4 class="release-subhead">Correção: conectar integrações no Windows</h4><ul class="release-list"><li>Ao conectar uma integração (Gmail, Outlook, OneDrive etc.) pelo <strong>Windows</strong>, o navegador abria o link de autenticação cortado e a página mostrava <strong>"session expired"</strong>, impedindo a conexão. Corrigido: o link agora abre completo e a autenticação funciona. Inclui tudo da 0.3.6 (correção crítica de login) e da 0.3.5.</li></ul>
               </div>
             </article>
-            <article class="glass-card release-card">
+            <article class="card release-card">
               <div class="release-head">
                 <h3>Versão 0.3.6</h3>
               </div>
@@ -708,7 +707,7 @@
 <h4 class="release-subhead">Correção crítica de login</h4><ul class="release-list"><li>Os instaladores da 0.3.5 saíram sem o endereço do servidor de contas embutido, e o app tentava se conectar em <code>http://127.0.0.1:4100</code> — com isso, <strong>nenhum login funcionava</strong> (Microsoft, e-mail e senha) fora do ambiente de desenvolvimento. Esta versão corrige: o app já aponta para o servidor oficial de contas. Inclui todas as novidades da 0.3.5.</li></ul>
               </div>
             </article>
-            <article class="glass-card release-card">
+            <article class="card release-card">
               <div class="release-head">
                 <h3>Versão 0.3.5</h3>
               </div>
@@ -716,7 +715,7 @@
 <h4 class="release-subhead">Crie o vídeo e poste, de ponta a ponta</h4><ul class="release-list"><li>O agente agora consegue <strong>gerar um vídeo e publicar no Instagram</strong> num único pedido: ele expõe o arquivo local por uma URL pública temporária e segura (túnel local) e chama a postagem. Antes de qualquer publicação, aparece o Cartão de Aprovação para você confirmar.</li></ul><h4 class="release-subhead">Navegador sob seu controle</h4><ul class="release-list"><li>O navegador e o "Computador do bot" <strong>só abrem quando você pede explicitamente</strong> ou clica no botão. O agente trabalha em segundo plano (modo invisível) e não abre mais janelas sozinho.</li></ul><h4 class="release-subhead">Confirmações e permissões mais confortáveis</h4><ul class="release-list"><li>Os modais de permissão e de aprovação agora têm <strong>tamanho fixo</strong> com conteúdo rolável — os botões Aprovar/Negar nunca mais somem da tela quando o comando ou código é grande.</li></ul><h4 class="release-subhead">Sidebar mais esperta</h4><ul class="release-list"><li>O agente que recebeu a mensagem mais recente <strong>sobe para o topo da lista</strong> automaticamente.</li></ul><h4 class="release-subhead">Pesquisa na web sem poluição</h4><ul class="release-list"><li>Cards de resultado aparecem <strong>só em buscas de compra/preço</strong>. Notícias e pesquisas gerais vêm em texto com as fontes em link.</li></ul><h4 class="release-subhead">Correções</h4><ul class="release-list"><li>Conectores funcionando entre agentes diferentes no mesmo loop de ferramentas.</li><li>Atualizador instala corretamente o app em modo de desenvolvimento.</li></ul><h4 class="release-subhead">Limitações conhecidas</h4><ul class="release-list"><li>A versão Linux ainda não foi validada em todas as distribuições.</li><li>A fala ainda não está disponível no Linux.</li><li>No Linux, a atualização automática ainda não instala a nova versão; baixe o pacote novo nesta página.</li></ul>
               </div>
             </article>
-            <article class="glass-card release-card">
+            <article class="card release-card">
               <div class="release-head">
                 <h3>Versão 0.3.4</h3>
               </div>
@@ -724,7 +723,7 @@
 <h4 class="release-subhead">Vídeo</h4><ul class="release-list"><li><strong>Editar cenas</strong> direto no card do plano, com narração e duração de cada cena; deixar a narração vazia gera a cena sem fala.</li><li>Correção na finalização de vídeos no macOS e no Windows: o FFmpeg empacotado não falha mais com a opção <code>-preset</code>.</li></ul><h4 class="release-subhead">Arquivos gerados</h4><ul class="release-list"><li>Botão <strong>Compartilhar</strong> nos arquivos gerados, que no macOS abre o menu nativo de compartilhamento (AirDrop, Mail, Mensagens).</li></ul><h4 class="release-subhead">Permissões</h4><ul class="release-list"><li>Aprovar sempre um comando exato ou um programa para o agente, com a lista de permissões permanentes na tela da conta.</li><li>Aviso enquanto um comando aprovado está sendo executado.</li></ul><h4 class="release-subhead">Integrações</h4><ul class="release-list"><li>Conexão de apps pelo Nango próprio corrigida no servidor, evitando o erro de sessão expirada na tela de conexão.</li><li>Tela de conectores atualizada: comandos MCP (npx ou uvx) aparecem como comando local no computador do agente.</li></ul><h4 class="release-subhead">Chat</h4><ul class="release-list"><li>Campo de escrita sem contorno duplo e com altura sempre ajustada ao texto.</li></ul><h4 class="release-subhead">Limitações conhecidas</h4><ul class="release-list"><li>A versão Linux ainda não foi validada em todas as distribuições.</li><li>A fala ainda não está disponível no Linux.</li><li>No Linux, a atualização automática ainda não instala a nova versão; baixe o pacote novo nesta página.</li></ul><h4 class="release-subhead">Instaladores</h4><ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado) ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li><li><strong>Linux:</strong> os pacotes da 0.3.4 ainda não foram publicados; por enquanto esta página continua oferecendo <code>Flyers-Linux.deb</code> e <code>Flyers-Linux.AppImage</code> da 0.3.3.</li></ul>
               </div>
             </article>
-            <article class="glass-card release-card">
+            <article class="card release-card">
               <div class="release-head">
                 <h3>Versão 0.3.3</h3>
               </div>
@@ -732,7 +731,7 @@
 <h4 class="release-subhead">Brand kit nos vídeos</h4><ul class="release-list"><li><strong>Site da marca detectado no pedido</strong>, usado como fonte principal da identidade visual.</li><li><strong>Extração do brand kit</strong> (logo, nome, resumo e paleta) com cache seguro por conta.</li><li>Roteiro usa o brand kit, com validação da marca e das fontes.</li><li>Paleta da marca aplicada aos prompts de geração dos clipes.</li><li><strong>Acabamento visual de marca</strong> depois da montagem, inclusive em vídeos sem áudio.</li><li>Card do plano mostra a identidade da marca com logo, nome, resumo e paleta.</li></ul><h4 class="release-subhead">Vídeo</h4><ul class="release-list"><li>Respeita as cenas e durações pedidas: um clipe por cena com prompt próprio, proporção 9:16 enviada ao provedor e clipes curtos cortados no tempo pedido.</li><li>Storyboard criado pelo modelo quando o pedido não traz cenas, com selo indicando a divisão automática.</li><li><strong>Modo mudo</strong>: plano sem voz e sem legenda, com o card escondendo os controles de voz.</li></ul><h4 class="release-subhead">Correções da 0.3.2</h4><ul class="release-list"><li>Login obrigatório: o app só entra com sessão válida no servidor de contas, e o login Microsoft conclui a sessão dentro do app.</li><li>Dados anteriores às contas são guardados em uma pasta de backup, sem apagar nada, e o app começa do zero.</li><li>Modal de permissão mostra só os pedidos pendentes do agente aberto.</li><li>Imagens e vídeos das conversas carregam sob demanda, deixando conversas longas mais leves.</li></ul><h4 class="release-subhead">Limitações conhecidas</h4><ul class="release-list"><li>A versão Linux ainda não foi validada em todas as distribuições.</li><li>A fala ainda não está disponível no Linux.</li><li>No Linux, a atualização automática ainda não instala a nova versão; baixe o pacote novo nesta página.</li></ul><h4 class="release-subhead">Instaladores</h4><ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado) ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li><li><strong>Linux:</strong> <code>Flyers-Linux.deb</code> ou <code>Flyers-Linux.AppImage</code>.</li></ul>
               </div>
             </article>
-            <article class="glass-card release-card">
+            <article class="card release-card">
               <div class="release-head">
                 <h3>Versão 0.3.2</h3>
               </div>
@@ -740,7 +739,7 @@
 <h4 class="release-subhead">Integrações</h4><ul class="release-list"><li><strong>Nango próprio</strong>: o serviço de contas passa a trazer sua própria instância do Nango para gerenciar as integrações.</li><li><strong>Microsoft Teams, SharePoint e Power BI</strong> conectados pelo servidor do Flyers.</li><li>Reconectar, desconectar e confirmar ações dos apps conectados pelo servidor do Flyers.</li><li>Asana, Salesforce e Zoho CRM aparecem como <strong>Em breve</strong>.</li></ul><h4 class="release-subhead">Vídeo</h4><ul class="release-list"><li>Correções na geração, visualização e abertura de vídeos no Windows, com diagnóstico de falhas do player e abertura do arquivo no Explorer.</li><li>Controle de qualidade da narração mais tolerante a pausas naturais, com pausas longas encurtadas e nova tentativa após erro na geração da fala.</li><li>FFmpeg do macOS empacotado na arquitetura Apple Silicon.</li></ul><h4 class="release-subhead">Contas e identidade</h4><ul class="release-list"><li><strong>Tela de entrada</strong> e login com conta Microsoft.</li><li>Fluxo de login Microsoft completo, com vinculação e criação de usuários.</li><li>Cadastro público fechado por padrão.</li></ul><h4 class="release-subhead">Criação de agentes</h4><ul class="release-list"><li>Botão e modal para criar um novo agente.</li><li>Criação de agentes a partir do chat, quando você pede explicitamente.</li></ul><h4 class="release-subhead">Permissões</h4><ul class="release-list"><li>Permissões por conta, com fila, persistência e modal dedicado.</li><li>Leitura de arquivos restrita ao projeto.</li></ul><h4 class="release-subhead">Chat</h4><ul class="release-list"><li>Campo de escrita do chat refeito.</li><li>Enter funciona corretamente ao digitar com teclados de composição (IME).</li></ul><h4 class="release-subhead">Painéis</h4><ul class="release-list"><li>Painel de tarefas com status e detalhes.</li><li>Painel direito do agente simplificado, com seções recolhíveis.</li></ul><h4 class="release-subhead">Biblioteca</h4><ul class="release-list"><li>Biblioteca de arquivos gerados pelo agente, com inclusão automática como memória.</li><li>Arquivos da biblioteca separados por conta, e abertura de arquivos no Windows corrigida.</li></ul><h4 class="release-subhead">Linux</h4><ul class="release-list"><li>Primeira versão para Linux, nos formatos <code>.deb</code> e AppImage.</li></ul><h4 class="release-subhead">Limitações conhecidas</h4><ul class="release-list"><li>A versão Linux ainda não foi validada em todas as distribuições.</li><li>A fala ainda não está disponível no Linux.</li><li>No Linux, a atualização automática ainda não instala a nova versão; baixe o pacote novo nesta página.</li></ul><h4 class="release-subhead">Instaladores</h4><ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado) ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li><li><strong>Linux (novo):</strong> <code>Flyers-Linux.deb</code> ou <code>Flyers-Linux.AppImage</code>.</li></ul>
               </div>
             </article>
-            <article class="glass-card release-card">
+            <article class="card release-card">
               <div class="release-head">
                 <h3>Versão 0.3.1</h3>
               </div>
@@ -750,7 +749,7 @@
 <ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado) ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li></ul>
               </div>
             </article>
-            <article class="glass-card release-card">
+            <article class="card release-card">
               <div class="release-head">
                 <h3>Versão 0.2.9</h3>
               </div>
@@ -760,7 +759,7 @@
 <ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code>.</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado) ou <code>Flyers-Windows-Portable.zip</code>.</li></ul>
               </div>
             </article>
-            <article class="glass-card release-card">
+            <article class="card release-card">
               <div class="release-head">
                 <h3>Versão 0.2.8</h3>
               </div>
@@ -770,7 +769,7 @@
 <ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado) ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li></ul>
               </div>
             </article>
-            <article class="glass-card release-card">
+            <article class="card release-card">
               <div class="release-head">
                 <h3>Versão 0.2.7</h3>
               </div>
@@ -780,7 +779,7 @@
 <ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado) ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li></ul>
               </div>
             </article>
-            <article class="glass-card release-card">
+            <article class="card release-card">
               <div class="release-head">
                 <h3>Versão 0.2.6</h3>
               </div>
@@ -790,7 +789,7 @@
 <ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado) ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li></ul>
               </div>
             </article>
-            <article class="glass-card release-card">
+            <article class="card release-card">
               <div class="release-head">
                 <h3>Versão 0.2.5</h3>
               </div>
@@ -800,7 +799,7 @@
 <ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado) ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li></ul>
               </div>
             </article>
-            <article class="glass-card release-card">
+            <article class="card release-card">
               <div class="release-head">
                 <h3>Versão 0.2.4</h3>
               </div>
@@ -810,7 +809,7 @@
 <ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado) ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li></ul>
               </div>
             </article>
-            <article class="glass-card release-card">
+            <article class="card release-card">
               <div class="release-head">
                 <h3>Versão 0.2.2</h3>
               </div>
@@ -820,7 +819,7 @@
 <ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado) ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li></ul>
               </div>
             </article>
-            <article class="glass-card release-card">
+            <article class="card release-card">
               <div class="release-head">
                 <h3>Versão 0.2.1</h3>
               </div>
@@ -830,7 +829,7 @@
 <ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado) ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li></ul>
               </div>
             </article>
-            <article class="glass-card release-card">
+            <article class="card release-card">
               <div class="release-head">
                 <h3>Versão 0.2.0</h3>
               </div>
@@ -840,7 +839,7 @@
 <ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado) ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li></ul>
               </div>
             </article>
-            <article class="glass-card release-card">
+            <article class="card release-card">
               <div class="release-head">
                 <h3>Versão 0.1.9</h3>
               </div>
@@ -850,7 +849,7 @@
 <ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado) ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li></ul>
               </div>
             </article>
-            <article class="glass-card release-card">
+            <article class="card release-card">
               <div class="release-head">
                 <h3>Versão 0.1.8</h3>
               </div>
@@ -860,7 +859,7 @@
 <ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado) ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li></ul>
               </div>
             </article>
-            <article class="glass-card release-card">
+            <article class="card release-card">
               <div class="release-head">
                 <h3>Versão 0.1.7</h3>
               </div>
@@ -870,7 +869,7 @@
 <ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado) ou <code>Flyers-Windows.msi</code>.</li></ul>
               </div>
             </article>
-            <article class="glass-card release-card">
+            <article class="card release-card">
               <div class="release-head">
                 <h3>Versão 0.1.6</h3>
               </div>
@@ -880,7 +879,7 @@
 <ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> — abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>.</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado) ou <code>Flyers-Windows.msi</code>.</li></ul>
               </div>
             </article>
-            <article class="glass-card release-card">
+            <article class="card release-card">
               <div class="release-head">
                 <h3>Versão 0.1.5</h3>
               </div>
@@ -890,7 +889,7 @@
 <ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> — abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>.</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado) ou <code>Flyers-Windows.msi</code>.</li></ul>
               </div>
             </article>
-            <article class="glass-card release-card">
+            <article class="card release-card">
               <div class="release-head">
                 <h3>Versão 0.1.4</h3>
               </div>
@@ -902,13 +901,12 @@
             </article>
           </div>
 
+          
+          </div>
+
           <div class="releases-footer">
-            <a
-              class="btn btn-secondary"
-              href="#baixar"
-              rel="noopener noreferrer"
-            >
-              Ver todas as versões
+            <a class="btn btn-secondary" href="#baixar">
+              Ir para os instaladores
             </a>
           </div>
         </div>
@@ -917,17 +915,22 @@
 
     <footer class="site-footer">
       <div class="container footer-inner">
+        <div class="footer-brand">
+          <img class="brand-lockup-dark" src="./assets/brand/lockup-dark.svg" alt="Flyers" width="140" height="36">
+          <img class="brand-lockup-light" src="./assets/brand/lockup-light.svg" alt="" width="140" height="36">
+        </div>
         <div class="footer-row">
           <p class="footer-meta">
-            Distribuição oficial do Flyers · Versão atual: <strong data-version-text>última versão</strong>
+            Distribuição oficial do Flyers v1.0.0 · Última release publicada: <strong data-version-text>última versão</strong>
           </p>
           <div class="footer-links">
-            <a href="#baixar" rel="noopener noreferrer">Releases</a>
+            <a href="#baixar">Baixar</a>
+            <a href="https://github.com/LiPeFernandez/flyers-download/releases" rel="noopener noreferrer">Releases</a>
             <a href="https://github.com/LiPeFernandez/flyers-download" rel="noopener noreferrer">Repositório flyers-download</a>
           </div>
         </div>
         <p class="footer-meta">
-          Projeto em desenvolvimento. Instaladores e hashes SHA-256 são publicados exclusivamente nas releases oficiais deste repositório.
+          Instaladores e hashes SHA-256 são publicados exclusivamente nas releases oficiais deste repositório.
         </p>
       </div>
     </footer>
