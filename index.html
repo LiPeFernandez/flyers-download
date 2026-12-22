@@ -166,7 +166,8 @@
               <div class="platform-actions">
                 <a
                   class="btn btn-primary"
-                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.9/Flyers-macOS.dmg"
+                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v4.0.0/Flyers-macOS.dmg"
+                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v4.0.0/Flyers-macOS.dmg"
                   rel="noopener noreferrer"
                 >
                   Baixar Flyers-macOS.dmg
@@ -224,7 +225,8 @@
               <div class="platform-actions">
                 <a
                   class="btn btn-primary"
-                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.9/Flyers-Windows-Setup.exe"
+                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v4.0.0/Flyers-Windows-Setup.exe"
+                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v4.0.0/Flyers-Windows-Setup.exe"
                   rel="noopener noreferrer"
                 >
                   Baixar Flyers-Windows-Setup.exe
@@ -281,7 +283,8 @@
               <div class="platform-actions">
                 <a
                   class="btn btn-secondary"
-                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.9/Flyers-Windows-Portable.zip"
+                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v4.0.0/Flyers-Windows-Portable.zip"
+                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v4.0.0/Flyers-Windows-Portable.zip"
                   rel="noopener noreferrer"
                 >
                   Baixar Flyers-Windows-Portable.zip
@@ -338,7 +341,7 @@
               <div class="platform-actions">
                 <a
                   class="btn btn-primary"
-                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.3/Flyers-Linux.deb"
+                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v4.0.0/Flyers-Linux.deb"
                   rel="noopener noreferrer"
                 >
                   Baixar Flyers-Linux.deb
@@ -395,7 +398,7 @@
               <div class="platform-actions">
                 <a
                   class="btn btn-secondary"
-                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.3/Flyers-Linux.AppImage"
+                  href="https://github.com/LiPeFernandez/flyers-download/releases/download/v4.0.0/Flyers-Linux.AppImage"
                   rel="noopener noreferrer"
                 >
                   Baixar Flyers-Linux.AppImage
@@ -413,10 +416,9 @@
           </div>
 
           <div class="glass-card unsupported-row">
-            <h3>Linux: versão nova, ainda em fase inicial</h3>
+            <h3>Linux: agora com atualização automática</h3>
             <p>
-              A versão para Linux chegou na 0.3.2 e ainda não foi validada em todas as distribuições. A fala ainda não está disponível no Linux.
-              No Linux, a atualização automática ainda não instala a nova versão: para atualizar, baixe o pacote novo nesta página.
+              A partir da 4.0.0, o Flyers no Linux (<strong>AppImage</strong>) baixa, valida e instala atualizações sozinho, como no macOS e no Windows. Instalações via <code>.deb</code> continuam sendo atualizadas baixando o pacote novo nesta página. A fala ainda não está disponível no Linux.
             </p>
             <h3>Mac Intel: ainda não disponível</h3>
             <p>
@@ -672,6 +674,14 @@
           </div>
 
           <div class="releases-list" id="releases-list">
+            <article class="glass-card release-card">
+              <div class="release-head">
+                <h3>Versão 4.0.0</h3>
+              </div>
+              <div class="release-text">
+<h4 class="release-subhead">Identidade visual C2</h4><ul class="release-list"><li>Tema claro/escuro acompanhando o sistema, mascote próprio por estado e nova tela de entrada, login e onboarding.</li><li>Barra lateral redesenhada com busca (Ctrl+K), composer em duas linhas e painel do agente em abas.</li><li>Reconexão automática com fila de mensagens e aviso de offline.</li></ul><h4 class="release-subhead">Computador remoto da conta</h4><ul class="release-list"><li>O agente opera o computador da conta (screenshot, cliques, digitação) em background, com persistência real.</li></ul><h4 class="release-subhead">Documentos pela IA</h4><ul class="release-list"><li>Criação e edição de PDF, DOCX, XLSX, PPTX, TXT, MD, HTML, CSV e JSON pela IA, sem terminal.</li><li>Geração rápida com modelo dedicado e edição do último arquivo por referência ("ficou ruim, deixe mais bonito").</li></ul><h4 class="release-subhead">Vídeo</h4><ul class="release-list"><li>Plano dividido pelo teto de cada provedor, estimativa de custo por cena e edição fina de cena (texto/narração) com regeneração individual.</li><li>Marca real aplicada no vídeo, com detecção de logo no site da marca.</li></ul><h4 class="release-subhead">Canais e automação</h4><ul class="release-list"><li><strong>Canal Telegram</strong>: o agente recebe e responde mensagens direto no seu Telegram.</li><li><strong>Daemon headless</strong>: rotinas rodam sem interface gráfica.</li><li><strong>Memória</strong>: listar, editar e excluir memórias, com memória compartilhada entre agentes.</li><li><strong>Reuniões</strong>: Zoom e Google Meet via bot browser.</li></ul><h4 class="release-subhead">Agentes</h4><ul class="release-list"><li>Providers OpenRouter e Ollama, crítico de entrega e telemetria de modelo por job.</li><li>Compra sempre com aprovação; pesquisa pública longa atravessa bloqueios sem encerrar.</li><li>Backup em um clique do diretório de dados da conta.</li></ul><h4 class="release-subhead">Distribuição</h4><ul class="release-list"><li><strong>Linux com atualização automática</strong>: o AppImage baixa, valida (SHA-256) e instala a nova versão sozinho, reiniciando ao concluir.</li><li><strong>Pacotes Linux no CI</strong>: AppImage e <code>.deb</code> publicados junto com macOS e Windows.</li><li><strong>Notarização macOS verificada</strong> no pipeline de release.</li></ul><h4 class="release-subhead">Limitações conhecidas</h4><ul class="release-list"><li>A fala ainda não está disponível no Linux.</li></ul><h4 class="release-subhead">Instaladores</h4><ul class="release-list"><li><strong>macOS (Apple Silicon):</strong> <code>Flyers-macOS.dmg</code> (abra o arquivo e arraste <code>Flyers</code> para <code>Aplicativos</code>).</li><li><strong>Windows:</strong> <code>Flyers-Windows-Setup.exe</code> (recomendado) ou <code>Flyers-Windows-Portable.zip</code> (sem instalação).</li><li><strong>Linux:</strong> <code>Flyers-Linux.AppImage</code> (recomendado, com atualização automática) ou <code>Flyers-Linux.deb</code>.</li></ul>
+              </div>
+            </article>
             <article class="glass-card release-card">
               <div class="release-head">
                 <h3>Versão 0.3.9</h3>
