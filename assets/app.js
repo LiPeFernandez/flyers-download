@@ -1,11 +1,15 @@
 (() => {
   "use strict";
 
-  const DOWNLOAD_BASE = "https://github.com/LiPeFernandez/flyers-download/releases/download/v1.0.0";
-  // Desde a 1.0.0 os pacotes Linux saem na mesma release das demais plataformas.
-  const LINUX_DOWNLOAD_BASE = DOWNLOAD_BASE;
-  const CACHE_KEY = "flyers_download_release_cache_" + DOWNLOAD_BASE.split("/").pop();
+  const REPO = "LiPeFernandez/flyers-download";
+  const RELEASES_PAGE = `https://github.com/${REPO}/releases`;
+  const LATEST_DOWNLOAD = `https://github.com/${REPO}/releases/latest/download`;
+  const API_LATEST = `https://api.github.com/repos/${REPO}/releases/latest`;
+  const API_RELEASES = `https://api.github.com/repos/${REPO}/releases?per_page=12`;
+  const THEME_KEY = "flyers_download_theme";
+  const CACHE_KEY = "flyers_download_release_cache_v2";
   const CACHE_TTL_MS = 10 * 60 * 1000;
+  const PRODUCT_VERSION = "v1.0.0";
 
   const ASSETS = {
     mac: {
@@ -14,7 +18,7 @@
       label: "Baixar para macOS",
       shortReq: "Apple Silicon (M1 ou mais novo)",
       cardId: "card-mac",
-      url: `${DOWNLOAD_BASE}/Flyers-macOS.dmg`,
+      latestUrl: `${LATEST_DOWNLOAD}/Flyers-macOS.dmg`,
     },
     winExe: {
       name: "Flyers-Windows-Setup.exe",
@@ -22,15 +26,7 @@
       label: "Baixar para Windows",
       shortReq: "Windows 10 ou 11 (64-bit)",
       cardId: "card-win-exe",
-      url: `${DOWNLOAD_BASE}/Flyers-Windows-Setup.exe`,
-    },
-    winMsi: {
-      name: "Flyers-Windows.msi",
-      ext: ".msi",
-      label: "Baixar Windows (.msi)",
-      shortReq: "Windows 10 ou 11 (64-bit)",
-      cardId: "card-win-msi",
-      url: `${DOWNLOAD_BASE}/Flyers-Windows.msi`,
+      latestUrl: `${LATEST_DOWNLOAD}/Flyers-Windows-Setup.exe`,
     },
     winZip: {
       name: "Flyers-Windows-Portable.zip",
@@ -38,7 +34,7 @@
       label: "Baixar Windows portátil (.zip)",
       shortReq: "Windows 10 ou 11 (64-bit)",
       cardId: "card-win-zip",
-      url: `${DOWNLOAD_BASE}/Flyers-Windows-Portable.zip`,
+      latestUrl: `${LATEST_DOWNLOAD}/Flyers-Windows-Portable.zip`,
     },
     linuxDeb: {
       name: "Flyers-Linux.deb",
@@ -46,7 +42,7 @@
       label: "Baixar para Linux (.deb)",
       shortReq: "Linux 64-bit (x86_64)",
       cardId: "card-linux-deb",
-      url: `${LINUX_DOWNLOAD_BASE}/Flyers-Linux.deb`,
+      latestUrl: `${LATEST_DOWNLOAD}/Flyers-Linux.deb`,
     },
     linuxAppImage: {
       name: "Flyers-Linux.AppImage",
@@ -54,7 +50,7 @@
       label: "Baixar para Linux (AppImage)",
       shortReq: "Linux 64-bit (x86_64)",
       cardId: "card-linux-appimage",
-      url: `${LINUX_DOWNLOAD_BASE}/Flyers-Linux.AppImage`,
+      latestUrl: `${LATEST_DOWNLOAD}/Flyers-Linux.AppImage`,
     },
   };
 
@@ -66,6 +62,54 @@
     window.setTimeout(() => {
       liveRegion.textContent = message;
     }, 30);
+  }
+
+  function currentTheme() {
+    return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+  }
+
+  function applyTheme(theme) {
+    const next = theme === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", next === "light" ? "#F0E8EC" : "#101011");
+    const toggle = document.getElementById("theme-toggle");
+    if (toggle) {
+      toggle.setAttribute("aria-pressed", next === "light" ? "true" : "false");
+      toggle.setAttribute(
+        "aria-label",
+        next === "light" ? "Ativar tema escuro" : "Ativar tema claro"
+      );
+    }
+  }
+
+  function setupTheme() {
+    let stored = null;
+    try {
+      stored = window.localStorage.getItem(THEME_KEY);
+    } catch {
+      stored = null;
+    }
+    const preferred =
+      stored === "light" || stored === "dark"
+        ? stored
+        : window.matchMedia("(prefers-color-scheme: light)").matches
+          ? "light"
+          : "dark";
+    applyTheme(preferred);
+
+    const toggle = document.getElementById("theme-toggle");
+    if (toggle) {
+      toggle.addEventListener("click", () => {
+        const next = currentTheme() === "light" ? "dark" : "light";
+        applyTheme(next);
+        try {
+          window.localStorage.setItem(THEME_KEY, next);
+        } catch {
+          // Ignora modo privado
+        }
+      });
+    }
   }
 
   function detectPlatform() {
@@ -125,20 +169,6 @@
     return /^[0-9a-f]{64}$/.test(cleaned) ? cleaned : null;
   }
 
-  function parseSha256Sums(text) {
-    const map = {};
-    if (typeof text !== "string") return map;
-    for (const line of text.split(/\r?\n/)) {
-      const match = line.trim().match(/^([0-9a-fA-F]{64})\s+\*?(.+)$/);
-      if (match) {
-        const hash = match[1].toLowerCase();
-        const fileName = match[2].trim().split(/[\\/]/).pop();
-        if (fileName) map[fileName] = hash;
-      }
-    }
-    return map;
-  }
-
   function findAsset(assets, spec) {
     if (!Array.isArray(assets)) return null;
     return (
@@ -147,10 +177,18 @@
         (item) =>
           item &&
           typeof item.name === "string" &&
-          item.name.toLowerCase().endsWith(spec.ext)
+          item.name.toLowerCase().endsWith(spec.ext.toLowerCase())
       ) ||
       null
     );
+  }
+
+  function githubAssetUrl(asset) {
+    if (!asset || typeof asset !== "object") return null;
+    if (typeof asset.browser_download_url === "string" && asset.browser_download_url) {
+      return asset.browser_download_url;
+    }
+    return null;
   }
 
   function applyPlatformUI(platform) {
@@ -161,54 +199,138 @@
     const heroMeta = document.getElementById("hero-meta");
     const macCard = document.getElementById("card-mac");
     const winCard = document.getElementById("card-win-exe");
+    const linuxCard = document.getElementById("card-linux-appimage");
     const grid = document.getElementById("download-grid");
 
-    if (platform === "macos" || platform === "windows") {
-      const target = platform === "windows" ? ASSETS.winExe : ASSETS.mac;
+    const recommended =
+      platform === "windows" ? winCard : platform === "linux" ? linuxCard : platform === "macos" ? macCard : null;
+
+    document.querySelectorAll(".platform-card").forEach((card) => {
+      card.classList.toggle("is-recommended", card === recommended);
+      const recTag = card.querySelector("[data-rec-tag]");
+      if (recTag) recTag.hidden = card !== recommended;
+    });
+
+    if (recommended && grid && (platform === "windows" || platform === "linux")) {
+      grid.prepend(recommended);
+    }
+
+    if (platform === "macos" || platform === "windows" || platform === "linux") {
+      const target =
+        platform === "windows" ? ASSETS.winExe : platform === "linux" ? ASSETS.linuxAppImage : ASSETS.mac;
       if (heroPrimaryWrap) heroPrimaryWrap.hidden = false;
       if (heroUnsupported) heroUnsupported.hidden = true;
       if (heroCta) {
-        heroCta.setAttribute("href", target.url);
-        heroCta.setAttribute("rel", "noopener noreferrer");
+        heroCta.setAttribute("href", "#baixar");
+        heroCta.removeAttribute("rel");
       }
       if (heroCtaLabel) heroCtaLabel.textContent = target.label;
       if (heroMeta) {
         heroMeta.dataset.baseReq = target.shortReq;
-        heroMeta.textContent = `${target.shortReq} · última versão`;
-      }
-
-      const activeCard = platform === "windows" ? winCard : macCard;
-      const otherCard = platform === "windows" ? macCard : winCard;
-      if (activeCard) {
-        activeCard.classList.add("is-recommended");
-        const recTag = activeCard.querySelector("[data-rec-tag]");
-        if (recTag) recTag.hidden = false;
-        if (grid && platform === "windows") {
-          grid.prepend(activeCard);
-        }
-      }
-      if (otherCard) {
-        otherCard.classList.remove("is-recommended");
-        const recTag = otherCard.querySelector("[data-rec-tag]");
-        if (recTag) recTag.hidden = true;
+        heroMeta.textContent = `${target.shortReq} · última versão publicada`;
       }
     } else {
       if (heroPrimaryWrap) heroPrimaryWrap.hidden = true;
       if (heroUnsupported) heroUnsupported.hidden = false;
       const msgEl = document.getElementById("hero-unsupported-text");
       if (msgEl) {
-        if (platform === "linux") {
-          msgEl.textContent =
-            "A versão para Linux é nova e ainda está em fase inicial. Baixe o pacote Linux na seção Baixar o Flyers.";
-        } else {
-          msgEl.textContent =
-            "O Flyers é um aplicativo de computador. Abra esta página no seu Mac (Apple Silicon) ou PC (Windows 64-bit).";
-        }
+        msgEl.textContent =
+          "O Flyers é um aplicativo de computador. Abra esta página no seu Mac (Apple Silicon), PC (Windows 64-bit) ou Linux 64-bit.";
       }
     }
   }
 
-  function applyLatestRelease(release, shaSums, platform) {
+  function setCardUnavailable(card, spec, reason) {
+    card.classList.add("is-unavailable");
+    const link = card.querySelector("[data-download-link]");
+    if (link) {
+      link.setAttribute("href", RELEASES_PAGE);
+      link.setAttribute("rel", "noopener noreferrer");
+      link.textContent = "Ver releases oficiais";
+      link.classList.remove("btn-primary");
+      link.classList.add("btn-secondary");
+    }
+    const note = card.querySelector("[data-asset-note]");
+    if (note) {
+      note.hidden = false;
+      note.textContent = reason;
+    }
+    const verEl = card.querySelector("[data-asset-version]");
+    if (verEl) verEl.textContent = "Ainda não publicado nesta release";
+    const sizeEl = card.querySelector("[data-asset-size]");
+    if (sizeEl) sizeEl.textContent = "Ver nas releases";
+    const shaWrap = card.querySelector("[data-sha-wrap]");
+    const shaCode = card.querySelector("[data-sha-value]");
+    if (shaWrap && shaCode) {
+      shaCode.textContent = "";
+      shaWrap.hidden = true;
+    }
+    spec.resolvedUrl = RELEASES_PAGE;
+  }
+
+  function applyResolvedAsset(card, spec, found, tag, dateText, shaSums) {
+    const url = githubAssetUrl(found);
+    const link = card.querySelector("[data-download-link]");
+    if (link && url) {
+      link.setAttribute("href", url);
+      link.setAttribute("rel", "noopener noreferrer");
+      link.textContent = `Baixar ${spec.name}`;
+      if (
+        spec.cardId === "card-mac" ||
+        spec.cardId === "card-win-exe" ||
+        spec.cardId === "card-linux-appimage" ||
+        spec.cardId === "card-linux-deb"
+      ) {
+        link.classList.add("btn-primary");
+        link.classList.remove("btn-secondary");
+      }
+    }
+    spec.resolvedUrl = url || spec.latestUrl;
+
+    const verEl = card.querySelector("[data-asset-version]");
+    const sizeEl = card.querySelector("[data-asset-size]");
+    const shaWrap = card.querySelector("[data-sha-wrap]");
+    const shaCode = card.querySelector("[data-sha-value]");
+    const note = card.querySelector("[data-asset-note]");
+
+    if (verEl && tag) {
+      verEl.textContent = dateText ? `${tag} (${dateText})` : tag;
+    }
+    if (sizeEl) {
+      const sizeLabel = formatBytes(found && found.size);
+      sizeEl.textContent = sizeLabel || "Ver na release";
+    }
+
+    const hash =
+      normalizeSha(found && found.digest) ||
+      normalizeSha(shaSums && shaSums[spec.name]) ||
+      (found && normalizeSha(shaSums && shaSums[found.name])) ||
+      null;
+
+    if (shaWrap && shaCode) {
+      if (hash) {
+        shaCode.textContent = hash;
+        shaWrap.hidden = false;
+      } else {
+        shaCode.textContent = "";
+        shaWrap.hidden = true;
+      }
+    }
+
+    if (note) {
+      if (found && found._fromOlderRelease) {
+        note.hidden = false;
+        note.textContent = `Este instalador ainda não está na última release publicada. O download abaixo é o arquivo oficial de ${found._fromOlderRelease}.`;
+      } else {
+        note.hidden = true;
+        note.textContent = "";
+      }
+    }
+
+    card.classList.remove("is-unavailable");
+  }
+
+  function applyLatestRelease(release, shaSums, platform, olderAssets) {
     if (!release || typeof release !== "object") return;
     const tag = typeof release.tag_name === "string" ? release.tag_name.trim() : "";
     const dateText = formatDate(release.published_at);
@@ -218,10 +340,16 @@
         el.textContent = tag;
       });
     }
-    if (dateText) {
-      document.querySelectorAll("[data-release-date]").forEach((el) => {
-        el.textContent = dateText;
-      });
+
+    const banner = document.getElementById("release-banner");
+    if (banner) {
+      const pending = tag && tag !== PRODUCT_VERSION;
+      banner.hidden = !pending;
+      const bannerText = document.getElementById("release-banner-text");
+      if (bannerText && pending) {
+        bannerText.textContent =
+          `A página já apresenta o Flyers ${PRODUCT_VERSION}. A release ${PRODUCT_VERSION} ainda não foi publicada neste canal, então os instaladores abaixo vêm da última versão oficial disponível (${tag}). Assim que a ${PRODUCT_VERSION} e o latest.json forem publicados, os links passam a servir essa versão automaticamente.`;
+      }
     }
 
     const assets = Array.isArray(release.assets) ? release.assets : [];
@@ -230,54 +358,42 @@
     Object.entries(ASSETS).forEach(([key, spec]) => {
       const card = document.getElementById(spec.cardId);
       if (!card) return;
-      const found = findAsset(assets, spec);
+      let found = findAsset(assets, spec);
+      if (!found && olderAssets && olderAssets[spec.name]) {
+        found = olderAssets[spec.name];
+      }
       resolvedByKey[key] = found;
 
-      // Sincroniza href com a URL canônica da release, quando disponível.
-      const link = card.querySelector("a[href]");
-      if (link && found && found.browser_download_url) {
-        link.setAttribute("href", found.browser_download_url);
-      }
-
-      const verEl = card.querySelector("[data-asset-version]");
-      const sizeEl = card.querySelector("[data-asset-size]");
-      const shaWrap = card.querySelector("[data-sha-wrap]");
-      const shaCode = card.querySelector("[data-sha-value]");
-
-      if (verEl && tag && found) {
-        verEl.textContent = dateText ? `${tag} (${dateText})` : tag;
-      }
-      if (sizeEl && found) {
-        const sizeLabel = formatBytes(found.size);
-        if (sizeLabel) sizeEl.textContent = sizeLabel;
-      }
-
-      const hash =
-        normalizeSha(found && found.digest) ||
-        normalizeSha(shaSums && shaSums[spec.name]) ||
-        (found && normalizeSha(shaSums && shaSums[found.name])) ||
-        null;
-
-      if (shaWrap && shaCode) {
-        if (hash) {
-          shaCode.textContent = hash;
-          shaWrap.hidden = false;
-        } else {
-          shaCode.textContent = "";
-          shaWrap.hidden = true;
-        }
+      if (found && githubAssetUrl(found)) {
+        const assetDate = found._fromOlderRelease ? formatDate(found._publishedAt) : dateText;
+        applyResolvedAsset(card, spec, found, found._fromOlderRelease || tag, assetDate, shaSums);
+      } else {
+        setCardUnavailable(
+          card,
+          spec,
+          "Este instalador não está na última release publicada. Abra as releases oficiais para conferir os arquivos disponíveis, sem link direto que resulte em erro 404."
+        );
       }
     });
 
+    const heroCta = document.getElementById("hero-cta");
     const heroMeta = document.getElementById("hero-meta");
-    if (heroMeta && (platform === "macos" || platform === "windows")) {
-      const key = platform === "windows" ? "winExe" : "mac";
+    if (platform === "macos" || platform === "windows" || platform === "linux") {
+      const key = platform === "windows" ? "winExe" : platform === "linux" ? "linuxAppImage" : "mac";
       const found = resolvedByKey[key];
-      const parts = [ASSETS[key].shortReq];
-      if (tag) parts.push(tag);
-      const sizeLabel = found ? formatBytes(found.size) : null;
-      if (sizeLabel) parts.push(sizeLabel);
-      heroMeta.textContent = parts.join(" · ");
+      const url = found && githubAssetUrl(found);
+      if (heroCta && url) {
+        heroCta.setAttribute("href", url);
+        heroCta.setAttribute("rel", "noopener noreferrer");
+      }
+      if (heroMeta) {
+        const parts = [ASSETS[key].shortReq];
+        if (found && found._fromOlderRelease) parts.push(found._fromOlderRelease);
+        else if (tag) parts.push(tag);
+        const sizeLabel = found ? formatBytes(found.size) : null;
+        if (sizeLabel) parts.push(sizeLabel);
+        heroMeta.textContent = parts.join(" · ");
+      }
     }
   }
 
@@ -290,7 +406,7 @@
       for (const item of items) {
         if (!item || typeof item.title !== "string") continue;
         const card = document.createElement("article");
-        card.className = "glass-card feature-card";
+        card.className = "card feature-card";
 
         const top = document.createElement("div");
         top.className = "feature-card-top";
@@ -343,14 +459,47 @@
     }
   }
 
-  async function fetchLocalJson(path) {
+  async function fetchJson(url) {
     try {
-      const res = await fetch(path, { cache: "no-cache" });
+      const res = await fetch(url, { cache: "no-cache" });
       if (!res.ok) return null;
       return await res.json();
     } catch {
       return null;
     }
+  }
+
+  function collectShaSums(release) {
+    const shaSums = {};
+    if (!release || !Array.isArray(release.assets)) return shaSums;
+    for (const asset of release.assets) {
+      const hash = normalizeSha(asset && asset.digest);
+      if (hash && asset.name) shaSums[asset.name] = hash;
+    }
+    return shaSums;
+  }
+
+  function findOlderAssets(releases, latestTag) {
+    const found = {};
+    if (!Array.isArray(releases)) return found;
+    for (const release of releases) {
+      if (!release || release.draft || release.prerelease) continue;
+      const tag = typeof release.tag_name === "string" ? release.tag_name : "";
+      if (!tag || tag === latestTag) continue;
+      for (const spec of Object.values(ASSETS)) {
+        if (found[spec.name]) continue;
+        const asset = findAsset(release.assets, spec);
+        const url = githubAssetUrl(asset);
+        if (asset && url) {
+          found[spec.name] = {
+            ...asset,
+            _fromOlderRelease: tag,
+            _publishedAt: release.published_at,
+          };
+        }
+      }
+    }
+    return found;
   }
 
   async function copyText(text, button) {
@@ -408,30 +557,54 @@
     });
   }
 
+  async function resolveReleaseData() {
+    const cached = readCache();
+    if (cached && cached.latest) {
+      return cached;
+    }
+
+    let latest = await fetchJson("./latest.json");
+    let olderAssets = {};
+    let shaSums = collectShaSums(latest);
+
+    const apiLatest = await fetchJson(API_LATEST);
+    if (apiLatest && apiLatest.tag_name) {
+      latest = apiLatest;
+      shaSums = { ...shaSums, ...collectShaSums(apiLatest) };
+    }
+
+    const missing = Object.values(ASSETS).some((spec) => !findAsset(latest && latest.assets, spec));
+    if (missing) {
+      const releases = await fetchJson(API_RELEASES);
+      olderAssets = findOlderAssets(releases, latest && latest.tag_name);
+      Object.values(olderAssets).forEach((asset) => {
+        const hash = normalizeSha(asset && asset.digest);
+        if (hash && asset.name && !shaSums[asset.name]) shaSums[asset.name] = hash;
+      });
+    }
+
+    if (latest) {
+      const payload = { latest, shaSums, olderAssets };
+      writeCache(payload);
+      return payload;
+    }
+    return { latest: null, shaSums: {}, olderAssets: {} };
+  }
+
   async function init() {
+    setupTheme();
     const platform = detectPlatform();
     applyPlatformUI(platform);
     setupCopyButtons();
 
-    const featuresPromise = fetchLocalJson("./features.json");
-    const cached = readCache();
+    document.querySelectorAll("[data-download-link]").forEach((link) => {
+      link.dataset.defaultLabel = link.textContent.trim();
+    });
 
-    let latest = cached ? cached.latest : null;
-    let shaSums = cached ? cached.shaSums || {} : {};
-
-    if (!latest) {
-      latest = await fetchLocalJson("./latest.json");
-      if (latest) {
-        for (const asset of latest.assets || []) {
-          const hash = normalizeSha(asset && asset.digest);
-          if (hash && asset.name) shaSums[asset.name] = hash;
-        }
-        writeCache({ latest, shaSums });
-      }
-    }
-
-    if (latest) {
-      applyLatestRelease(latest, shaSums, platform);
+    const featuresPromise = fetchJson("./features.json");
+    const resolved = await resolveReleaseData();
+    if (resolved.latest) {
+      applyLatestRelease(resolved.latest, resolved.shaSums || {}, platform, resolved.olderAssets || {});
     }
     const featuresData = await featuresPromise;
     if (featuresData) {
