@@ -1080,7 +1080,7 @@ a:hover {
   }
 
   .hero-card {
-    grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.7fr);
+    grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
     align-items: center;
     padding: 52px 48px;
   }
@@ -1088,12 +1088,6 @@ a:hover {
   .hero-visual {
     display: flex;
     justify-content: center;
-  }
-
-  .hero-visual img {
-    width: min(280px, 100%);
-    height: auto;
-    filter: drop-shadow(var(--shadow-glow));
   }
 
   .pillars-grid {
@@ -1105,9 +1099,63 @@ a:hover {
   }
 }
 
+.hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.hero-mascot-frame {
+  margin: 0;
+  width: min(100%, 460px);
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-window);
+  overflow: hidden;
+  background: #101011;
+  border: 1px solid #2C2C2C;
+  box-shadow: var(--shadow-2);
+}
+
+[data-theme="dark"] .hero-mascot-frame {
+  box-shadow: var(--shadow-2), var(--shadow-glow);
+}
+
+[data-theme="light"] .hero-mascot-frame {
+  background: #101011;
+  border-color: #2C2C2C;
+  box-shadow: var(--shadow-3);
+}
+
+.hero-mascot-video,
+.hero-mascot-still {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: #101011;
+}
+
+.hero-mascot-still {
+  display: none;
+}
+
 @media (max-width: 959px) {
   .hero-visual {
+    order: -1;
+  }
+
+  .hero-mascot-frame {
+    width: min(100%, 420px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-mascot-video {
     display: none;
+  }
+
+  .hero-mascot-still {
+    display: block;
   }
 }
 

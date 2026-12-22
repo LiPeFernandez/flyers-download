@@ -83,6 +83,34 @@
     }
   }
 
+  function setupHeroMascot() {
+    const video = document.getElementById("hero-mascot-video");
+    if (!video) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const syncPlayback = () => {
+      if (reduceMotion.matches) {
+        video.pause();
+        video.removeAttribute("autoplay");
+        return;
+      }
+      video.setAttribute("autoplay", "");
+      const playAttempt = video.play();
+      if (playAttempt && typeof playAttempt.catch === "function") {
+        playAttempt.catch(() => {
+          // Autoplay pode ser bloqueado; o poster permanece visível.
+        });
+      }
+    };
+
+    syncPlayback();
+    if (typeof reduceMotion.addEventListener === "function") {
+      reduceMotion.addEventListener("change", syncPlayback);
+    } else if (typeof reduceMotion.addListener === "function") {
+      reduceMotion.addListener(syncPlayback);
+    }
+  }
+
   function setupTheme() {
     let stored = null;
     try {
@@ -593,6 +621,7 @@
 
   async function init() {
     setupTheme();
+    setupHeroMascot();
     const platform = detectPlatform();
     applyPlatformUI(platform);
     setupCopyButtons();

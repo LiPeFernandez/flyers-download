@@ -11,7 +11,7 @@
     <meta name="theme-color" content="#101011">
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://api.github.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
     >
     <link rel="canonical" href="https://lipefernandez.github.io/flyers-download/">
     <link rel="icon" href="./favicon.ico" sizes="any">
@@ -76,7 +76,7 @@
         <div class="container">
           <div class="hero-card">
             <div>
-              <p class="hero-eyebrow">Flyers v1.0.0 · Identidade C2</p>
+              <p class="hero-eyebrow">Flyers v1.0.0</p>
               <h1 id="hero-title">Seu assistente de IA que roda no seu computador</h1>
               <p class="hero-lead">
                 Vários agentes, tema claro e escuro, computador remoto da conta e geração de documentos e mídia.
@@ -112,8 +112,31 @@
                 </div>
               </div>
             </div>
-            <div class="hero-visual" aria-hidden="true">
-              <img src="./assets/brand/symbol.svg" alt="" width="280" height="280">
+            <div class="hero-visual">
+              <figure class="hero-mascot-frame">
+                <video
+                  id="hero-mascot-video"
+                  class="hero-mascot-video"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="auto"
+                  poster="./assets/mascot-working-poster.jpg"
+                  disablepictureinpicture
+                  disableremoteplayback
+                  aria-label="Mascote do Flyers mexendo no computador"
+                >
+                  <source src="./assets/mascot-working.mp4" type="video/mp4">
+                </video>
+                <img
+                  class="hero-mascot-still"
+                  src="./assets/mascot-working-poster.jpg"
+                  alt="Mascote do Flyers mexendo no computador"
+                  width="1280"
+                  height="720"
+                >
+              </figure>
             </div>
           </div>
         </div>
