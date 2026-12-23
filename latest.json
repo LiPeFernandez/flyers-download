@@ -1,27 +1,45 @@
 {
-  "tag_name": "v0.3.9",
-  "name": "Flyers v0.3.9",
-  "body": "## Novidades da v0.3.9\n\n### Correção: conectar integrações no Windows\n- Corrigida a abertura do link de autenticação de integrações (Gmail, Outlook, OneDrive etc.) no **Windows**. Em versões recentes, o Windows mostrava *\"O Windows não pôde encontrar 'https://...'\"* e impedía a conexão. A URL agora abre corretamente no navegador padrão.\n\n### Correção: mensagem de erro falsa ao atualizar no Windows\n- Ao instalar uma atualização pelo **Windows**, podia aparecer o erro *\"O Windows não pôde encontrar flyers-desktop.exe\"* — a atualização concluía mesmo assim, mas o app não reabria sozinho. Corrigido: o instalador espera a instalação terminar antes de reabrir o Flyers.\n\nInclui tudo da 0.3.7, 0.3.6 (correção crítica de login) e 0.3.5 (vídeo + postagem no Instagram, navegador sob seu controle, modais de tamanho fixo, sidebar mais esperta).\n\n### Limitações conhecidas\n- A versão Linux ainda não foi validada em todas as distribuições.\n- A fala ainda não está disponível no Linux.\n- No Linux, a atualização automática ainda não instala a nova versão; baixe o pacote novo nesta página.\n\n### Instaladores\n- **macOS (Apple Silicon):** `Flyers-macOS.dmg` (abra o arquivo e arraste `Flyers` para `Aplicativos`).\n- **Windows:** `Flyers-Windows-Setup.exe` (recomendado) ou `Flyers-Windows-Portable.zip` (sem instalação).\n- **Linux:** os pacotes da 0.3.9 ainda não foram publicados; por enquanto use os da 0.3.3.\n",
-  "published_at": "2026-12-17T16:24:00Z",
-  "html_url": "https://github.com/LiPeFernandez/flyers-download/releases/tag/v0.3.9",
+  "tag_name": "v1.0.0",
+  "name": "Flyers v1.0.0",
+  "body": "## Novidades da v1.0.0\n\nPrimeira versão estável do Flyers: nova identidade visual completa, computador remoto, geração de documentos, canal Telegram, daemon headless e autoatualização no Linux.\n\n### Identidade visual C2\n- Tema claro/escuro acompanhando o sistema, com tokens C2 em toda a interface.\n- Mascote próprio por estado (pensando, trabalhando, ocioso) e ícones de marca.\n- Nova tela de entrada, login e onboarding, com assistente de primeiro agente.\n- Barra lateral redesenhada com busca (Ctrl+K), lista única de agentes e criação rápida.\n- Composer em duas linhas, cabeçalho de chat com status e painel do agente em abas.\n- Reconexão automática com fila de mensagens e aviso de offline.\n- Avisos do sistema para tarefas e guia de uso revisado.\n\n### Computador remoto da conta\n- O agente opera o computador da conta (screenshot, cliques, digitação) em background, com persistência real.\n- API `/v1/action` na VM da conta; diretriz de autonomia: o agente usa o computador para tudo que travar.\n\n### Documentos pela IA\n- Criação e edição de PDF, DOCX, XLSX, PPTX, TXT, MD, HTML, CSV e JSON pela IA, sem terminal.\n- Geração rápida com modelo dedicado, piso visual obrigatório e retry de falhas transitórias.\n- Edição do último arquivo por referência (\"ficou ruim, deixe mais bonito\").\n- Ícone por formato no chat e entrega do arquivo exato que a IA devolveu.\n\n### Vídeo\n- Plano dividido pelo teto de cada provedor; cenas acima do teto viram pedaços juntados na ordem.\n- Marca real aplicada no vídeo e detecção de logo em sites (incluindo Webflow).\n- Estimativa de custo por cena no cartão de plano.\n- Edição fina de cena (texto/narração) e regeneração de cena individual.\n\n### Canais e automação\n- **Canal Telegram**: polling recebe mensagens, passa pelo agente e responde no chat.\n- **Daemon headless** (`--headless`): rotinas rodam sem interface gráfica.\n- **Memória**: listar, editar e excluir memórias, com memória compartilhada e painel dedicado.\n- **Reuniões**: Zoom e Google Meet via bot browser; Teams entra com câmera e microfone desligados.\n\n### Agentes e ciclo de trabalho\n- Providers OpenRouter e Ollama.\n- Crítico de entrega e telemetria de modelo por job.\n- Compra sempre com aprovação; permissão explicada em linguagem simples.\n- Pesquisa pública longa atravessa bloqueios, lê PDFs e muda de estratégia sem encerrar.\n- Resposta presa em job pausado volta ao chat; \"não encontrei\" prematuro não conclui a tarefa.\n- Backup em um clique do diretório de dados da conta.\n\n### Distribuição\n- **Linux com autoatualização**: o updater baixa, valida (SHA-256) e substitui o AppImage automaticamente, reiniciando na nova versão. Instalações via `.deb` baixam o pacote novo para instalação manual.\n- **CI Linux**: build de AppImage e `.deb` publicados na página de downloads.\n- **Notarização macOS verificada no CI**: com as credenciais Apple presentes, a release falha se a notarização não for aceita (Gatekeeper limpo).\n- **FFmpeg no CI**: sidecar compilado do fonte (estático, LGPL) no macOS e build verificado por SHA-256 no Linux — o empacotador nunca mais gera instalador sem FFmpeg.\n\n## Limitações conhecidas\n\n- O sidecar FFmpeg do Windows não é provisionado automaticamente pelo CI; o job falha cedo se o binário não estiver no runner.\n- A fala ainda não está disponível no Linux.",
+  "published_at": "2026-12-23T12:38:21Z",
+  "html_url": "https://github.com/LiPeFernandez/flyers-download/releases/tag/v1.0.0",
   "assets": [
     {
       "name": "Flyers-macOS.dmg",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.9/Flyers-macOS.dmg",
-      "size": 20398865,
-      "digest": "sha256:0d0379badb38fd1d05a97c15b69b08df2d942202d6cced74bc86c3bfc675adab"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v1.0.0/Flyers-macOS.dmg",
+      "size": 24881992,
+      "digest": "sha256:800439e4015c8d6dd8f314e01bbe58d35f49bbb44c3fb5946dad50034261c1ba"
     },
     {
       "name": "Flyers-Windows-Setup.exe",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.9/Flyers-Windows-Setup.exe",
-      "size": 49288925,
-      "digest": "sha256:5d383cd710edd9f7af148e674718ad2dd9f7c2e467cecce29410f34c96800424"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v1.0.0/Flyers-Windows-Setup.exe",
+      "size": 53846511,
+      "digest": "sha256:8019166faa51a28018057be23532fe500b8bfb15e6f5c48cada2a1e64f2e9983"
+    },
+    {
+      "name": "Flyers-Windows.msi",
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v1.0.0/Flyers-Windows.msi",
+      "size": 70082560,
+      "digest": "sha256:b1a36ae275647c3b2b9e2bcfafa5b5facf7a234cf3df7c757ce5f3d4810c454d"
     },
     {
       "name": "Flyers-Windows-Portable.zip",
-      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v0.3.9/Flyers-Windows-Portable.zip",
-      "size": 65107025,
-      "digest": "sha256:066233a3a1cf8dc011ed3b23162000f05b6fb0b8f50baa5daba0032acf8cad01"
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v1.0.0/Flyers-Windows-Portable.zip",
+      "size": 69678533,
+      "digest": "sha256:57521a2fd025cdf33368d282128bbcd047f660c8cb52f64bc9567b19b94ccc05"
+    },
+    {
+      "name": "Flyers-Linux.AppImage",
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v1.0.0/Flyers-Linux.AppImage",
+      "size": 146717176,
+      "digest": "sha256:75e6630debb50f7bb6098fc0b2c25b49c87f6060b343a706689262a2ee882e3c"
+    },
+    {
+      "name": "Flyers-Linux.deb",
+      "browser_download_url": "https://github.com/LiPeFernandez/flyers-download/releases/download/v1.0.0/Flyers-Linux.deb",
+      "size": 75099278,
+      "digest": "sha256:268fc6628bb435306d92ec03cad8a15947d444e8fc1c0851ba50946e811de129"
     }
   ]
 }
