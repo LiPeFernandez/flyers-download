@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Flyers v1.0.0 | Seu assistente de IA que roda no seu computador</title>
+    <title>Flyers v1.0.1 | Seu assistente de IA que roda no seu computador</title>
     <meta
       name="description"
-      content="Baixe o Flyers v1.0.0 para macOS (Apple Silicon), Windows 64-bit ou Linux 64-bit. Seus dados, chaves e sessões ficam locais e ações externas pedem sua aprovação."
+      content="Baixe o Flyers v1.0.1 para macOS (Apple Silicon), Windows 64-bit ou Linux 64-bit. Seus dados, chaves e sessões ficam locais e ações externas pedem sua aprovação."
     >
     <meta name="theme-color" content="#101011">
     <meta
@@ -22,7 +22,7 @@
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:url" content="https://lipefernandez.github.io/flyers-download/">
-    <meta property="og:title" content="Flyers v1.0.0 | Seu assistente de IA que roda no seu computador">
+    <meta property="og:title" content="Flyers v1.0.1 | Seu assistente de IA que roda no seu computador">
     <meta
       property="og:description"
       content="Baixe o Flyers para macOS, Windows ou Linux. Dados, chaves e sessões ficam locais e ações externas pedem sua aprovação."
@@ -76,7 +76,7 @@
         <div class="container">
           <div class="hero-card">
             <div>
-              <p class="hero-eyebrow">Flyers v1.0.0</p>
+              <p class="hero-eyebrow">Flyers v1.0.1</p>
               <h1 id="hero-title">Seu assistente de IA que roda no seu computador</h1>
               <p class="hero-lead">
                 Vários agentes, tema claro e escuro, computador remoto da conta e geração de documentos e mídia.
@@ -147,7 +147,7 @@
           <div class="section-header">
             <h2 id="baixar-title">Baixar o Flyers</h2>
             <p>
-              Escolha o instalador do seu sistema. Os links usam a última release oficial publicada e passam a servir a v1.0.0 automaticamente quando ela estiver disponível.
+              Escolha o instalador do seu sistema. Os links usam a última release oficial publicada e e servem sempre a versão mais recente automaticamente.
             </p>
           </div>
 
@@ -412,7 +412,7 @@
                     <h3>Linux 64-bit (AppImage)</h3>
                     <span class="tag-badge tag-recommended" data-rec-tag hidden>Recomendado</span>
                   </div>
-                  <p class="platform-req">Outras distribuições Linux (x86_64), com atualização automática na v1.0.0</p>
+                  <p class="platform-req">Outras distribuições Linux (x86_64), com atualização automática</p>
                 </div>
               </div>
 
@@ -464,9 +464,9 @@
           </div>
 
           <div class="card unsupported-row">
-            <h3>Linux na v1.0.0</h3>
+            <h3>Linux: atualização automática</h3>
             <p>
-              Na v1.0.0, o Flyers no Linux (AppImage) baixa, valida e instala atualizações sozinho, como no macOS e no Windows. Instalações via <code>.deb</code> continuam sendo atualizadas baixando o pacote novo nesta página. A fala ainda não está disponível no Linux.
+              O Flyers no Linux (AppImage) baixa, valida e instala atualizações sozinho, como no macOS e no Windows. Instalações via <code>.deb</code> continuam sendo atualizadas baixando o pacote novo nesta página. A fala ainda não está disponível no Linux.
             </p>
             <h3>Mac Intel: ainda não disponível</h3>
             <p>
@@ -567,7 +567,7 @@
           <div class="section-header">
             <h2 id="funcionalidades-title">Funcionalidades</h2>
             <p>
-              Recursos da v1.0.0, separando o que já está disponível no aplicativo do que ainda está em desenvolvimento.
+              Recursos da v1.0.1, separando o que já está disponível no aplicativo do que ainda está em desenvolvimento.
             </p>
           </div>
 
@@ -667,11 +667,20 @@
           <div class="section-header">
             <h2 id="novidades-title">Novidades das últimas versões</h2>
             <p>
-              Histórico resumido das releases oficiais deste canal de distribuição, com a v1.0.0 em destaque.
+              Histórico resumido das releases oficiais deste canal de distribuição, com a v1.0.1 em destaque.
             </p>
           </div>
 
           <div class="releases-list" id="releases-list">
+            <article class="card release-card">
+              <div class="release-head">
+                <h3>Versão 1.0.1</h3>
+                <span class="tag-badge tag-recommended">Cadastro por convite</span>
+              </div>
+              <div class="release-text">
+<h4 class="release-subhead">Criar conta por convite</h4><ul class="release-list"><li>Nova opção <strong>"Tem um convite? Criar conta"</strong> na tela de autenticação, alternando com o modo "Entrar".</li><li>Cadastro com <strong>código de convite, nome, e-mail, senha e confirmação de senha</strong>, com validação antes de enviar.</li><li>Mensagens de erro em português para convite inválido, expirado ou já utilizado, e-mail já cadastrado, cadastro desativado no servidor e limite de tentativas.</li><li>O código de convite é gerado pelo administrador da conta e nunca fica salvo em texto puro no servidor (somente o hash). O login com e-mail/senha e com a Microsoft continua funcionando normalmente.</li></ul><h4 class="release-subhead">Infraestrutura</h4><ul class="release-list"><li>Servidor de contas migrado de SQLite para <strong>PostgreSQL</strong>, com migração de dados preservando usuários, sessões e conexões.</li><li>Cadastro de contas protegido por <strong>limite de tentativas por IP</strong> contra abuso.</li></ul><h4 class="release-subhead">Limitações conhecidas</h4><ul class="release-list"><li>O cadastro por convite só funciona quando o administrador habilita o registro no servidor e gera um código de convite válido.</li></ul>
+              </div>
+            </article>
             <article class="card release-card">
               <div class="release-head">
                 <h3>Versão 1.0.0</h3>
@@ -921,7 +930,7 @@
         </div>
         <div class="footer-row">
           <p class="footer-meta">
-            Distribuição oficial do Flyers v1.0.0 · Última release publicada: <strong data-version-text>última versão</strong>
+            Distribuição oficial do Flyers v1.0.1 · Última release publicada: <strong data-version-text>última versão</strong>
           </p>
           <div class="footer-links">
             <a href="#baixar">Baixar</a>
