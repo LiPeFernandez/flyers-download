@@ -9,7 +9,7 @@
   const THEME_KEY = "flyers_download_theme";
   const CACHE_KEY = "flyers_download_release_cache_v2";
   const CACHE_TTL_MS = 10 * 60 * 1000;
-  const PRODUCT_VERSION = "v1.0.1";
+  const PRODUCT_VERSION = "v1.0.2";
 
   const ASSETS = {
     mac: {
